@@ -29,8 +29,7 @@ export const ui = {
     footer: {
       tagline: 'Ihr Fachplaner für Containerlabore. Intelligent, nachhaltig und modular.',
       navigation: 'Navigation',
-      office: 'Büro',
-      production: 'Fertigung',
+      location: 'Standort',
       industries: 'Branchen',
       industriesOverview: 'Branchen-Übersicht',
       pharma: 'Pharma & Biotech',
@@ -123,8 +122,7 @@ export const ui = {
       titleCity: 'Standortverantwortung',
       body:
         'Inhaltlich verantwortet vom Planexus-Engineering-Team – Bauingenieure, Verfahrenstechniker und Laborplaner mit langjähriger spezialisierter Erfahrung im modularen Laborbau. Planexus GmbH ist Teil der Wesemann Holding GmbH und realisiert BSL-2-, BSL-3-, GMP- und ATEX-Container für Pharma, Biotech, Forschung und Krisenstäbe in DACH.',
-      seat: 'Sitz',
-      plant: 'Werk',
+      location: 'Standort',
       award: 'Auszeichnung',
       lastReview: 'Letzte fachliche Prüfung',
     },
@@ -183,8 +181,7 @@ export const ui = {
     footer: {
       tagline: 'Your specialist planner for container laboratories. Intelligent, sustainable and modular.',
       navigation: 'Navigation',
-      office: 'Office',
-      production: 'Production',
+      location: 'Location',
       industries: 'Industries',
       industriesOverview: 'Industries overview',
       pharma: 'Pharma & biotech',
@@ -277,8 +274,7 @@ export const ui = {
       titleCity: 'Location ownership',
       body:
         'Content is owned by the Planexus engineering team — civil engineers, process engineers and laboratory planners with specialised experience in modular laboratory construction. Planexus GmbH is part of Wesemann Holding GmbH and delivers BSL-2, BSL-3, GMP and ATEX containers for pharma, biotech, research and crisis units across DACH.',
-      seat: 'HQ',
-      plant: 'Plant',
+      location: 'Location',
       award: 'Award',
       lastReview: 'Last technical review',
     },

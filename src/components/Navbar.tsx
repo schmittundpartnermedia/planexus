@@ -255,12 +255,12 @@ export default function Navbar({ locale = 'de', alternateHref }: NavbarProps) {
           ))}
           <LanguageSwitch className="text-white" />
           <a
-            href="tel:+4974357519700"
-            aria-label="+49 7435 7519 700"
+            href="tel:+4974744273000"
+            aria-label="+49 7474 4273000"
             className="flex shrink-0 items-center gap-2 text-sm font-bold p-2.5 2xl:px-5 rounded-full transition-all border border-primary text-primary bg-transparent hover:bg-primary hover:text-slate-900"
           >
             <Phone className="w-4 h-4" aria-hidden="true" />
-            <span className="hidden 2xl:inline">+49 7435 7519 700</span>
+            <span className="hidden 2xl:inline">+49 7474 4273000</span>
           </a>
         </div>
 
@@ -319,8 +319,8 @@ export default function Navbar({ locale = 'de', alternateHref }: NavbarProps) {
               ))}
 
               <div className="flex flex-col gap-4 mt-4 pt-4 border-t border-gray-100">
-                 <a href="tel:+4974357519700" className="flex items-center gap-3 text-slate-600 hover:text-primary">
-                    <Phone className="w-5 h-5 text-primary" /> +49 7435 7519 700
+                 <a href="tel:+4974744273000" className="flex items-center gap-3 text-slate-600 hover:text-primary">
+                    <Phone className="w-5 h-5 text-primary" /> +49 7474 4273000
                  </a>
                  <a href="mailto:info@planexus.de" className="flex items-center gap-3 text-slate-600 hover:text-primary">
                     <Mail className="w-5 h-5 text-primary" /> info@planexus.de

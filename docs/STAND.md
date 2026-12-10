@@ -99,3 +99,12 @@
 - Entscheidung: Planexus-Ausführungswerte („typisch −25/−50 Pa“, „Planexus-Standard 8-fach“, Reinraum-Luftwechsel je Klasse, H₂ „≥10-fach“) bleiben als Produktangaben stehen; sie sind keine Normaussagen. Offen: von Planexus bestätigen lassen.
 - Offen außerhalb Lüftung: Bildung „RiSU §3.5“, „EKAS-Richtlinie 6512“, „BGBl. II 368/1998“; Öl & Gas und H₂-Artikel „BetrSichV § 6 / TRBS 2152“ als ATEX-Umsetzung.
 - Skill-Protokoll: copy-editing (Ersatzsätze nur aus Belegen, keine neuen Zahlen), schema (FAQ-Namen unverändert und sichtbar, dateModified), built-in-browser (DGUV-Datenbank), verification-before-completion (Gegenprobe rot, frischer Build, check, Skript grün, Stichprobe dist/client). Weggelassen: writing-plans und Zweitprüfer (Stufe technik).
+
+## 10.12.2026 – Ein Standort Haigerloch (Büro Albstadt-Laufen geschlossen)
+
+- Joachim: Büro Am Steinbach 8, Albstadt-Laufen gibt es nicht mehr; Hospach 1, 72401 Haigerloch heißt überall „Standort“. Einzige Nummer +49 7474 4273000. Firmensitz im Handelsregister ist Haigerloch (Joachims Angabe).
+- Geändert: `src/lib/planexus-address.ts` (Adresse, Geo, Telefon, ein Ort), Footer (eine Spalte „Standort“), Navbar/Kontakt/alle Seiten-Telefone, Impressum/Datenschutz DE/EN (+ TMG → DDG), Kontaktseiten mit Karte, JSON-LD auf Branchen-, Money-, Team-Seiten, Startseiten-/Über-uns-Titel und H1 „aus Haigerloch“, Autor-Kästen im Magazin, Adresskästen der Städteseiten („Standort (… km)“), llms.txt.
+- Startseiten-Hero: nur das Wort Albstadt → Haigerloch in H1/Unterzeile und Title; Bild, Animation, Logo, Alt-Texte unverändert.
+- Prüfung: `docs/PRUEFUNG-standort-haigerloch.md`, Prüfskript `scripts/check-standort.mjs`.
+- Außerhalb des Codes (Joachim/Planexus): Google-Unternehmensprofil, LinkedIn, Facebook und Branchenverzeichnisse auf Hospach 1 und 07474 4273000 umstellen, sonst widersprechen sie der Seite.
+- Skill-Protokoll: schema (address, geo, location einheitlich, nur Sichtbares), verification-before-completion (Rot-Grün mit Prüfskript, frischer Build, Belege in dist).
