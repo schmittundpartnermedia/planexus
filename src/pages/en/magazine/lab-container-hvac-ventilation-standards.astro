@@ -18,7 +18,7 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
       "description": "Everything on the HVAC of laboratory containers: DIN 1946-7, TRGS 526, air-change rates, HEPA filtration, negative-pressure concepts and energy efficiency.",
       "author": { "@type": "Person", "name": "Sven Biewald", "url": "https://planexus.de/en/team/sven-biewald", "jobTitle": "Managing Director", "worksFor": { "@type": "Organization", "name": "Planexus GmbH" } },
       "datePublished": "2026-03-05",
-      "dateModified": "2026-03-05",
+      "dateModified": "2026-12-10",
       "image": "https://planexus.de/images/blog-laborcontainer-klimatisierung.jpg",
       "publisher": { "@type": "Organization", "name": "Planexus GmbH", "logo": { "@type": "ImageObject", "url": "https://planexus.de/images/planexus-logo.png" } }
     })} />
@@ -38,32 +38,32 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
         {
           "@type": "Question",
           "name": "What air-change rate does a laboratory container need?",
-          "acceptedAnswer": { "@type": "Answer", "text": "DIN 1946-7 requires at least 25 m³/h per person and, in addition, an eightfold air change per hour for laboratory rooms. For work with hazardous substances under TRGS 526 the requirement can rise to a 10- to 15-fold air change. In cleanrooms still higher values apply, depending on the ISO class." }
+          "acceptedAnswer": { "@type": "Answer", "text": "For laboratories handling hazardous substances, TRGS 526 no. 6.2.5 gives an air volume of 25 m³/h per m² of usable laboratory floor area – based on floor area, not on the number of people. For 30 m² that is 750 m³/h; with a room height of 2.7 m it is roughly a ninefold air change. Less is only permitted if the risk assessment shows that it is permanently sufficient for the intended work; such laboratories are marked at the entrance with “Achtung: Reduzierter Luftwechsel!” (Caution: reduced air change). In individual cases the risk assessment may also require more air." }
         },
         {
           "@type": "Question",
           "name": "What temperature must be maintained in a laboratory container?",
-          "acceptedAnswer": { "@type": "Answer", "text": "In standard laboratories 20 to 25 °C with a maximum fluctuation of ±2 K. For analytical laboratories accredited to DIN EN ISO 17025, tighter tolerances of ±1 K or ±0.5 K often apply. In cleanrooms and GMP areas, temperature and humidity are additionally documented and monitored." }
+          "acceptedAnswer": { "@type": "Answer", "text": "The German workplace rule ASR A3.5 sets minimum values: for light work, 20 °C when seated and 19 °C when standing or walking. The air temperature should not exceed +26 °C. Tighter values and tolerances come from the analytical methods and the manufacturers’ specifications for the instruments. They are fixed before design starts, because they determine the cooling capacity." }
         },
         {
           "@type": "Question",
           "name": "Does a laboratory container need negative-pressure control?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Not always, but in many cases yes. For work with hazardous substances, biological agents (BSL-2/3) or odorous substances, negative pressure is prescribed in order to prevent the spread of contaminated air. Typical differential pressure is −10 to −30 Pa relative to adjacent areas." }
+          "acceptedAnswer": { "@type": "Answer", "text": "For biological agents at containment level 3, yes: TRBA 100 (no. 4.4.2) requires a constant, controlled negative pressure, a pressure gradient between airlock and laboratory, visual and audible monitoring and HEPA-filtered extract air. For containment level 2, TRBA 100 does not prescribe negative pressure. For hazardous-substance laboratories, TRGS 526 requires that contaminated extract air does not return to work areas. The size of the pressure difference is set in the design." }
         },
         {
           "@type": "Question",
           "name": "How high is the energy consumption of HVAC?",
-          "acceptedAnswer": { "@type": "Answer", "text": "HVAC accounts for 40 to 60 per cent of the total energy consumption of a laboratory container. A typical 30 m² laboratory container requires a cooling capacity of 5 to 15 kW, depending on internal loads and outdoor temperature. Heat recovery can reduce consumption by 30 to 50 per cent." }
+          "acceptedAnswer": { "@type": "Answer", "text": "According to the DGUV laboratories section (Fachbereich AKTUELL FBRCI-022), the main energy consumption in laboratories comes from supplying and extracting air and from heating the supply air. How high it is in a given container depends on air volume, fume cupboards, equipment heat and location, and is calculated for each project. Savings come from heat recovery without returning extract air, demand-controlled air volumes and setback outside working hours – always within the risk assessment." }
         },
         {
           "@type": "Question",
           "name": "Which filters are used in laboratory-container ventilation?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Supply air: at least F7 filters (ISO ePM1 60%), in cleanrooms HEPA H13 or H14. Extract air: activated-carbon filters for solvents, HEPA filters for biological agents (BSL-2/3). The filter class depends on the type of use, the hazardous-substance class and the protection objective (personnel protection, product protection or environmental protection)." }
+          "acceptedAnswer": { "@type": "Answer", "text": "In the supply air, fine filters whose class depends on outdoor air quality and use. Cleanrooms receive high-efficiency particulate air (HEPA) filters: to DIN EN 1822-1, an H13 filter retains at least 99.95 % and an H14 filter at least 99.995 % of particles at the most penetrating particle size. In the extract air, TRBA 100 requires HEPA filters or an equivalent device at containment level 3. Activated carbon can retain solvent vapours, but it does not make contaminated extract air suitable for recirculation." }
         },
         {
           "@type": "Question",
           "name": "Can Planexus plan the HVAC of a laboratory container?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Planexus takes on the complete TGA specialist planning including the ventilation and HVAC concept, cooling-load calculation, negative-pressure concept and filter selection. We plan to DIN 1946-7, TRGS 526 and the relevant sector standards in each case – from the needs analysis through to commissioning." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes. Planexus takes on the complete building-services design, including the ventilation and HVAC concept, cooling-load calculation, negative-pressure concept and filter selection. We plan to DIN 1946-7, TRGS 526 and the relevant sector standards in each case – from the needs analysis through to commissioning." }
         }
       ]
     })} />
@@ -140,124 +140,107 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                   <div class="text-center p-3 bg-white rounded-lg border border-gray-100">
                     <div class="text-2xl font-bold text-[#7a9900] mb-1">1</div>
                     <div class="text-xs font-medium text-slate-900">Temperature</div>
-                    <div class="text-xs text-gray-600 mt-1">20–25 °C ± 1–2 K</div>
+                    <div class="text-xs text-gray-600 mt-1">ASR A3.5: from 19–20 °C</div>
                   </div>
                   <div class="text-center p-3 bg-white rounded-lg border border-gray-100">
                     <div class="text-2xl font-bold text-[#7a9900] mb-1">2</div>
                     <div class="text-xs font-medium text-slate-900">Air change</div>
-                    <div class="text-xs text-gray-600 mt-1">8–15× per hour</div>
+                    <div class="text-xs text-gray-600 mt-1">25 m³/h per m² (TRGS 526)</div>
                   </div>
                   <div class="text-center p-3 bg-white rounded-lg border border-gray-100">
                     <div class="text-2xl font-bold text-[#7a9900] mb-1">3</div>
                     <div class="text-xs font-medium text-slate-900">Filtration</div>
-                    <div class="text-xs text-gray-600 mt-1">F7 to HEPA H14</div>
+                    <div class="text-xs text-gray-600 mt-1">Fine filter to HEPA</div>
                   </div>
                   <div class="text-center p-3 bg-white rounded-lg border border-gray-100">
                     <div class="text-2xl font-bold text-[#7a9900] mb-1">4</div>
-                    <div class="text-xs font-medium text-slate-900">Pressure control</div>
-                    <div class="text-xs text-gray-600 mt-1">−10 to −30 Pa</div>
+                    <div class="text-xs font-medium text-slate-900">Pressure</div>
+                    <div class="text-xs text-gray-600 mt-1">Required from containment level 3</div>
                   </div>
                   <div class="text-center p-3 bg-white rounded-lg border border-gray-100">
                     <div class="text-2xl font-bold text-[#7a9900] mb-1">5</div>
                     <div class="text-xs font-medium text-slate-900">Humidity</div>
-                    <div class="text-xs text-gray-600 mt-1">40–60 % r.h.</div>
+                    <div class="text-xs text-gray-600 mt-1">Set by methods and instruments</div>
                   </div>
                 </div>
               </div>
 
               <h2 class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6" id="normen">
-                Normative foundations: DIN 1946-7, TRGS 526 and further rule sets
+                Normative foundations: DIN 1946-7, TRGS 526 and further rules
               </h2>
               <p class="text-gray-600 leading-relaxed mb-6">
-                The planning of room-air technology in laboratory containers follows a mesh of standards, technical rules and sector standards. The two central documents are DIN 1946-7 and TRGS 526 – but they are by no means the only ones.
+                Designing the ventilation of a laboratory container draws on standards, technical rules and sector guidance. Two documents sit at the centre: DIN 1946-7 for the engineering of the system and TRGS 526 for protection against hazardous substances.
               </p>
-
               <h3 class="text-xl font-heading font-bold text-slate-900 mt-10 mb-4">
-                DIN 1946-7: room-air technology in laboratories
+                DIN 1946-7: ventilation in laboratories
               </h3>
               <p class="text-gray-600 leading-relaxed mb-6">
-                DIN 1946-7 is the governing standard for the room-air planning of laboratory rooms in Germany. It defines minimum requirements for air volume flows, temperature, humidity and room-pressure relationships. Central specifications:
+                The current edition is <strong>DIN 1946-7:2022-08</strong> “Raumlufttechnik – Teil 7: Raumlufttechnische Anlagen in Laboratorien” (ventilation systems in laboratories). It replaces the 2009-07 edition. According to DIN Media it applies to the design and installation of ventilation systems in industrial, university and institute laboratories, and also to laboratory-like rooms where hazardous substances are handled. Basic information and requirements are contained in DIN CEN/TS 17441. The standard explicitly does not decide whether a laboratory needs a ventilation system in the first place.
               </p>
-              <ul class="list-disc pl-6 space-y-2 text-gray-600 mb-6">
-                <li><strong>Minimum outdoor-air rate:</strong> 25 m³/h per person, plus process-related volume flows for fume cupboards and extract systems</li>
-                <li><strong>Air-change rate:</strong> at least an eightfold air change per hour in laboratory rooms; with closed fume cupboards a lower rate may also be possible</li>
-                <li><strong>Temperature range:</strong> 20 to 26 °C, depending on room use and season</li>
-                <li><strong>Relative humidity:</strong> 30 to 65 % – with tighter ranges depending on laboratory type</li>
-                <li><strong>Room pressure:</strong> laboratory fundamentally at negative pressure relative to circulation areas (corridors, stairwells)</li>
-              </ul>
               <p class="text-gray-600 leading-relaxed mb-6">
-                For laboratory containers the standard is particularly relevant because the compact construction makes compliance with air-change rates more difficult. On 20 to 60 m² of floor area, supply, extract and recirculation air must be distributed so that no short-circuit airflows arise and all workplaces are ventilated evenly. This is where the difference between a standard air-conditioning unit and a well-considered <a href="/en/services/smart-lab" class="text-[#5c7300] font-medium hover:underline">TGA concept</a> becomes apparent.
+                The standard’s numerical values are only available in the paid standard text, so we do not quote any here. A common mistake: the frequently cited “25 m³/h” comes from TRGS 526 and refers to usable floor area, not to people.
               </p>
-
+              <p class="text-gray-600 leading-relaxed mb-6">
+                In a laboratory container the air distribution is particularly demanding. On a small footprint, supply and extract air must be arranged so that there is no short-circuit flow and every workplace is reached. This is where a standard air-conditioning unit differs from a well-designed <a href="/en/services/smart-lab" class="text-[#5c7300] font-medium hover:underline">building-services concept</a>.
+              </p>
               <h3 class="text-xl font-heading font-bold text-slate-900 mt-10 mb-4">
                 TRGS 526: laboratories – Technical Rule for Hazardous Substances
               </h3>
               <p class="text-gray-600 leading-relaxed mb-6">
-                TRGS 526 specifies the requirements of the Hazardous Substances Ordinance (GefStoffV) for laboratories. It is not an optional guide, but a binding technical rule. For the HVAC of laboratory containers the following points are decisive:
+                TRGS 526 “Laboratorien” (February 2008 edition) puts the German Hazardous Substances Ordinance (GefStoffV) into concrete terms for laboratories. An employer who applies its measures may assume that the requirements of the ordinance are met. Anyone who deviates must show in the risk assessment that protection is equivalent (TRGS 400 no. 6, quoted in DGUV FBRCI-022). For ventilation, these clauses matter:
               </p>
               <ul class="list-disc pl-6 space-y-2 text-gray-600 mb-6">
-                <li><strong>Extraction at the point of origin:</strong> hazardous substances must be captured where they are released – typically at the fume cupboard or at the local exhaust</li>
-                <li><strong>Mechanical ventilation as a basic requirement:</strong> natural ventilation (windows) is not sufficient for laboratory containers with hazardous-substance workplaces</li>
-                <li><strong>Containment-safe extract routing:</strong> extract air from hazardous-substance areas must not enter the supply air of other rooms</li>
-                <li><strong>Monitoring:</strong> permanent monitoring of the volume flow at fume cupboards, with visual and acoustic alarm if the flow falls below the required value</li>
+                <li><strong>Technical ventilation (no. 6.2.5 para. 1):</strong> laboratories must be equipped with adequate technical ventilation that is effective at all times. Supply air must, where necessary, be heated and introduced without draughts.</li>
+                <li><strong>Air volume (no. 6.2.5 para. 1):</strong> 25 m³/h per m² of usable laboratory floor area. Less, down to natural ventilation, is only permitted if the risk assessment shows that it is permanently sufficient for the intended work. Work with flammable liquids or with volatile, dusty or aerosol-forming hazardous substances is then only possible on the smallest scale, and the laboratory must be marked at the entrance with “Achtung: Reduzierter Luftwechsel!” (Caution: reduced air change). In individual cases more air may be needed.</li>
+                <li><strong>No return (no. 6.2.5 paras. 1 and 2):</strong> extract air carrying hazardous substances in dangerous quantity or concentration must not get back into work areas. Recirculated air is only permitted if no dangerous concentration of hazardous substances can occur.</li>
+                <li><strong>Fume cupboards (nos. 4.11.1 and 6.3.1):</strong> work in which gases, vapours or suspended matter can occur in dangerous concentration or quantity belongs in a fume cupboard. Every fume cupboard needs automatic function monitoring with a visual and audible alarm.</li>
               </ul>
               <p class="text-gray-600 leading-relaxed mb-6">
-                In a laboratory container that means: the ventilation plant must be designed so that the fume cupboards, at full sash opening, maintain the required face-velocity range of 0.3 to 0.5 m/s – while simultaneously maintaining the room-air conditions. In a tight space that is a genuine planning challenge, which requires experienced <a href="/en/services/consulting" class="text-[#5c7300] font-medium hover:underline">specialist consultants</a>.
+                For a laboratory container this means: the system must supply the fume cupboards at full performance while holding the room air volume. Extract air may be routed wholly or partly through the fume cupboards, provided their full performance is maintained (no. 6.2.5 para. 1). In a tight space that is a real design task for experienced <a href="/en/services/consulting" class="text-[#5c7300] font-medium hover:underline">specialist advisers</a>.
               </p>
-
               <h3 class="text-xl font-heading font-bold text-slate-900 mt-10 mb-4">
-                Further relevant rule sets
+                Further relevant rules
               </h3>
               <div class="overflow-x-auto my-8 not-prose">
                 <table class="w-full text-sm border-collapse">
                   <thead>
                     <tr class="bg-slate-900 text-white">
-                      <th class="text-left p-3 rounded-tl-lg">Rule set</th>
-                      <th class="text-left p-3">Scope of application</th>
-                      <th class="text-left p-3 rounded-tr-lg">Relevance for laboratory containers</th>
+                        <th class="text-left p-3 rounded-tl-lg">Rule</th>
+                        <th class="text-left p-3">What it covers</th>
+                        <th class="text-left p-3 rounded-tr-lg">Relevance for laboratory containers</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-gray-100">
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">DIN EN ISO 14644</td>
-                      <td class="p-3 text-gray-600">Cleanrooms and associated controlled environments</td>
-                      <td class="p-3 text-gray-600">Mandatory for GMP, pharma and semiconductor laboratories</td>
-                    </tr>
-                    <tr class="bg-slate-50">
-                      <td class="p-3 font-medium">VDI 2083</td>
-                      <td class="p-3 text-gray-600">Cleanroom technology</td>
-                      <td class="p-3 text-gray-600">Supplements ISO 14644 with German specifications</td>
-                    </tr>
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">ASR A3.6</td>
-                      <td class="p-3 text-gray-600">Ventilation in workplaces</td>
-                      <td class="p-3 text-gray-600">Basic requirement for every workplace</td>
-                    </tr>
-                    <tr class="bg-slate-50">
-                      <td class="p-3 font-medium">DIN EN 14175</td>
-                      <td class="p-3 text-gray-600">Fume cupboards</td>
-                      <td class="p-3 text-gray-600">Sizing and testing of fume-cupboard performance</td>
-                    </tr>
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">TRBA 100</td>
-                      <td class="p-3 text-gray-600">Biological agents</td>
-                      <td class="p-3 text-gray-600">Ventilation requirements for BSL-2/BSL-3 laboratories</td>
-                    </tr>
-                    <tr class="bg-slate-50">
-                      <td class="p-3 font-medium">EU-GMP Annex 1</td>
-                      <td class="p-3 text-gray-600">Manufacture of sterile medicinal products</td>
-                      <td class="p-3 text-gray-600">Cleanroom classes A–D with particle limit values</td>
-                    </tr>
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">SIA 382/1 (Switzerland)</td>
-                      <td class="p-3 text-gray-600">Ventilation and air-conditioning systems</td>
-                      <td class="p-3 text-gray-600">Swiss counterpart to DIN 1946-7</td>
-                    </tr>
-                    <tr class="bg-slate-50">
-                      <td class="p-3 font-medium">ÖNORM H 6020 (Austria)</td>
-                      <td class="p-3 text-gray-600">Ventilation systems</td>
-                      <td class="p-3 text-gray-600">Austrian requirements for laboratory ventilation</td>
-                    </tr>
+                      <tr class="bg-white">
+                        <td class="p-3 font-medium">ASR A3.6 “Lüftung” (ventilation)</td>
+                        <td class="p-3 text-gray-600">Ventilation of workrooms; the benchmark is a CO₂ concentration of 1,000 ppm</td>
+                        <td class="p-3 text-gray-600">Basic requirement for workplaces. For substance-related hazards, GefStoffV or BioStoffV and their technical rules apply (no. 2 para. 3)</td>
+                      </tr>
+                      <tr class="bg-slate-50">
+                        <td class="p-3 font-medium">ASR A3.5 “Raumtemperatur” (room temperature)</td>
+                        <td class="p-3 text-gray-600">Minimum and maximum air temperatures in workrooms</td>
+                        <td class="p-3 text-gray-600">Lower limit for temperature design</td>
+                      </tr>
+                      <tr class="bg-white">
+                        <td class="p-3 font-medium">DIN EN 14175 “Abzüge” (fume cupboards)</td>
+                        <td class="p-3 text-gray-600">Fume cupboards: terms, requirements, test methods (multi-part)</td>
+                        <td class="p-3 text-gray-600">Selection and testing of fume cupboards, see <a href="/en/magazine/lab-container-fume-hood-din-en-14175" class="text-[#5c7300] font-medium hover:underline">fume cupboards to DIN EN 14175</a></td>
+                      </tr>
+                      <tr class="bg-slate-50">
+                        <td class="p-3 font-medium">TRBA 100</td>
+                        <td class="p-3 text-gray-600">Protective measures for work with biological agents in laboratories</td>
+                        <td class="p-3 text-gray-600">Negative pressure and HEPA extract from containment level 3 (no. 4.4.2)</td>
+                      </tr>
+                      <tr class="bg-white">
+                        <td class="p-3 font-medium">DIN EN ISO 14644-1</td>
+                        <td class="p-3 text-gray-600">Classification of cleanroom air cleanliness by particle concentration</td>
+                        <td class="p-3 text-gray-600">Cleanliness class where product protection is required</td>
+                      </tr>
+                      <tr class="bg-slate-50">
+                        <td class="p-3 font-medium">EU GMP Guide, Annex 1</td>
+                        <td class="p-3 text-gray-600">Manufacture of sterile medicinal products</td>
+                        <td class="p-3 text-gray-600">Grades A–D with particle limits (Table 1)</td>
+                      </tr>
                   </tbody>
                 </table>
               </div>
@@ -266,308 +249,206 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                 Temperature control: more than merely “comfortably warm”
               </h2>
               <p class="text-gray-600 leading-relaxed mb-6">
-                In an office, temperature is a comfort question. In a laboratory it is a quality parameter. Many analytical methods – from HPLC via titration through to the balance – only deliver reproducible results if the ambient temperature remains stable. The <a href="/en/services" class="text-[#5c7300] font-medium hover:underline">performance of a laboratory container</a> stands or falls with temperature constancy.
+                In an office, temperature is a matter of comfort. In a laboratory it is also a quality parameter: balances, titrations and chromatographic methods respond to temperature swings. The <a href="/en/services" class="text-[#5c7300] font-medium hover:underline">performance of a laboratory container</a> therefore depends on stable temperatures.
               </p>
-
               <h3 class="text-xl font-heading font-bold text-slate-900 mt-10 mb-4">
-                Requirements by laboratory type
+                What the workplace rule requires
               </h3>
-              <div class="overflow-x-auto my-8 not-prose">
-                <table class="w-full text-sm border-collapse">
-                  <thead>
-                    <tr class="bg-slate-900 text-white">
-                      <th class="text-left p-3 rounded-tl-lg">Laboratory type</th>
-                      <th class="text-left p-3">Temperature</th>
-                      <th class="text-left p-3">Tolerance</th>
-                      <th class="text-left p-3 rounded-tr-lg">Typical use</th>
-                    </tr>
-                  </thead>
-                  <tbody class="divide-y divide-gray-100">
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">Standard laboratory</td>
-                      <td class="p-3 text-gray-600">20–25 °C</td>
-                      <td class="p-3 text-gray-600">± 2 K</td>
-                      <td class="p-3 text-gray-600">Routine analysis, sample preparation</td>
-                    </tr>
-                    <tr class="bg-slate-50">
-                      <td class="p-3 font-medium">Analytical laboratory (accredited)</td>
-                      <td class="p-3 text-gray-600">20–23 °C</td>
-                      <td class="p-3 text-gray-600">± 1 K</td>
-                      <td class="p-3 text-gray-600">HPLC, GC-MS, spectroscopy</td>
-                    </tr>
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">Weighing room</td>
-                      <td class="p-3 text-gray-600">20–22 °C</td>
-                      <td class="p-3 text-gray-600">± 0.5 K</td>
-                      <td class="p-3 text-gray-600">Micro-/analytical balances</td>
-                    </tr>
-                    <tr class="bg-slate-50">
-                      <td class="p-3 font-medium">Cleanroom (GMP)</td>
-                      <td class="p-3 text-gray-600">18–22 °C</td>
-                      <td class="p-3 text-gray-600">± 1 K</td>
-                      <td class="p-3 text-gray-600">Pharma, sterility testing</td>
-                    </tr>
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">BSL-2/BSL-3 laboratory</td>
-                      <td class="p-3 text-gray-600">20–24 °C</td>
-                      <td class="p-3 text-gray-600">± 2 K</td>
-                      <td class="p-3 text-gray-600">Microbiology, virology</td>
-                    </tr>
-                    <tr class="bg-slate-50">
-                      <td class="p-3 font-medium">Cold room / cold store</td>
-                      <td class="p-3 text-gray-600">2–8 °C</td>
-                      <td class="p-3 text-gray-600">± 2 K</td>
-                      <td class="p-3 text-gray-600">Sample storage, biosamples</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-
+              <p class="text-gray-600 leading-relaxed mb-6">
+                <strong>ASR A3.5</strong> “Raumtemperatur” (June 2010 edition, last amended 2022) sets minimum air temperatures for workrooms: for light work, 20 °C when seated and 19 °C when standing or walking (Table 1). The air temperature should not exceed +26 °C; when the outdoor temperature is higher, the ASR provides for graded measures (nos. 4.2 para. 3 and 4.4).
+              </p>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Tighter values are not set by the workplace rule but by the laboratory itself: analytical methods, instrument manufacturers and the quality system determine which temperature and which fluctuation are acceptable. These values need to be on the table before design starts, because they determine the cooling capacity.
+              </p>
               <h3 class="text-xl font-heading font-bold text-slate-900 mt-10 mb-4">
                 Thermal loads in the laboratory container
               </h3>
               <p class="text-gray-600 leading-relaxed mb-6">
-                The cooling-load calculation for a laboratory container differs fundamentally from that for a conventional laboratory building. The compact construction and the large external wall areas relative to floor area lead to high specific heat loads. Typical heat sources:
+                Laboratory equipment gives off a lot of heat, and relative to its floor area a container has large external surfaces. The cooling-load calculation therefore includes:
               </p>
               <ul class="list-disc pl-6 space-y-2 text-gray-600 mb-6">
-                <li><strong>Laboratory equipment:</strong> a drying oven contributes 500 to 2,000 W, an HPLC system 300 to 800 W, an autoclave up to 3,000 W of internal heat load</li>
-                <li><strong>Lighting:</strong> 15 to 25 W/m² with LED, up to 50 W/m² with fluorescent tubes</li>
-                <li><strong>People:</strong> 80 to 120 W per person (sensible) for light laboratory work</li>
-                <li><strong>Solar radiation:</strong> up to 200 W/m² on the container envelope – particularly critical on south-facing surfaces and with a dark exterior colour</li>
-                <li><strong>Transmission heat:</strong> considerable despite insulation (typically 60–100 mm PU foam), because container modules have an unfavourable surface-to-volume ratio</li>
+                <li><strong>Laboratory equipment:</strong> heat output according to the manufacturer, for example drying ovens, autoclaves, HPLC systems and refrigeration units</li>
+                <li><strong>Lighting and occupants:</strong> according to luminaire power and occupancy</li>
+                <li><strong>Solar gain:</strong> depending on orientation and the colour of the envelope</li>
+                <li><strong>Transmission:</strong> depending on insulation thickness and thermal bridges</li>
+                <li><strong>Outdoor air:</strong> the air volume under TRGS 526 has to be cooled in summer and heated in winter</li>
               </ul>
               <p class="text-gray-600 leading-relaxed mb-6">
-                In total, cooling capacities between 5 and 15 kW result for a typical 30 m² laboratory container – a multiple of what an office container of the same size requires. <a href="/en/services/modular-construction" class="text-[#5c7300] font-medium hover:underline">Modular construction</a> must already take this capacity into account in the design phase.
+                The cooling capacity is calculated for each project from the equipment list, occupancy, local climate and air volume. <a href="/en/services/modular-construction" class="text-[#5c7300] font-medium hover:underline">Modular construction</a> has to allow for it at the design stage.
               </p>
-
               <div class="bg-amber-50 border-l-4 border-amber-400 p-6 my-8 not-prose">
                 <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-                  Planning error no. 1: cooling capacity underestimated
+                  Design error no. 1: underestimating cooling capacity
                 </h4>
                 <p class="text-gray-700 text-sm">
-                  The most common error in HVAC planning: the cooling load is calculated using office guide values (50–80 W/m²). In a laboratory with equipment, internal loads are 150 to 400 W/m². Anyone who plans too tightly here will get temperature drift in summer – and with it inaccurate measurement results.
+                  A typical error: the cooling load is estimated from office experience values instead of being calculated from the equipment list. Anyone who designs too tightly will see temperature drift in summer and, with it, unreliable measurement results.
                 </p>
               </div>
 
               <h2 class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6" id="luftwechsel">
-                Air-change rates: what the standards require – and what practice needs
+                Air-change rates: what the rules require – and what practice needs
               </h2>
               <p class="text-gray-600 leading-relaxed mb-6">
-                Air change is the heart of laboratory ventilation. It supplies fresh air, carries away contaminants and keeps the room temperature stable. Requirements vary strongly by type of use – from a fourfold air change in a simple test laboratory through to a 40-fold change in an ISO class 5 cleanroom.
+                Air change removes contaminants and heat and brings outdoor air into the room. For laboratories handling hazardous substances, TRGS 526 sets the benchmark, expressed as an air volume per square metre of usable floor area. The other rules do not give a flat air-change figure; they set protection goals:
               </p>
-
               <div class="overflow-x-auto my-8 not-prose">
                 <table class="w-full text-sm border-collapse">
                   <thead>
                     <tr class="bg-slate-900 text-white">
-                      <th class="text-left p-3 rounded-tl-lg">Room type</th>
-                      <th class="text-left p-3">Air changes / hour</th>
-                      <th class="text-left p-3">Basis</th>
-                      <th class="text-left p-3 rounded-tr-lg">Note</th>
+                        <th class="text-left p-3 rounded-tl-lg">Area</th>
+                        <th class="text-left p-3">Rule</th>
+                        <th class="text-left p-3 rounded-tr-lg">What it requires</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-gray-100">
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">Office (comparison)</td>
-                      <td class="p-3 text-gray-600">2–4×</td>
-                      <td class="p-3 text-gray-600">ASR A3.6</td>
-                      <td class="p-3 text-gray-600">Occupancy ventilation only</td>
-                    </tr>
-                    <tr class="bg-slate-50">
-                      <td class="p-3 font-medium">Standard laboratory</td>
-                      <td class="p-3 text-gray-600">8×</td>
-                      <td class="p-3 text-gray-600">DIN 1946-7</td>
-                      <td class="p-3 text-gray-600">Basic requirement without fume cupboards</td>
-                    </tr>
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">Laboratory with hazardous substances</td>
-                      <td class="p-3 text-gray-600">10–15×</td>
-                      <td class="p-3 text-gray-600">TRGS 526</td>
-                      <td class="p-3 text-gray-600">Depends on fume-cupboard operation</td>
-                    </tr>
-                    <tr class="bg-slate-50">
-                      <td class="p-3 font-medium">BSL-2 laboratory</td>
-                      <td class="p-3 text-gray-600">10–12×</td>
-                      <td class="p-3 text-gray-600">TRBA 100</td>
-                      <td class="p-3 text-gray-600">Negative pressure −15 Pa</td>
-                    </tr>
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">BSL-3 laboratory</td>
-                      <td class="p-3 text-gray-600">12–15×</td>
-                      <td class="p-3 text-gray-600">TRBA 100</td>
-                      <td class="p-3 text-gray-600">HEPA extract, negative pressure −30 Pa</td>
-                    </tr>
-                    <tr class="bg-slate-50">
-                      <td class="p-3 font-medium">Cleanroom ISO 7 (GMP C)</td>
-                      <td class="p-3 text-gray-600">20–40×</td>
-                      <td class="p-3 text-gray-600">ISO 14644 / EU-GMP</td>
-                      <td class="p-3 text-gray-600">Turbulent mixed-flow</td>
-                    </tr>
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">Cleanroom ISO 5 (GMP A/B)</td>
-                      <td class="p-3 text-gray-600">300–600×</td>
-                      <td class="p-3 text-gray-600">ISO 14644 / EU-GMP</td>
-                      <td class="p-3 text-gray-600">Laminar displacement flow</td>
-                    </tr>
+                      <tr class="bg-white">
+                        <td class="p-3 font-medium">Workrooms in general</td>
+                        <td class="p-3 text-gray-600">ASR A3.6 no. 6.3 and Table 1</td>
+                        <td class="p-3 text-gray-600">Outdoor air volume such that loads are removed and a CO₂ concentration of 1,000 ppm is maintained</td>
+                      </tr>
+                      <tr class="bg-slate-50">
+                        <td class="p-3 font-medium">Laboratory with hazardous substances</td>
+                        <td class="p-3 text-gray-600">TRGS 526 no. 6.2.5</td>
+                        <td class="p-3 text-gray-600">25 m³/h per m² of usable floor area; less only after a risk assessment and with signage, more in individual cases</td>
+                      </tr>
+                      <tr class="bg-white">
+                        <td class="p-3 font-medium">Biological agents, containment level 2</td>
+                        <td class="p-3 text-gray-600">TRBA 100 no. 4.3 para. 10</td>
+                        <td class="p-3 text-gray-600">No fixed air volume. If a ventilation system is needed, its operation must not expose staff to biological agents</td>
+                      </tr>
+                      <tr class="bg-slate-50">
+                        <td class="p-3 font-medium">Biological agents, containment level 3</td>
+                        <td class="p-3 text-gray-600">TRBA 100 no. 4.4.2 para. 8</td>
+                        <td class="p-3 text-gray-600">Constant, controlled negative pressure, pressure gradient airlock–laboratory, alarm, extract via HEPA filter, no return</td>
+                      </tr>
+                      <tr class="bg-white">
+                        <td class="p-3 font-medium">Cleanroom (GMP)</td>
+                        <td class="p-3 text-gray-600">EU GMP Annex 1, Table 1</td>
+                        <td class="p-3 text-gray-600">Particle limits for grades A–D; the air volume is designed so that the grade is achieved</td>
+                      </tr>
                   </tbody>
                 </table>
               </div>
-
               <p class="text-gray-600 leading-relaxed mb-6">
-                For a laboratory container with 30 m² floor area and 2.7 m room height (room volume approx. 81 m³), a tenfold air change means a volume flow of 810 m³/h. At a 15-fold air change it is already 1,215 m³/h. These volume flows must be distributed quietly, without draughts and energy-efficiently – a task that must be taken into account early in <a href="/en/magazine/lab-container-project-process" class="text-[#5c7300] font-medium hover:underline">project planning</a>.
+                What the TRGS figure means in practice: a laboratory container with 30 m² of usable floor area needs 30 × 25 = 750 m³/h. With a room height of 2.7 m (81 m³) that corresponds to roughly a ninefold air change. This air volume has to be distributed quietly, without draughts and efficiently, which belongs early in <a href="/en/magazine/lab-container-project-process" class="text-[#5c7300] font-medium hover:underline">project planning</a>. The TRGS rule is explained in detail in our article on <a href="/en/magazine/laboratory-room-requirements-germany" class="text-[#5c7300] font-medium hover:underline">laboratory room requirements in Germany</a>.
               </p>
 
               <h2 class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6" id="unterdruck">
                 Negative-pressure concepts: when, why and how
               </h2>
               <p class="text-gray-600 leading-relaxed mb-6">
-                Room-pressure control is one of the most frequently misunderstood topics in laboratory planning. The principle is simple: a room is held at a slight negative pressure so that air always flows from “clean” into “contaminated” areas – never the reverse. In practice that means that, with the door open, air flows into the laboratory room rather than out.
+                A room under negative pressure draws air in when the door is opened instead of releasing contaminated air. Whether negative pressure is mandatory depends on what is handled:
               </p>
-
+              <ul class="list-disc pl-6 space-y-2 text-gray-600 mb-6">
+                <li><strong>Biological agents, containment level 3 (TRBA 100 no. 4.4.2 para. 8):</strong> a constant, controlled negative pressure must be maintained in the containment area. There must be a pressure gradient between airlock and laboratory. The negative pressure must be easy for users to check and be monitored by an alarm with a visual and audible signal.</li>
+                <li><strong>Risk group 3 agents marked (**) (TRBA 100 no. 4.4.1 para. 8):</strong> the risk assessment decides whether negative pressure and HEPA extract are needed.</li>
+                <li><strong>Containment level 2 (TRBA 100 no. 4.3):</strong> no prescribed negative pressure. If a ventilation system is needed, its operation must not expose staff to biological agents.</li>
+                <li><strong>Hazardous substances (TRGS 526 no. 6.2.5):</strong> the TRGS does not prescribe a particular room pressure. It requires that contaminated extract air does not get back into work areas. Negative pressure relative to the corridor can be one way of achieving this.</li>
+                <li><strong>Cleanrooms (EU GMP Annex 1 no. 4.14):</strong> usually the opposite applies: positive pressure relative to the lower grade, with at least 10 Pa between rooms of different grades as a guidance value. Where hazardous materials are handled this can be modified, for example with positively or negatively pressurised airlocks.</li>
+              </ul>
               <h3 class="text-xl font-heading font-bold text-slate-900 mt-10 mb-4">
-                Pressure cascades in the laboratory container
+                Pressure control in the laboratory container
               </h3>
               <p class="text-gray-600 leading-relaxed mb-6">
-                A well-considered negative-pressure concept works with a pressure cascade. Each area has a defined differential pressure to the neighbouring area. In a laboratory container with an airlock it typically looks like this:
+                The size of the pressure differences is set in the design. For containment level 3, TRBA 100 refers to ABAS recommendation 16/2010, which gives guidance on the pressure gradient between airlock and laboratory. The challenge in a container: pressure must stay stable with the door open and with changing fume-cupboard operating states. Control dampers, speed-controlled fans and differential-pressure sensors are used for this. More in our article on <a href="/en/magazine/bsl-2-bsl-3-container-lab" class="text-[#5c7300] font-medium hover:underline">containment levels 2 and 3 in a container</a>.
               </p>
-              <div class="bg-slate-50 rounded-xl p-6 my-8 not-prose">
-                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 text-center">
-                  <div class="bg-white rounded-lg p-4 border border-gray-200 min-w-[120px]">
-                    <div class="text-sm font-bold text-slate-900">Outside</div>
-                    <div class="text-xs text-gray-600 mt-1">Reference: 0 Pa</div>
-                  </div>
-                  <div class="text-[#5c7300] font-bold text-lg">→</div>
-                  <div class="bg-white rounded-lg p-4 border border-gray-200 min-w-[120px]">
-                    <div class="text-sm font-bold text-slate-900">Airlock</div>
-                    <div class="text-xs text-gray-600 mt-1">−5 to −10 Pa</div>
-                  </div>
-                  <div class="text-[#5c7300] font-bold text-lg">→</div>
-                  <div class="bg-white rounded-lg p-4 border border-primary/30 border-2 min-w-[120px]">
-                    <div class="text-sm font-bold text-[#5c7300]">Laboratory room</div>
-                    <div class="text-xs text-gray-600 mt-1">−15 to −30 Pa</div>
-                  </div>
-                  <div class="text-[#5c7300] font-bold text-lg">→</div>
-                  <div class="bg-white rounded-lg p-4 border border-red-200 min-w-[120px]">
-                    <div class="text-sm font-bold text-slate-900">Biosafety cabinet</div>
-                    <div class="text-xs text-gray-600 mt-1">−50 to −80 Pa</div>
-                  </div>
-                </div>
-                <p class="text-xs text-gray-500 text-center mt-4">Airflow follows the pressure gradient: from high to low pressure</p>
-              </div>
-              <p class="text-gray-600 leading-relaxed mb-6">
-                The challenge in a laboratory container: the pressure cascade must be maintained even with the door open and with changing fume-cupboard operating states. For this, control dampers, speed-controlled fans and differential-pressure sensors are used. In <a href="/en/magazine/bsl-2-bsl-3-container-lab" class="text-[#5c7300] font-medium hover:underline">BSL-2 and BSL-3 containers</a>, automatic pressure control is even mandatory.
-              </p>
-
               <div class="bg-amber-50 border-l-4 border-amber-400 p-6 my-8 not-prose">
                 <h4 class="font-bold text-slate-900 mb-2 flex items-center gap-2">
                   <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d97706" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
-                  Practical note: leakage
+                  Practical note: leaks
                 </h4>
                 <p class="text-gray-700 text-sm">
-                  A laboratory container has, by construction, more potential leak paths than a solid-built laboratory: cable penetrations, media connections, container joints on twin units. Every leak endangers pressure control. A blower-door test therefore belongs to quality assurance – ideally already in the factory, not only on site.
+                  A laboratory container has many penetrations by design: cable entries, utility connections and module joints in multi-module installations. Every leak puts pressure control at risk. An air-tightness test (blower-door test) is therefore part of quality assurance, ideally already at the factory.
                 </p>
               </div>
 
               <h2 class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6" id="filtration">
-                Filter technology: from F7 to HEPA H14
+                Filter technology: from fine filter to HEPA
               </h2>
               <p class="text-gray-600 leading-relaxed mb-6">
-                Air filtration determines what enters the laboratory room and what leaves it. The filter system is divided into supply-air filtration (protection of the laboratory against outdoor-air contaminants) and extract-air filtration (protection of the surroundings against laboratory contaminants).
+                Filtration determines what enters the laboratory and what leaves it. Supply-air filters protect the laboratory and the system from outdoor contaminants; extract-air filters protect the surroundings from laboratory contaminants.
               </p>
-
               <h3 class="text-xl font-heading font-bold text-slate-900 mt-10 mb-4">
                 Supply-air filtration
               </h3>
               <ul class="list-disc pl-6 space-y-2 text-gray-600 mb-6">
-                <li><strong>Pre-filter G4 (ISO coarse):</strong> coarse-dust filter, protects the ventilation plant and extends the service life of the fine-dust filters</li>
-                <li><strong>Main stage F7 (ISO ePM1 60%):</strong> standard supply-air filter for chemical laboratories, filters fine dust and pollen</li>
-                <li><strong>Fine-dust stage F9 (ISO ePM1 80%):</strong> for analytical laboratories with elevated cleanliness requirements</li>
-                <li><strong>HEPA H13 (ISO 35 H):</strong> mandatory in cleanrooms from ISO class 7, collection efficiency 99.95 %</li>
-                <li><strong>HEPA H14 (ISO 45 H):</strong> for ISO class 5 cleanrooms and GMP areas class A/B, collection efficiency 99.995 %</li>
+                <li><strong>Fine filters:</strong> protect the system and the room from fine dust in the outdoor air. The filter class depends on outdoor air quality and use.</li>
+                <li><strong>HEPA filters to DIN EN 1822-1:</strong> H13 with at least 99.95 %, H14 with at least 99.995 % efficiency, each at the most penetrating particle size (MPPS). They are used wherever a cleanliness class to DIN EN ISO 14644-1 or EU GMP Annex 1 has to be achieved.</li>
               </ul>
-
               <h3 class="text-xl font-heading font-bold text-slate-900 mt-10 mb-4">
                 Extract-air filtration
               </h3>
               <ul class="list-disc pl-6 space-y-2 text-gray-600 mb-6">
-                <li><strong>Activated-carbon filter:</strong> for work with solvents, organic compounds and odorous substances – typical service life 6 to 12 months depending on loading</li>
-                <li><strong>HEPA H13/H14 in the extract:</strong> mandatory for BSL-3 laboratories (Biological Agents Ordinance, BioStoffV), recommended for BSL-2 depending on the risk assessment</li>
-                <li><strong>Activated carbon + HEPA combination:</strong> for laboratories that work with both hazardous substances and biological agents</li>
+                <li><strong>HEPA filters in the extract:</strong> at containment level 3 the extract air must pass through a high-efficiency particulate filter or an equivalent device. The filter must be testable in place and changeable without releasing biological agents (TRBA 100 no. 4.4.2 para. 8). At containment level 2 this is not prescribed.</li>
+                <li><strong>Activated-carbon filters:</strong> can retain solvent vapours and odours in the extract air. They do not make the extract air suitable for return: under TRGS 526 no. 6.2.5 para. 2, recirculation is only permitted if no dangerous concentration of hazardous substances can occur.</li>
               </ul>
               <p class="text-gray-600 leading-relaxed mb-6">
-                In a <a href="/en/magazine/gmp-cleanroom-container-pharma-production" class="text-[#5c7300] font-medium hover:underline">GMP cleanroom container</a>, all three stages are used: pre-filter, main stage and terminal HEPA filter directly at the ceiling outlet. Terminal filtration is decisive because it excludes contamination from the ductwork.
+                In a <a href="/en/magazine/gmp-cleanroom-container-pharma-production" class="text-[#5c7300] font-medium hover:underline">GMP cleanroom container</a> the HEPA filter is best placed as a terminal filter at the ceiling outlet, so that no particles from the ductwork reach the room. Annex 1 requires, among other things, an integrity test of these final filters at every requalification (no. 4.32).
               </p>
 
               <h2 class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6" id="klimatisierung-vs-reinraum">
                 HVAC versus cleanroom: where is the boundary?
               </h2>
               <p class="text-gray-600 leading-relaxed mb-6">
-                Not every air-conditioned laboratory container is a cleanroom – but every cleanroom is air-conditioned. The distinction is important because it has considerable effects on investment, operating costs and qualification effort.
+                Not every air-conditioned laboratory container is a cleanroom, but every cleanroom is air-conditioned. The distinction matters because it determines investment, running costs and qualification effort.
               </p>
               <div class="overflow-x-auto my-8 not-prose">
                 <table class="w-full text-sm border-collapse">
                   <thead>
                     <tr class="bg-slate-900 text-white">
-                      <th class="text-left p-3 rounded-tl-lg">Criterion</th>
-                      <th class="text-left p-3">Air-conditioned laboratory</th>
-                      <th class="text-left p-3 rounded-tr-lg">Cleanroom laboratory</th>
+                        <th class="text-left p-3 rounded-tl-lg">Criterion</th>
+                        <th class="text-left p-3">Air-conditioned laboratory</th>
+                        <th class="text-left p-3 rounded-tr-lg">Cleanroom laboratory (GMP)</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-gray-100">
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">Particle control</td>
-                      <td class="p-3 text-gray-600">Not specified</td>
-                      <td class="p-3 text-gray-600">ISO class 5 to 8</td>
-                    </tr>
-                    <tr class="bg-slate-50">
-                      <td class="p-3 font-medium">Supply-air filter</td>
-                      <td class="p-3 text-gray-600">F7 to F9</td>
-                      <td class="p-3 text-gray-600">HEPA H13 / H14</td>
-                    </tr>
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">Air change</td>
-                      <td class="p-3 text-gray-600">8–15×</td>
-                      <td class="p-3 text-gray-600">20–600×</td>
-                    </tr>
-                    <tr class="bg-slate-50">
-                      <td class="p-3 font-medium">Pressure control</td>
-                      <td class="p-3 text-gray-600">Negative pressure (optional)</td>
-                      <td class="p-3 text-gray-600">Positive pressure (product protection) or negative pressure (personnel protection)</td>
-                    </tr>
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">Qualification</td>
-                      <td class="p-3 text-gray-600">Not required</td>
-                      <td class="p-3 text-gray-600">IQ/OQ/PQ to GMP</td>
-                    </tr>
-                    <tr class="bg-slate-50">
-                      <td class="p-3 font-medium">Monitoring</td>
-                      <td class="p-3 text-gray-600">Temperature, humidity if applicable</td>
-                      <td class="p-3 text-gray-600">Particles, temperature, humidity, pressure – continuous</td>
-                    </tr>
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">Energy consumption</td>
-                      <td class="p-3 text-gray-600">Medium</td>
-                      <td class="p-3 text-gray-600">High to very high</td>
-                    </tr>
+                      <tr class="bg-white">
+                        <td class="p-3 font-medium">Particle control</td>
+                        <td class="p-3 text-gray-600">not specified</td>
+                        <td class="p-3 text-gray-600">Class to DIN EN ISO 14644-1; for GMP, grades A–D to Annex 1 Table 1</td>
+                      </tr>
+                      <tr class="bg-slate-50">
+                        <td class="p-3 font-medium">Supply-air filters</td>
+                        <td class="p-3 text-gray-600">fine filters</td>
+                        <td class="p-3 text-gray-600">HEPA filters to DIN EN 1822-1</td>
+                      </tr>
+                      <tr class="bg-white">
+                        <td class="p-3 font-medium">Air volume</td>
+                        <td class="p-3 text-gray-600">to TRGS 526 and heat load</td>
+                        <td class="p-3 text-gray-600">so that the cleanliness grade is achieved; after operations the at-rest state should be restored within a clean-up period, guidance value under 20 minutes (Annex 1 no. 4.29)</td>
+                      </tr>
+                      <tr class="bg-slate-50">
+                        <td class="p-3 font-medium">Pressure</td>
+                        <td class="p-3 text-gray-600">negative pressure per risk assessment, mandatory from containment level 3</td>
+                        <td class="p-3 text-gray-600">positive pressure to the lower grade, guidance value at least 10 Pa (Annex 1 no. 4.14)</td>
+                      </tr>
+                      <tr class="bg-white">
+                        <td class="p-3 font-medium">Qualification</td>
+                        <td class="p-3 text-gray-600">not required under GMP</td>
+                        <td class="p-3 text-gray-600">requalification at most every 6 months (A/B) or 12 months (C/D), Annex 1 no. 4.32</td>
+                      </tr>
+                      <tr class="bg-slate-50">
+                        <td class="p-3 font-medium">Monitoring</td>
+                        <td class="p-3 text-gray-600">temperature, humidity where needed</td>
+                        <td class="p-3 text-gray-600">particles, pressure differences, temperature, humidity</td>
+                      </tr>
                   </tbody>
                 </table>
               </div>
               <p class="text-gray-600 leading-relaxed mb-6">
-                The decision whether an air-conditioned laboratory container is sufficient or a cleanroom container is required depends on the application. For chemical routine analysis an air-conditioned laboratory is enough. For pharmaceutical production, cell-culture work or sterility testing, a cleanroom is required. <a href="/en/services/consulting" class="text-[#5c7300] font-medium hover:underline">Advice from Planexus</a> clarifies this question in the needs analysis – before investment is made.
+                Whether a cleanroom is needed depends on the application. Routine chemical analysis is well served by an air-conditioned laboratory; anyone manufacturing sterile medicinal products needs grades to Annex 1. <a href="/en/services/consulting" class="text-[#5c7300] font-medium hover:underline">Consulting by Planexus</a> settles this question in the needs analysis, before money is committed.
               </p>
 
               <h2 class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6" id="energieeffizienz">
-                Energy efficiency: optimising 40–60 % of electricity consumption
+                Energy efficiency: the biggest lever is the air
               </h2>
               <p class="text-gray-600 leading-relaxed mb-6">
-                HVAC is the largest single consumer in the laboratory container. In conventionally planned laboratories, 40 to 60 % of total energy consumption is attributable to ventilation, cooling and heating. That has a direct effect on operating costs and the CO₂ balance. For companies with <a href="/en/magazine/sustainability-lab-construction-energy-efficiency" class="text-[#5c7300] font-medium hover:underline">sustainability goals</a>, the energy efficiency of the ventilation plant is therefore a central lever.
+                According to the DGUV laboratories section (Fachbereich AKTUELL FBRCI-022, as of 5 December 2022), the main energy consumption in laboratories comes from supplying and extracting air and from heating the supply air. That same ventilation is also the most important protective measure against hazardous substances. Saving energy therefore means: risk assessment first, technology second. For companies with <a href="/en/magazine/sustainability-lab-construction-energy-efficiency" class="text-[#5c7300] font-medium hover:underline">sustainability targets</a> the ventilation system nevertheless remains the main lever.
               </p>
-
               <h3 class="text-xl font-heading font-bold text-slate-900 mt-10 mb-4">
                 Measures for energy optimisation
               </h3>
-
               <div class="space-y-4 my-8 not-prose">
                 <div class="bg-white border border-gray-200 rounded-xl p-6">
                   <div class="flex items-start gap-4">
@@ -576,7 +457,7 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                     </div>
                     <div>
                       <h4 class="font-bold text-slate-900 mb-1">Heat recovery (HR)</h4>
-                      <p class="text-sm text-gray-600">Cross-flow or rotary heat exchangers recover 60 to 80 % of the extract-air heat. For a laboratory container with 1,000 m³/h volume flow, heat recovery saves 5 to 10 kW of heating capacity in winter. Important: for hazardous-substance extract, only a cross-flow exchanger is permissible (no mixing back into the supply air).</p>
+                      <p class="text-sm text-gray-600">Heat recovery takes heat back from the extract air. With laboratory extract, no contaminated air may get into the supply air (TRGS 526 no. 6.2.5). Suitable systems therefore keep supply and extract air completely separate, for example run-around coil systems. How much heat is recovered depends on the system and air volume and is calculated for the project.</p>
                     </div>
                   </div>
                 </div>
@@ -587,7 +468,7 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                     </div>
                     <div>
                       <h4 class="font-bold text-slate-900 mb-1">Demand-controlled ventilation (VAV)</h4>
-                      <p class="text-sm text-gray-600">Variable Air Volume systems match the air volume flow to actual use. When no fume cupboard is open, ventilation is reduced to the minimum air change. Energy saving versus constant volume: 30 to 50 %. Particularly effective in laboratories with varying occupancy.</p>
+                      <p class="text-sm text-gray-600">Variable-air-volume controllers match the air volume to fume-cupboard operation. The room air volume under TRGS 526 remains the lower limit unless the risk assessment shows otherwise. There is a dedicated part of the standard for variable-air-volume fume cupboards, DIN EN 14175-6.</p>
                     </div>
                   </div>
                 </div>
@@ -598,7 +479,7 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                     </div>
                     <div>
                       <h4 class="font-bold text-slate-900 mb-1">EC fans</h4>
-                      <p class="text-sm text-gray-600">Electronically commutated motors (EC) are 20 to 30 % more efficient than conventional AC motors and are infinitely speed-controllable. Combined with VAV control, a clear saving results – energy consumption falls with the cube of the speed.</p>
+                      <p class="text-sm text-gray-600">EC fans can be speed-controlled continuously. That suits VAV: by the fan affinity laws, drive power falls roughly with the cube of the speed. Half the speed means about one eighth of the power.</p>
                     </div>
                   </div>
                 </div>
@@ -608,8 +489,8 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                       <span class="text-[#5c7300] font-bold">4</span>
                     </div>
                     <div>
-                      <h4 class="font-bold text-slate-900 mb-1">Night setback and standby operation</h4>
-                      <p class="text-sm text-gray-600">Outside working hours the air change can be reduced to the hygienic minimum. Temperature may fluctuate in a standby corridor (e.g. 16–28 °C). Prerequisite: no temperature-sensitive samples in the room and no hazardous-substance storage.</p>
+                      <h4 class="font-bold text-slate-900 mb-1">Setback outside working hours</h4>
+                      <p class="text-sm text-gray-600">Ventilation can be reduced outside working hours if the risk assessment supports it. The DGUV requires that users can recognise the operating state (for example a traffic-light or display in the laboratory) and that ventilation can be ramped back up when needed (FBRCI-022 no. 1.2). It advises against setback for acid and alkali cabinets and rules it out for safety cabinets for toxic gases (nos. 1.7 and 1.8).</p>
                     </div>
                   </div>
                 </div>
@@ -620,7 +501,7 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                     </div>
                     <div>
                       <h4 class="font-bold text-slate-900 mb-1">Optimise container insulation</h4>
-                      <p class="text-sm text-gray-600">Standard containers have 60 mm PU foam insulation. For laboratories we recommend 80 to 100 mm with thermal-bridge minimisation at bolts, frames and penetrations. The additional investment pays for itself through lower cooling capacity and lower operating costs.</p>
+                      <p class="text-sm text-gray-600">Thicker insulation and fewer thermal bridges at frames, bolts and penetrations reduce cooling and heating loads. Insulation thickness is set per project according to location, use and cooling load.</p>
                     </div>
                   </div>
                 </div>
@@ -630,140 +511,119 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                 Fume cupboards in the container: sizing and integration
               </h2>
               <p class="text-gray-600 leading-relaxed mb-6">
-                Fume cupboards are the primary protective devices for work with hazardous substances. In a laboratory container they place particular demands on ventilation planning because they are the largest single consumer of extract air. A single 1.20 m-wide fume cupboard requires, with the sash open, a volume flow of 600 to 900 m³/h – with a container room volume of about 80 m³ that means an 8- to 11-fold air change from the fume cupboard alone.
+                Fume cupboards are the most important technical protective device for work with hazardous substances. Under TRGS 526 no. 4.11.1, work in which gases, vapours or suspended matter can occur in dangerous concentration or quantity may only be carried out in fume cupboards. A fume cupboard’s extract volume flow is a manufacturer’s figure and can account for a large share of the total air volume in a container.
               </p>
-
               <h3 class="text-xl font-heading font-bold text-slate-900 mt-10 mb-4">
-                Face velocity to DIN EN 14175
+                What TRGS 526 no. 6.3.1 and 7.3 require of fume cupboards
               </h3>
-              <p class="text-gray-600 leading-relaxed mb-6">
-                Face velocity at the fume-cupboard sash is the central performance parameter. DIN EN 14175 and TRGS 526 require:
-              </p>
               <ul class="list-disc pl-6 space-y-2 text-gray-600 mb-6">
-                <li><strong>Normal operation:</strong> 0.3 to 0.5 m/s at maximum opening height (typically 500 mm)</li>
-                <li><strong>Reduced operation:</strong> at least 0.2 m/s with the sash closed (purge air)</li>
-                <li><strong>Alarm:</strong> visual and acoustic alarm if the minimum volume flow is undershot</li>
+                <li><strong>Containment (no. 6.3.1 para. 1):</strong> design and airflow must prevent gases, vapours or dusts in dangerous concentration or quantity from escaping into the laboratory.</li>
+                <li><strong>Air supply (no. 6.3.1 para. 4):</strong> adequate air supply must be maintained even with the sash closed.</li>
+                <li><strong>Monitoring (no. 6.3.1 para. 5):</strong> the airflow function of every fume cupboard is monitored automatically, with a visual and audible alarm in the event of a fault. An indicator lamp for the fan motor is not sufficient.</li>
+                <li><strong>Testing (no. 7.3):</strong> at least once a year by a competent person. The annual airflow test can be dropped if self-monitoring function control indicates visually and audibly when the minimum volume flow is not reached; that monitoring device must then be tested at intervals of no more than three years.</li>
               </ul>
               <p class="text-gray-600 leading-relaxed mb-6">
-                When integrating into a laboratory container, supply-air routing must be planned so that no cross-flows impair fume-cupboard performance. Supply-air outlets should lie behind the workplace so that room air flows past the person towards the fume cupboard. Details on integration can be found in our <a href="/en/magazine/lab-container-project-process" class="text-[#5c7300] font-medium hover:underline">project-process guide</a>.
+                TRGS 526 does not specify a fixed face velocity. How fume cupboards are tested under the DIN EN 14175 series is explained in our article on <a href="/en/magazine/lab-container-fume-hood-din-en-14175" class="text-[#5c7300] font-medium hover:underline">fume cupboards to DIN EN 14175</a>.
+              </p>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                When integrating fume cupboards into a container, supply air must be routed so that no cross-draughts disturb their performance. Supply-air outlets therefore do not belong directly in front of the sash opening. Coordination details are in our <a href="/en/magazine/lab-container-project-process" class="text-[#5c7300] font-medium hover:underline">project-process guide</a>.
               </p>
 
               <h2 class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6" id="feuchte">
                 Air humidity: an underestimated factor in laboratory planning
               </h2>
               <p class="text-gray-600 leading-relaxed mb-6">
-                Relative humidity influences analyses, materials and corrosion protection in the laboratory. DIN 1946-7 specifies a framework of 30 to 65 % r.h. In practice the requirements are considerably tighter depending on the application:
+                Relative humidity affects analyses, materials and instruments. ASR A3.6 only caps it where moisture loads arise in the room: for example a maximum of 80 % at 20 °C and 55 % at 26 °C (no. 4.3 para. 3, Table 2). That is not a laboratory specification.
               </p>
-              <ul class="list-disc pl-6 space-y-2 text-gray-600 mb-6">
-                <li><strong>Standard laboratory:</strong> 40–60 % r.h. – a range that can in most cases be maintained with a good air-conditioning system</li>
-                <li><strong>Weighing room:</strong> 45–55 % r.h. – critical for analytical weighing with resolutions below 0.1 mg, because hygroscopic samples show mass drift with humidity fluctuations</li>
-                <li><strong>Cell-culture laboratory:</strong> 50–60 % r.h. – to avoid electrostatic charging and drying-out</li>
-                <li><strong>Electronics laboratory:</strong> 30–50 % r.h. – ESD protection with simultaneous corrosion avoidance</li>
-              </ul>
               <p class="text-gray-600 leading-relaxed mb-6">
-                In a laboratory container, humidity control is more demanding than in a solid building because thermal mass is missing. The metal structure of the container does not buffer humidity. That means: every humidity change acts immediately on the room climate. For tight tolerances, active humidification and dehumidification systems are required.
+                The real requirement comes from the laboratory: balances, hygroscopic samples, cell cultures and electronics have their own limits, set by instrument manufacturers and methods. In a container, humidity control is more demanding than in a solid building, because there is little thermal and moisture-buffering mass and changes act on the room climate faster. Tight tolerances need active humidification and dehumidification.
               </p>
 
               <h2 class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6" id="wartung">
                 Maintenance and upkeep: intervals, duties, documentation
               </h2>
               <p class="text-gray-600 leading-relaxed mb-6">
-                A ventilation plant in a laboratory container is not a “set-and-forget” system. It requires regular maintenance, filter changes and performance checks. Neglected maintenance leads to falling air performance, rising energy costs and – in the worst case – to breaches of occupational-safety regulations.
+                A ventilation system in a laboratory container needs regular maintenance, filter changes and testing. Neglected maintenance leads to falling air performance, rising energy demand and, in the worst case, breaches of occupational-safety rules. These intervals are publicly documented:
               </p>
-
               <div class="overflow-x-auto my-8 not-prose">
                 <table class="w-full text-sm border-collapse">
                   <thead>
                     <tr class="bg-slate-900 text-white">
-                      <th class="text-left p-3 rounded-tl-lg">Measure</th>
-                      <th class="text-left p-3">Interval</th>
-                      <th class="text-left p-3">Basis</th>
-                      <th class="text-left p-3 rounded-tr-lg">Carried out by</th>
+                        <th class="text-left p-3 rounded-tl-lg">Measure</th>
+                        <th class="text-left p-3">Interval</th>
+                        <th class="text-left p-3">Basis</th>
+                        <th class="text-left p-3 rounded-tr-lg">Carried out by</th>
                     </tr>
                   </thead>
                   <tbody class="divide-y divide-gray-100">
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">Visual check of filters</td>
-                      <td class="p-3 text-gray-600">Monthly</td>
-                      <td class="p-3 text-gray-600">VDI 6022</td>
-                      <td class="p-3 text-gray-600">Operator / building services</td>
-                    </tr>
-                    <tr class="bg-slate-50">
-                      <td class="p-3 font-medium">Filter change, pre-filter (G4)</td>
-                      <td class="p-3 text-gray-600">3–6 months</td>
-                      <td class="p-3 text-gray-600">Differential pressure</td>
-                      <td class="p-3 text-gray-600">Building services / specialist firm</td>
-                    </tr>
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">Filter change, main stage (F7/F9)</td>
-                      <td class="p-3 text-gray-600">6–12 months</td>
-                      <td class="p-3 text-gray-600">Differential pressure</td>
-                      <td class="p-3 text-gray-600">Specialist firm</td>
-                    </tr>
-                    <tr class="bg-slate-50">
-                      <td class="p-3 font-medium">HEPA filter test (leak test)</td>
-                      <td class="p-3 text-gray-600">12 months</td>
-                      <td class="p-3 text-gray-600">ISO 14644-3</td>
-                      <td class="p-3 text-gray-600">Certified tester</td>
-                    </tr>
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">Activated-carbon filter change</td>
-                      <td class="p-3 text-gray-600">6–12 months</td>
-                      <td class="p-3 text-gray-600">Breakthrough test</td>
-                      <td class="p-3 text-gray-600">Specialist firm</td>
-                    </tr>
-                    <tr class="bg-slate-50">
-                      <td class="p-3 font-medium">Fume-cupboard inspection</td>
-                      <td class="p-3 text-gray-600">12 months</td>
-                      <td class="p-3 text-gray-600">DGUV-I 213-850</td>
-                      <td class="p-3 text-gray-600">Competent person / tester</td>
-                    </tr>
-                    <tr class="bg-white">
-                      <td class="p-3 font-medium">Refrigerant check</td>
-                      <td class="p-3 text-gray-600">12 months</td>
-                      <td class="p-3 text-gray-600">F-gas Regulation</td>
-                      <td class="p-3 text-gray-600">Certified refrigeration technician</td>
-                    </tr>
-                    <tr class="bg-slate-50">
-                      <td class="p-3 font-medium">Hygiene inspection of HVAC</td>
-                      <td class="p-3 text-gray-600">24 months</td>
-                      <td class="p-3 text-gray-600">VDI 6022</td>
-                      <td class="p-3 text-gray-600">Hygiene competent person</td>
-                    </tr>
+                      <tr class="bg-white">
+                        <td class="p-3 font-medium">Testing of technical protective measures</td>
+                        <td class="p-3 text-gray-600">regularly, at least every third year</td>
+                        <td class="p-3 text-gray-600">TRGS 526 no. 7.1 (GefStoffV)</td>
+                        <td class="p-3 text-gray-600">suitably qualified, designated person</td>
+                      </tr>
+                      <tr class="bg-slate-50">
+                        <td class="p-3 font-medium">Fume-cupboard test</td>
+                        <td class="p-3 text-gray-600">at least annually; with self-monitoring function control, that device at least every 3 years</td>
+                        <td class="p-3 text-gray-600">TRGS 526 no. 7.3</td>
+                        <td class="p-3 text-gray-600">competent person</td>
+                      </tr>
+                      <tr class="bg-white">
+                        <td class="p-3 font-medium">Cleanroom requalification incl. integrity test of final filters</td>
+                        <td class="p-3 text-gray-600">at most 6 months (grade A/B), 12 months (grade C/D)</td>
+                        <td class="p-3 text-gray-600">EU GMP Annex 1 no. 4.32</td>
+                        <td class="p-3 text-gray-600">qualified specialists</td>
+                      </tr>
+                      <tr class="bg-slate-50">
+                        <td class="p-3 font-medium">Leak check of refrigeration/air-conditioning system</td>
+                        <td class="p-3 text-gray-600">from 5 t CO₂ equivalent of F-gas charge; below 50 t at least every 12 months, with a leak-detection system every 24 months</td>
+                        <td class="p-3 text-gray-600">Regulation (EU) 2024/573 Art. 5</td>
+                        <td class="p-3 text-gray-600">certified contractor</td>
+                      </tr>
+                      <tr class="bg-white">
+                        <td class="p-3 font-medium">Filter change</td>
+                        <td class="p-3 text-gray-600">by differential pressure and manufacturer’s instructions</td>
+                        <td class="p-3 text-gray-600">manufacturer’s instructions</td>
+                        <td class="p-3 text-gray-600">facilities team / contractor</td>
+                      </tr>
+                      <tr class="bg-slate-50">
+                        <td class="p-3 font-medium">Hygiene of the ventilation system</td>
+                        <td class="p-3 text-gray-600">per standard text</td>
+                        <td class="p-3 text-gray-600">VDI 6022 Part 1</td>
+                        <td class="p-3 text-gray-600">hygiene specialist</td>
+                      </tr>
                   </tbody>
                 </table>
               </div>
-
               <p class="text-gray-600 leading-relaxed mb-6">
-                <a href="/en/services/logistics" class="text-[#5c7300] font-medium hover:underline">Logistics and installation</a> at Planexus includes the preparation of a maintenance plan that is matched exactly to the installed components. Operators thus know from the outset which intervals apply and who is responsible.
+                <a href="/en/services/logistics" class="text-[#5c7300] font-medium hover:underline">Logistics and installation</a> at Planexus include a maintenance plan matched to the components installed. Operators know from day one which intervals apply and who is responsible.
               </p>
 
               <h2 class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6" id="schweiz-oesterreich">
                 Particularities in Switzerland and Austria
               </h2>
               <p class="text-gray-600 leading-relaxed mb-6">
-                For projects in Switzerland and Austria, partly different standards and rule sets apply. The technical requirements are comparable, but the reference standards differ:
+                Switzerland and Austria have their own laws and standards; TRGS 526 and TRBA 100 are German rules. Two mix-ups come up particularly often in standards research:
               </p>
               <ul class="list-disc pl-6 space-y-2 text-gray-600 mb-6">
-                <li><strong>Switzerland:</strong> SIA 382/1 replaces DIN 1946-7 as the ventilation standard. SUVA guidelines supplement employee protection. EKAS guidelines regulate the handling of hazardous substances. For GMP applications the same EU specifications (Annex 1) apply, because Switzerland has a Mutual Recognition Agreement (MRA) with the EU.</li>
-                <li><strong>Austria:</strong> ÖNORM H 6020 regulates ventilation systems. The ArbeitnehmerInnenschutzgesetz (ASchG, Employee Protection Act) and the Grenzwerteverordnung (GKV, Limit Values Ordinance) replace TRGS 526. The OIB guidelines define fire-protection requirements for ventilation. For accredited laboratories, ÖNORM EN ISO 17025 applies.</li>
+                <li><strong>Switzerland:</strong> SIA 382/1 is the general ventilation standard. According to suissetec, the 2025 edition is titled “Mechanische Lüftung in Gebäuden – Grundlagen und Anforderungen” (mechanical ventilation in buildings) and has applied since 1 February 2025; process-air systems are excluded. It is not a laboratory ventilation standard.</li>
+                <li><strong>Austria:</strong> employee protection is governed by the ArbeitnehmerInnenschutzgesetz (ASchG, Employee Protection Act) and its ordinances, such as the Grenzwerteverordnung (GKV, Limit Values Ordinance). The often-cited ÖNORM H 6020 covers ventilation systems in rooms used for medical purposes, not laboratories.</li>
               </ul>
               <p class="text-gray-600 leading-relaxed mb-6">
-                Planexus plans and supplies laboratory containers for the entire DACH region. We know the local standard differences and already take them into account in the <a href="/en/services/planning" class="text-[#5c7300] font-medium hover:underline">specialist planning phase</a>. That way you avoid surprises at acceptance.
+                Planexus designs and supplies laboratory containers for the whole DACH region. We clarify which national rules apply already in the <a href="/en/services/planning" class="text-[#5c7300] font-medium hover:underline">specialist design phase</a>, so there are no surprises at acceptance.
               </p>
 
               <h2 class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6" id="praxisbeispiel">
-                Worked example: HVAC concept for a 40-foot chemistry laboratory container
+                Worked example: air volumes for a 40-foot chemistry laboratory container
               </h2>
               <p class="text-gray-600 leading-relaxed mb-6">
-                To make the theory tangible, we walk through the HVAC planning for a typical laboratory container: a 40-foot module (approx. 30 m²) for chemical analysis with one fume cupboard, an HPLC system and a drying oven.
+                A calculation example with assumed values: a 40-foot module for chemical analysis with one fume cupboard, an HPLC system and a drying oven. The equipment and fume-cupboard figures are assumptions; in a real project they come from the manufacturers’ data.
               </p>
-
               <div class="bg-slate-50 rounded-xl p-6 my-8 not-prose">
                 <h3 class="font-bold text-slate-900 mb-4">Planning data</h3>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
                   <div>
-                    <p class="text-gray-500 mb-1">Floor area</p>
+                    <p class="text-gray-500 mb-1">Usable floor area</p>
                     <p class="font-medium text-slate-900">30 m² (12.0 × 2.5 m net)</p>
                   </div>
                   <div>
@@ -779,34 +639,25 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                     <p class="font-medium text-slate-900">2 people</p>
                   </div>
                   <div>
-                    <p class="text-gray-500 mb-1">Internal heat load (equipment)</p>
+                    <p class="text-gray-500 mb-1">Minimum air volume to TRGS 526 no. 6.2.5</p>
+                    <p class="font-medium text-slate-900">30 m² × 25 m³/(h·m²) = 750 m³/h</p>
+                  </div>
+                  <div>
+                    <p class="text-gray-500 mb-1">Equivalent air change</p>
+                    <p class="font-medium text-slate-900">750 ÷ 81 ≈ 9.3 per hour</p>
+                  </div>
+                  <div>
+                    <p class="text-gray-500 mb-1">Fume cupboard (assumption)</p>
+                    <p class="font-medium text-slate-900">750 m³/h extract per manufacturer</p>
+                  </div>
+                  <div>
+                    <p class="text-gray-500 mb-1">Internal equipment heat load (assumption)</p>
                     <p class="font-medium text-slate-900">approx. 3,500 W</p>
-                  </div>
-                  <div>
-                    <p class="text-gray-500 mb-1">Fume cupboard 1.20 m wide</p>
-                    <p class="font-medium text-slate-900">750 m³/h extract</p>
-                  </div>
-                  <div>
-                    <p class="text-gray-500 mb-1">Total air quantity (10× AC)</p>
-                    <p class="font-medium text-slate-900">810 m³/h</p>
-                  </div>
-                  <div>
-                    <p class="text-gray-500 mb-1">Cooling capacity (calculated)</p>
-                    <p class="font-medium text-slate-900">8.5 kW</p>
-                  </div>
-                  <div>
-                    <p class="text-gray-500 mb-1">Heating capacity</p>
-                    <p class="font-medium text-slate-900">4 kW (electric)</p>
-                  </div>
-                  <div>
-                    <p class="text-gray-500 mb-1">Pressure control</p>
-                    <p class="font-medium text-slate-900">−15 Pa (negative pressure)</p>
                   </div>
                 </div>
               </div>
-
               <p class="text-gray-600 leading-relaxed mb-6">
-                In this example the fume cupboard dominates the air quantity: 750 of 810 m³/h is attributable to the fume cupboard alone. The remaining 60 m³/h covers occupancy ventilation. Supply air is blown in via ceiling outlets in the rear of the container, flows past the workplaces and is extracted at the fume cupboard and via a transfer to extract. The cooling plant – a split air-conditioning unit with 10 kW cooling capacity – pre-cools the supply air to 16 °C before it enters the room.
+                Result: if all room extract is routed through the fume cupboard, its assumed 750 m³/h covers the minimum air volume as long as it runs at full performance; TRGS 526 expressly allows this (no. 6.2.5 para. 1). If the fume cupboard is turned down, a separate room extract must secure the 750 m³/h, because ventilation must be effective at all times. The cooling capacity follows from equipment heat, occupants, lighting, solar gain and the incoming outdoor air and is calculated for the site.
               </p>
 
               <h2 class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6" id="smart-lab">
@@ -899,10 +750,10 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                 Conclusion: HVAC is not comfort – it is the foundation
               </h2>
               <p class="text-gray-600 leading-relaxed mb-6">
-                The HVAC of a laboratory container is not a comfort question. It is a basic technical requirement that decides the usability of the entire laboratory. Anyone who saves here saves in the wrong place – because inaccurate measurement results, staff health and official conditions later cost a multiple of the planning effort saved.
+                The HVAC of a laboratory container is not a question of comfort. It is a basic technical requirement that decides whether the whole laboratory can be used. Designing too tightly here risks unreliable measurement results, hazards for staff and follow-up demands from the authorities.
               </p>
               <p class="text-gray-600 leading-relaxed mb-6">
-                The good news: with the right planning, a laboratory container is able to achieve the same HVAC standards as a conventional laboratory building – at a considerably shorter realisation time and with greater flexibility. What is decisive is that <a href="/en/services/planning" class="text-[#5c7300] font-medium hover:underline">TGA specialist planning</a> is integrated into the <a href="/en/magazine/lab-container-project-process" class="text-[#5c7300] font-medium hover:underline">project process</a> from the outset – not as a subsequent appendix, but as a parallel planning strand.
+                With the right design, a laboratory container meets the same rules as a laboratory building, because TRGS 526 and TRBA 100 do not distinguish by construction method. What matters is that <a href="/en/services/planning" class="text-[#5c7300] font-medium hover:underline">building-services design</a> is part of the <a href="/en/magazine/lab-container-project-process" class="text-[#5c7300] font-medium hover:underline">project process</a> from the start, as a parallel design strand rather than an afterthought.
               </p>
               <p class="text-gray-600 leading-relaxed mb-6">
                 Planexus takes on the complete HVAC planning for laboratory containers: from the needs analysis via the cooling-load calculation through to commissioning and documentation. We plan to DIN 1946-7, TRGS 526 and the relevant sector standards in each case – for the entire DACH region.
@@ -919,6 +770,23 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                 </a>
               </div>
 
+              <div class="border-t border-gray-200 pt-6 mt-12 not-prose" id="quellen">
+                <h3 class="font-bold text-slate-900 mb-3">Sources (checked on 10 December 2026)</h3>
+                <ul class="list-disc pl-6 space-y-1 text-xs text-gray-600">
+                  <li>TRGS 526 “Laboratorien”, February 2008 edition (BAuA) – nos. 4.11.1, 6.2.5, 6.3.1, 7.1, 7.3</li>
+                  <li>TRBA 100 “Schutzmaßnahmen für Tätigkeiten mit biologischen Arbeitsstoffen in Laboratorien”, November 2025 edition (GMBl no. 34–37 of 10.11.2025, 1st amendment GMBl no. 39 of 19.11.2025) – nos. 4.3, 4.4.1, 4.4.2</li>
+                  <li>ASR A3.6 “Lüftung”, January 2012 edition, last amended GMBl 2018, p. 474 – nos. 2, 4.3, 6.3, Tables 1 and 2</li>
+                  <li>ASR A3.5 “Raumtemperatur”, June 2010 edition, last amended GMBl 2022, p. 198 – nos. 4.2, 4.4, Table 1</li>
+                  <li>DGUV, Fachbereich AKTUELL FBRCI-022 “Energie-Einsparung in Laboratorien”, laboratories section, as of 5 December 2022</li>
+                  <li>DIN 1946-7:2022-08 “Raumlufttechnik – Teil 7: Raumlufttechnische Anlagen in Laboratorien” – scope and replacement note according to DIN Media</li>
+                  <li>EU GMP Guide, Annex 1 “Manufacture of Sterile Medicinal Products”, 2022 version (European Commission) – nos. 4.14, 4.29, 4.32, Table 1</li>
+                  <li>DIN EN 1822-1:2019-10 – H13/H14 efficiencies according to publicly available manufacturer data sheets based on this standard</li>
+                  <li>DIN EN 14175-6 “Abzüge – Teil 6: Abzüge mit variablem Luftstrom” – title according to DIN Media</li>
+                  <li>Regulation (EU) 2024/573 on fluorinated greenhouse gases – Art. 5</li>
+                  <li>ÖNORM H 6020 “Lüftungstechnische Anlagen für medizinisch genutzte Räume” (Austrian Standards); SIA 382/1:2025 according to suissetec information sheet LUEF251</li>
+                </ul>
+              </div>
+
               <h2 class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6" id="faq">
                 Frequently asked questions (FAQ)
               </h2>
@@ -930,7 +798,7 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 group-open:rotate-180 transition-transform"><polyline points="6 9 12 15 18 9"/></svg>
                   </summary>
                   <div class="p-6 pt-0 text-gray-600">
-                    DIN 1946-7 requires at least 25 m³/h per person and, in addition, an eightfold air change per hour for laboratory rooms. For work with hazardous substances under TRGS 526 the requirement can rise to a 10- to 15-fold air change. In <a href="/en/magazine/gmp-cleanroom-container-pharma-production" class="text-[#5c7300] font-medium hover:underline">cleanrooms</a> still higher values apply depending on the ISO class – up to a 600-fold air change in ISO class 5.
+                    For laboratories handling hazardous substances, TRGS 526 no. 6.2.5 gives an air volume of 25 m³/h per m² of usable laboratory floor area – based on floor area, not on the number of people. For 30 m² that is 750 m³/h; with a room height of 2.7 m it is roughly a ninefold air change. Less is only permitted if the risk assessment shows that it is permanently sufficient for the intended work; such laboratories are marked at the entrance with “Achtung: Reduzierter Luftwechsel!” (Caution: reduced air change). In individual cases the risk assessment may also require more air. More on this in our article on <a href="/en/magazine/laboratory-room-requirements-germany" class="text-[#5c7300] font-medium hover:underline">laboratory room requirements in Germany</a>.
                   </div>
                 </details>
                 <details class="group border border-gray-200 rounded-xl overflow-hidden">
@@ -939,7 +807,7 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 group-open:rotate-180 transition-transform"><polyline points="6 9 12 15 18 9"/></svg>
                   </summary>
                   <div class="p-6 pt-0 text-gray-600">
-                    In standard laboratories 20 to 25 °C with a maximum fluctuation of ±2 K. For analytical laboratories accredited to DIN EN ISO 17025, tighter tolerances of ±1 K or ±0.5 K often apply. In GMP areas, temperature and humidity are additionally documented and monitored. The exact requirement depends on the type of use and the analytical methods employed.
+                    The German workplace rule ASR A3.5 sets minimum values: for light work, 20 °C when seated and 19 °C when standing or walking. The air temperature should not exceed +26 °C. Tighter values and tolerances come from the analytical methods and the manufacturers’ specifications for the instruments. They are fixed before design starts, because they determine the cooling capacity.
                   </div>
                 </details>
                 <details class="group border border-gray-200 rounded-xl overflow-hidden">
@@ -948,7 +816,7 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 group-open:rotate-180 transition-transform"><polyline points="6 9 12 15 18 9"/></svg>
                   </summary>
                   <div class="p-6 pt-0 text-gray-600">
-                    Not always, but in many cases yes. For work with hazardous substances, biological agents (<a href="/en/magazine/bsl-2-bsl-3-container-lab" class="text-[#5c7300] font-medium hover:underline">BSL-2/BSL-3</a>) or odorous substances, negative pressure is prescribed in order to prevent the spread of contaminated air. Typical differential pressure is −10 to −30 Pa relative to adjacent areas. For cleanrooms with product protection, by contrast, positive pressure is used.
+                    For biological agents at containment level 3, yes: TRBA 100 (no. 4.4.2) requires a constant, controlled negative pressure, a pressure gradient between airlock and laboratory, visual and audible monitoring and HEPA-filtered extract air. For containment level 2, TRBA 100 does not prescribe negative pressure (see <a href="/en/magazine/bsl-2-bsl-3-container-lab" class="text-[#5c7300] font-medium hover:underline">containment levels 2 and 3 in a container</a>). For hazardous-substance laboratories, TRGS 526 requires that contaminated extract air does not return to work areas. The size of the pressure difference is set in the design.
                   </div>
                 </details>
                 <details class="group border border-gray-200 rounded-xl overflow-hidden">
@@ -957,7 +825,7 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 group-open:rotate-180 transition-transform"><polyline points="6 9 12 15 18 9"/></svg>
                   </summary>
                   <div class="p-6 pt-0 text-gray-600">
-                    HVAC accounts for 40 to 60 % of the total energy consumption of a laboratory container. Through <a href="/en/magazine/sustainability-lab-construction-energy-efficiency" class="text-[#5c7300] font-medium hover:underline">measures such as heat recovery, demand-controlled ventilation and EC fans</a>, consumption can be reduced by 30 to 50 %. The investment in energy-efficient technology typically pays for itself within 2 to 4 years.
+                    According to the DGUV laboratories section (Fachbereich AKTUELL FBRCI-022), the main energy consumption in laboratories comes from supplying and extracting air and from heating the supply air. How high it is in a given container depends on air volume, fume cupboards, equipment heat and location, and is calculated for each project. Savings come from <a href="/en/magazine/sustainability-lab-construction-energy-efficiency" class="text-[#5c7300] font-medium hover:underline">heat recovery without returning extract air, demand-controlled air volumes and setback outside working hours</a> – always within the risk assessment.
                   </div>
                 </details>
                 <details class="group border border-gray-200 rounded-xl overflow-hidden">
@@ -966,7 +834,7 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 group-open:rotate-180 transition-transform"><polyline points="6 9 12 15 18 9"/></svg>
                   </summary>
                   <div class="p-6 pt-0 text-gray-600">
-                    In the supply air at least F7 filters (ISO ePM1 60 %), in cleanrooms HEPA H13 or H14. In the extract, activated-carbon filters for solvents and HEPA filters for biological agents. The filter class depends on the type of use, the hazardous-substance class and the protection objective – personnel protection, product protection or environmental protection.
+                    In the supply air, fine filters whose class depends on outdoor air quality and use. Cleanrooms receive high-efficiency particulate air (HEPA) filters: to DIN EN 1822-1, an H13 filter retains at least 99.95 % and an H14 filter at least 99.995 % of particles at the most penetrating particle size. In the extract air, TRBA 100 requires HEPA filters or an equivalent device at containment level 3. Activated carbon can retain solvent vapours, but it does not make contaminated extract air suitable for recirculation.
                   </div>
                 </details>
                 <details class="group border border-gray-200 rounded-xl overflow-hidden">
@@ -975,7 +843,7 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                     <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 group-open:rotate-180 transition-transform"><polyline points="6 9 12 15 18 9"/></svg>
                   </summary>
                   <div class="p-6 pt-0 text-gray-600">
-                    Yes. Planexus takes on the complete TGA specialist planning including the ventilation and HVAC concept, cooling-load calculation, negative-pressure concept and filter selection. We plan to DIN 1946-7, TRGS 526 and the relevant sector standards in each case – from the needs analysis through to commissioning. <a href="/en/contact" class="text-[#5c7300] font-medium hover:underline">Get in touch.</a>
+                    Yes. Planexus takes on the complete building-services design, including the ventilation and HVAC concept, cooling-load calculation, negative-pressure concept and filter selection. We plan to DIN 1946-7, TRGS 526 and the relevant sector standards in each case – from the needs analysis through to commissioning. <a href="/en/contact" class="text-[#5c7300] font-medium hover:underline">Get in touch.</a>
                   </div>
                 </details>
               </div>
