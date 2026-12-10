@@ -1,0 +1,447 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import RelatedArticles from '../../../components/RelatedArticles.astro';
+import LeadMagnetLastenheft from '../../../components/LeadMagnetLastenheft.astro';
+import Picture from '../../../components/Picture.astro';
+
+const pageUrl = "https://planexus.de/en/magazine/expanding-laboratory-space";
+const headline = "Expanding laboratory space: refurbishment, new build or module?";
+const description = "Expanding laboratory space: refurbish, build new or add a lab module? Compared on the existing building, permit, live operation and removal, with sources.";
+const heroImage = "/attached_assets/Laborcontainer_010_1769690502589.jpg";
+
+const faqs = [
+  {
+    q: "Does a modular laboratory extension need a building permit in Germany?",
+    a: "As a rule, yes. A lab module is a structure even if it rests on the ground under its own weight (§ 2(1) of the Model Building Code, MBO). Under the MBO, only single-storey buildings of up to 10 m² gross floor area outside undeveloped outer areas are exempt; in Bavaria the limit is 75 m³ gross volume. The permit can be granted for a limited period (§ 72(3) MBO). The building code of the federal state where the module stands is decisive."
+  },
+  {
+    q: "Is converting office space into laboratory space subject to a permit?",
+    a: "Usually, yes. Construction, alteration and change of use generally require a building permit (§ 59(1) MBO). A change of use is only exempt if the new use is not subject to different public-law requirements from the old one (§ 61(2) MBO). A laboratory handling hazardous substances normally brings different ventilation and fire-safety requirements from an office."
+  },
+  {
+    q: "Can the laboratory keep working during the expansion?",
+    a: "That depends on whether the construction site can be separated from the area in use and whether those areas can be supplied independently. The HIS study on laboratory buildings names exactly this as a decision criterion. If anything changes during operation, the risk assessment must be updated (DGUV FBRCI-022). A module next to the building is built largely outside the laboratory in use."
+  },
+  {
+    q: "When is refurbishing an existing building no longer worthwhile?",
+    a: "When the building structure does not suit a laboratory: storey height too low, no spare capacity in shafts and ventilation, a load-bearing structure with no margin. The HIS study notes that the necessary interventions can be so serious that refurbishment costs reach the cost of a new building. Buildings from the late 1960s and 1970s, by contrast, often have grids and shafts that adapt well."
+  },
+  {
+    q: "What ceiling height does a laboratory with fume cupboards need?",
+    a: "The legal minimum in Germany is set by workplace rule ASR A1.2 at a clear height of 2.50 to 3.00 metres depending on room size. For laboratories with fume cupboards, the HIS study on laboratory buildings assumes a clear room height of at least 3.00 metres. With the services zone and floor construction, that gives a storey height of 3.80 to 4.00 metres."
+  },
+  {
+    q: "Can a lab module be connected to the existing building's ventilation?",
+    a: "Only if the existing system has spare capacity. Laboratories need adequate technical ventilation that is effective at all times; the design value in TRGS 526 is 25 m³ per hour per square metre of floor area (no. 6.2.5). If the reserve is not enough, the module gets its own ventilation system, designed to DIN 1946-7."
+  },
+  {
+    q: "Does TRGS 526 also apply to existing laboratories?",
+    a: "The scope in no. 1 of TRGS 526 does not distinguish between new, refurbished and existing laboratories. It covers laboratories in which work is carried out with hazardous substances. The rule contains no separate transitional provision for existing buildings."
+  },
+  {
+    q: "What happens to the module when it is no longer needed?",
+    a: "Depending on the concept, modules can be dismantled and reused, according to the German Bundestag research service's briefing on modular construction. At a new site the module needs a new building permit. With a time-limited permit, the question of an extension belongs in the plan early on, because interim solutions often stay longer than planned."
+  }
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "inLanguage": "en",
+  "headline": headline,
+  "description": description,
+  "author": { "@type": "Person", "name": "Thomas Boss", "url": "https://planexus.de/en/team/thomas-boss", "jobTitle": "Shareholder & Technical Director", "worksFor": { "@type": "Organization", "name": "Planexus GmbH", "url": "https://planexus.de/en" } },
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "image": `https://planexus.de${heroImage}`,
+  "publisher": { "@type": "Organization", "name": "Planexus GmbH", "logo": { "@type": "ImageObject", "url": "https://planexus.de/images/planexus-logo.png" } },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": pageUrl },
+  "about": [
+    { "@type": "Thing", "name": "Laboratory expansion" },
+    { "@type": "Thing", "name": "Modular construction" },
+    { "@type": "Thing", "name": "Model Building Code (MBO)" },
+    { "@type": "Thing", "name": "TRGS 526 Laboratories" }
+  ],
+  "citation": [
+    "https://www.dibt.de/fileadmin/dibt-website/Dokumente/Rechtsgrundlagen/MBO.pdf",
+    "https://www.gesetze-bayern.de/Content/Document/BayBO-57",
+    "https://vorschriften.bgn-branchenwissen.de/daten/tr/trgs526/1.htm",
+    "https://vorschriften.bgn-branchenwissen.de/daten/tr/trgs526/6.htm",
+    "https://publikationen.dguv.de/widgets/pdf/download/article/4669",
+    "https://www.hof.uni-halle.de/documents/t1585.pdf",
+    "https://www.bundestag.de/resource/blob/952002/24faff248c601efd3f2f0d26a4d4ff70/WD-8-024-23-pdf-data.pdf",
+    "https://www.dinmedia.de/de/norm/din-1946-7/355461283"
+  ]
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://planexus.de/en" },
+    { "@type": "ListItem", "position": 2, "name": "Magazine", "item": "https://planexus.de/en/magazine" },
+    { "@type": "ListItem", "position": 3, "name": "Expanding laboratory space", "item": pageUrl }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "en",
+  "mainEntity": faqs.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a }
+  }))
+};
+
+const linkClass = "text-[#5c7300] font-medium underline underline-offset-2 hover:no-underline";
+const td = "p-3 border border-gray-200 align-top";
+const th = "p-3 text-left align-top";
+const arrow = "text-[#5c7300] font-bold";
+const chevron = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#bbd700" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`;
+const furtherLinks = [
+  { href: "/en/magazine/lab-container-permits-building-law", label: "Permits and building law" },
+  { href: "/en/magazine/temporary-lab-renovation-rental-containers", label: "Temporary labs during renovation" },
+  { href: "/en/magazine/laboratory-room-requirements-germany", label: "Laboratory room requirements" },
+  { href: "/en/magazine/lab-container-hvac-ventilation-standards", label: "Climate control and ventilation" },
+  { href: "/en/magazine/lab-containers-rent-or-buy", label: "Rent or buy?" },
+  { href: "/en/services/modular-construction", label: "Modular construction at Planexus" },
+  { href: "/en/lab-containers", label: "Lab containers at a glance" },
+];
+---
+
+<Layout
+  type="article"
+  title="Expanding lab space: refurbish, new build or module?"
+  description={description}
+  canonical="/en/magazine/expanding-laboratory-space"
+  ogImage={heroImage}
+>
+  <div class="pt-20 min-h-screen bg-white">
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+    <section class="relative py-20 bg-slate-900 text-white overflow-hidden">
+      <div class="absolute inset-0 bg-[url('/attached_assets/Laborcontainer_010_1769690502589.webp')] bg-cover bg-center opacity-30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/90 to-slate-900/70"></div>
+      <div class="container mx-auto px-4 relative z-10">
+        <div class="max-w-4xl mx-auto">
+          <div class="flex flex-wrap items-center gap-4 mb-6">
+            <span class="bg-primary/20 text-primary px-4 py-1.5 rounded-full text-sm font-medium flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              Guide
+            </span>
+            <span class="text-gray-400 text-sm flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              12 min read
+            </span>
+          </div>
+          <h1 class="text-3xl md:text-5xl font-heading font-bold mb-6 leading-tight">
+            Expanding laboratory space: refurbishment, new build or module?
+          </h1>
+          <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+            Three routes to more lab space, compared on the same criteria: suitability of the existing building, building permit, operation during works, connection to services and what happens to the space at the end
+          </p>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-400">
+            <span class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+              <time datetime="2026-12-10">Updated 10 December 2026</time>
+            </span>
+            <a href="/en/team/thomas-boss" class="flex items-center gap-2 hover:text-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Thomas Boss, Technical Director Planexus
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav aria-label="Breadcrumb" class="bg-slate-50 border-b border-gray-100 py-4">
+      <div class="container mx-auto px-4">
+        <div class="flex items-center gap-2 text-sm text-gray-500">
+          <a href="/en" class="hover:text-primary">Home</a>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          <a href="/en/magazine" class="hover:text-primary">Magazine</a>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          <span class="text-[#5c7300] font-medium">Expanding laboratory space</span>
+        </div>
+      </div>
+    </nav>
+
+    <article class="py-16">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-8 min-w-0">
+            <div class="prose prose-lg max-w-none">
+
+              <p class="text-xl text-gray-700 leading-relaxed mb-6">
+                New projects, new instruments, more staff: at some point the laboratory space runs out. Then there are three routes to choose from. You refurbish existing space, you build new, or you place a laboratory module next to the building. Which route fits is rarely decided by price alone. Usually the existing building decides.
+              </p>
+
+              <div class="bg-slate-50 border-l-4 border-primary rounded-r-2xl p-6 my-8 not-prose">
+                <p class="text-sm uppercase tracking-wider text-[#5c7300] font-bold mb-2">In brief</p>
+                <p class="text-gray-800 leading-relaxed">
+                  If you want to <strong class="text-slate-900">expand a laboratory</strong>, check the existing building first: storey height, shaft reserves and ventilation capacity. For laboratories with fume cupboards, the HIS study on laboratory buildings assumes a storey height of 3.80 to 4.00 m. Without these reserves, <strong class="text-slate-900">refurbishment</strong> can cost as much as a <strong class="text-slate-900">new build</strong>. A <strong class="text-slate-900">lab module</strong> is built largely outside ongoing operations. As a rule it needs a building permit, which can also be granted for a limited period (§ 2(1), § 72(3) of the German Model Building Code, MBO). Where hazardous substances are handled, TRGS 526 applies to all three routes.
+                </p>
+              </div>
+
+              <div class="bg-white border border-gray-200 rounded-2xl p-6 my-8 not-prose">
+                <p class="font-bold text-slate-900 mb-3">Contents</p>
+                <ol class="space-y-2 text-sm text-gray-700 list-decimal list-inside">
+                  <li><a href="#three-routes" class={linkClass}>Three routes to more laboratory space</a></li>
+                  <li><a href="#comparison" class={linkClass}>The comparison at a glance</a></li>
+                  <li><a href="#existing-building" class={linkClass}>Is the existing building suitable for a lab?</a></li>
+                  <li><a href="#permit" class={linkClass}>Which permit does each route need?</a></li>
+                  <li><a href="#live-operation" class={linkClass}>Keeping the lab running during the expansion</a></li>
+                  <li><a href="#connection" class={linkClass}>Connecting module and existing building</a></li>
+                  <li><a href="#time" class={linkClass}>Where the construction method saves time and where it does not</a></li>
+                  <li><a href="#temporary" class={linkClass}>Temporary or permanent?</a></li>
+                  <li><a href="#decision" class={linkClass}>Deciding in five questions</a></li>
+                  <li><a href="#misconceptions" class={linkClass}>Three common misconceptions</a></li>
+                </ol>
+              </div>
+
+              <h2 id="three-routes" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Three routes to more laboratory space</h2>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                <strong class="text-slate-900">Refurbishment</strong> means existing space becomes laboratory space, such as offices, storage or an outdated lab. The building stays; services and fit-out are renewed or extended.
+              </p>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                <strong class="text-slate-900">New build</strong> means a new laboratory building or extension in conventional construction, designed and built on site.
+              </p>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                <strong class="text-slate-900">Module</strong> means prefabricated room modules are built in a factory, transported to the site and placed side by side, on top of or behind one another and connected there. That is how the German Bundestag's research service describes it in its briefing on modular construction (WD 8 – 3000 – 024/23). A <a href="/en/lab-containers" class={linkClass}>lab container</a> is the compact form: a module that arrives as a finished laboratory with fume cupboards, services and ventilation. It can stand alone, dock onto the building or form a laboratory building of its own as a group of modules.
+              </p>
+
+              <h2 id="comparison" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">The comparison at a glance</h2>
+              <div class="overflow-x-auto my-8 not-prose">
+                <table class="w-full min-w-[640px] text-sm border-collapse">
+                  <caption class="text-left text-sm text-gray-500 pb-2">Refurbishment, new build and module on the same criteria</caption>
+                  <thead><tr class="bg-slate-900 text-white"><th scope="col" class={th}>Criterion</th><th scope="col" class={th}>Refurbishment</th><th scope="col" class={th}>New build</th><th scope="col" class={th}>Module / lab container</th></tr></thead>
+                  <tbody class="text-gray-700">
+                    <tr><th scope="row" class={`${td} text-left font-semibold text-slate-900`}>Precondition</th><td class={td}>Storey height, shafts and ventilation with spare capacity</td><td class={td}>A building plot in the right place</td><td class={td}>Installation area, access for transport and crane, connections</td></tr>
+                    <tr class="bg-slate-50"><th scope="row" class={`${td} text-left font-semibold text-slate-900`}>Permit</th><td class={td}>Alteration or change of use, usually subject to a permit (§ 59, § 61(2) MBO)</td><td class={td}>Building permit; for universities or hazardous substances often a special building</td><td class={td}>Building permit, also possible for a limited period (§ 72(3) MBO)</td></tr>
+                    <tr><th scope="row" class={`${td} text-left font-semibold text-slate-900`}>Operation during works</th><td class={td}>Only with a separated site and independent supply, otherwise interim space is needed</td><td class={td}>Existing building keeps running, site is outside</td><td class={td}>Existing building keeps running; on-site work is limited to foundation, placement and connection</td></tr>
+                    <tr class="bg-slate-50"><th scope="row" class={`${td} text-left font-semibold text-slate-900`}>Construction time on site</th><td class={td}>Depends on interventions and any contaminants found</td><td class={td}>Longest, shell and fit-out on site</td><td class={td}>Shortest, because prefabrication happens in the factory</td></tr>
+                    <tr><th scope="row" class={`${td} text-left font-semibold text-slate-900`}>Later changes</th><td class={td}>Limited by the building</td><td class={td}>Freely plannable if reserves are provided</td><td class={td}>Add further modules; changes to finished modules are more involved</td></tr>
+                    <tr class="bg-slate-50"><th scope="row" class={`${td} text-left font-semibold text-slate-900`}>End of use</th><td class={td}>Space stays in the building</td><td class={td}>Building stays</td><td class={td}>Depending on the concept, dismantling and reuse; new permit at a new site</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                The table shows tendencies, not fixed values. Whether a refurbishment works depends on the individual building. That is why checking the existing building comes first.
+              </p>
+
+              <h2 id="existing-building" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Is the existing building suitable for a lab?</h2>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                The most thorough publicly available planning basis for German laboratory buildings is a study by HIS Hochschul-Informations-System GmbH (now HIS-HE), funded by the Federal Ministry of Education and Research: “Forschungszentren und Laborgebäude”, Forum Hochschule 9|2007. It dates from 2007; its building principles still apply. Three points from it decide whether a refurbishment is viable.
+              </p>
+              <h3 class="text-xl font-heading font-bold text-slate-900 mt-8 mb-4">1. Storey height</h3>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Laboratories with fume cupboards need a clear room height of at least 3.00 m, the study says. With the services zone and floor construction, that gives a minimum storey height of 3.80 to 4.00 metres. Whether an existing floor achieves this can be read from the as-built drawings. The legal minimum height under workplace rule ASR A1.2 is lower; it is covered in <a href="/en/magazine/laboratory-room-requirements-germany" class={linkClass}>laboratory room requirements</a>. Above the fume cupboards, though, space gets tight, because extract ducts, cable trays and luminaires compete for the same room.
+              </p>
+              <h3 class="text-xl font-heading font-bold text-slate-900 mt-8 mb-4">2. Shafts and ventilation</h3>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Laboratories need adequate technical ventilation that is effective at all times. The design value in TRGS 526 is an air change of 25 m³ per hour per square metre of floor area (no. 6.2.5). Anyone converting office or storage space into a laboratory needs room for the supply and extract ducts and a system that delivers these volumes. The HIS study recommends sizing ventilation shafts and plant “for growth” from the outset. Where that headroom is missing, retrofitting ventilation can prove “uneconomic or impossible”.
+              </p>
+              <h3 class="text-xl font-heading font-bold text-slate-900 mt-8 mb-4">3. Structure and year of construction</h3>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                According to the HIS study, the interventions needed in an unsuitable building structure can be so serious that refurbishment costs reach the cost of a new building. Buildings from the late 1960s and 1970s, by contrast, often have generous grids and shafts and therefore good preconditions. For older buildings, a survey for contaminants such as asbestos belongs in the condition assessment before any components are opened up.
+              </p>
+
+              <h2 id="permit" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Which permit does each route need?</h2>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                The sections below come from the German Model Building Code (Musterbauordnung, MBO, version amended on 26/27 September 2024). The building code of the federal state where the project is located is binding; the states largely adopt the MBO but differ in thresholds.
+              </p>
+              <ul class="space-y-3 text-gray-700 mb-6 not-prose">
+                <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span><strong class="text-slate-900">Refurbishment and change of use:</strong> construction, alteration and change of use of structures require a building permit (§ 59(1)). A change of use is only exempt if the new use is not subject to different public-law requirements from the old one (§ 61(2)). A laboratory handling hazardous substances normally has different ventilation and fire-safety requirements from an office. The conversion is therefore usually subject to a permit.</span></li>
+                <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span><strong class="text-slate-900">New build:</strong> a regular building permit. Universities and structures involving the handling or storage of substances with a risk of explosion or increased fire risk count as special buildings (§ 2(4) nos. 13 and 19). The building authority decides the classification in each case.</span></li>
+                <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span><strong class="text-slate-900">Module:</strong> a placed module is a structure even if it only rests on the ground under its own weight (§ 2(1)). Under the MBO, only single-storey buildings of up to 10 m² gross floor area outside undeveloped outer areas are exempt (§ 61(1) no. 1a); in Bavaria the limit is 75 m³ gross volume (Art. 57 BayBO). A lab module exceeds this. The building permit can be granted for a limited period (§ 72(3)).</span></li>
+                <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span><strong class="text-slate-900">Type approval:</strong> for structures erected in the same design, or to a defined system, at several locations, there is type approval (§ 72a). It does not release the builder from the duty to go through a building-control procedure, but the authority does not re-examine the questions already decided in it.</span></li>
+              </ul>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Alongside building law, the operator's specialist procedures apply, such as notifications under biological agents or genetic engineering law. The process, typical documents and timelines are covered in <a href="/en/magazine/lab-container-permits-building-law" class={linkClass}>permits and building law for lab containers</a>. For laboratories working with biological agents, <a href="/en/magazine/s1-s2-lab-requirements-germany" class={linkClass}>S2 lab requirements</a> summarises the obligations.
+              </p>
+
+              <figure class="my-10 not-prose">
+                <Picture
+                  src={heroImage}
+                  alt="Single-storey container building with a light grey facade, white windows and ventilation ducts on the roof, grass in the foreground and a hall behind"
+                  width={1980}
+                  height={1485}
+                  loading="lazy"
+                  class="w-full h-auto rounded-2xl shadow-lg"
+                />
+                <figcaption class="text-sm text-gray-500 mt-3 text-center italic">
+                  A container building made of several modules; the ventilation ducts run across the roof.
+                </figcaption>
+              </figure>
+
+              <h2 id="live-operation" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Keeping the lab running during the expansion</h2>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                For many laboratories this is the real question. The HIS study frames it as a checkpoint: is there replacement space for moving users out completely or partly, or can the refurbishment be carried out during operation, with independent technical supply to individual areas and separation of the construction site from the area in use?
+              </p>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                In refurbishment this is rarely simple. Ventilation, drainage and services often run through shared risers, and an intervention in one place affects several floors. For every change during operation, the risk assessment must be updated and the effectiveness of protective measures checked (DGUV Fachbereich AKTUELL FBRCI-022).
+              </p>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                A module, by contrast, is mostly built in the factory. On site there is the foundation, placement and connection. That gives it two roles. The module can be the permanent expansion. It can also be the interim space that makes refurbishing the existing building possible in the first place. How such an interim laboratory is planned is covered in <a href="/en/magazine/temporary-lab-renovation-rental-containers" class={linkClass}>temporary labs during renovation</a>.
+              </p>
+
+              <h2 id="connection" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Connecting module and existing building</h2>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                A module can stand alone or be connected to the building via a link. Four points need clarifying early.
+              </p>
+              <ul class="space-y-3 text-gray-700 mb-6 not-prose">
+                <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span><strong class="text-slate-900">Ventilation:</strong> does the existing system have capacity for another 25 m³ per hour per square metre? If not, the module gets its own ventilation system. Laboratory ventilation is designed to DIN 1946-7 (2022-08 edition). The values involved are covered in <a href="/en/magazine/lab-container-hvac-ventilation-standards" class={linkClass}>climate control and ventilation</a>.</span></li>
+                <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span><strong class="text-slate-900">Energy:</strong> the main energy demand in laboratories lies predominantly in providing technical supply and extract air (DGUV FBRCI-022). Every additional square metre of laboratory increases that demand. It belongs in the operating-cost calculation for each of the three routes. Approaches are shown in <a href="/en/magazine/sustainability-lab-construction-energy-efficiency" class={linkClass}>sustainability in laboratory construction</a>.</span></li>
+                <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span><strong class="text-slate-900">Services and drainage:</strong> power, water, laboratory waste water, data and, where needed, gases must reach the installation area. Routes and connection points often determine where the module can stand.</span></li>
+                <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span><strong class="text-slate-900">Foundation and fire protection:</strong> the installation area must carry the loads; the foundation is designed for the site (see <a href="/en/magazine/lab-container-installation-foundation-statics" class={linkClass}>installation and structural design</a>). At the link to the existing building, separation distances or fire walls are part of the permit procedure (see <a href="/en/magazine/lab-container-fire-protection" class={linkClass}>fire protection in lab containers</a>).</span></li>
+              </ul>
+
+              <h2 id="time" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Where the construction method saves time and where it does not</h2>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Manufacturers advertise percentages by which modular construction is said to be faster. We have not found an independent measurement of this for laboratory buildings. The mechanism is documented. Because components are prefabricated, construction times can be shortened considerably, according to the Bundestag briefing. In a 2026 article on modular houses, the engineering portal ingenieur.de notes that they mainly shorten construction time on site, not automatically the overall project duration.
+              </p>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                For planning, this means: needs analysis, design and permitting take their time on all three routes. With a module, factory production and site preparation run in parallel. The briefing also names the downside: changes to prefabricated components can be more involved, and transport brings logistical demands. Defining the laboratory requirements completely before production starts avoids both. A <a href="/en/magazine/lab-container-tender-specifications" class={linkClass}>specification</a> helps. How a project runs from idea to handover is described in <a href="/en/magazine/lab-container-project-process" class={linkClass}>project process</a>.
+              </p>
+
+              <h2 id="temporary" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Temporary or permanent?</h2>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Depending on the concept, modules can be dismantled and reused (Bundestag briefing). That makes them attractive for time-limited needs: third-party funded projects, studies, bridging the gap until a new building is ready. At a new site, however, the module needs a new building permit.
+              </p>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Interim solutions often become permanent. The HIS study gives an example from TU Ilmenau, where a cleanroom container was set up as a stopgap in 1991. It remained in place for more than ten years. Plan the duration honestly. With a time-limited permit, the question of an extension belongs in the plan early on. Whether renting, rent-to-own or buying fits better depends on the period of use; the trade-off is covered in <a href="/en/magazine/lab-containers-rent-or-buy" class={linkClass}>rent vs buy a lab container</a> and on the pages <a href="/en/rent-lab-containers" class={linkClass}>rent lab containers</a> and <a href="/en/buy-lab-containers" class={linkClass}>buy lab containers</a>.
+              </p>
+
+              <h2 id="decision" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Deciding in five questions</h2>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                The first three questions follow the “refurbishment vs new build” checklist in the HIS study; the last two add the modular route.
+              </p>
+              <ol class="space-y-4 text-gray-700 mb-6 not-prose">
+                <li class="flex gap-3"><span class={`${arrow} shrink-0`}>1.</span> <span><strong class="text-slate-900">Is the current site the right one, and is there space there for a new building?</strong> If the site is right but there is no building plot, refurbishment or a module remain.</span></li>
+                <li class="flex gap-3"><span class={`${arrow} shrink-0`}>2.</span> <span><strong class="text-slate-900">Does the building structure fit?</strong> Storey height from 3.80 m, shaft reserves, ventilation with spare capacity. If not, refurbishment gets expensive.</span></li>
+                <li class="flex gap-3"><span class={`${arrow} shrink-0`}>3.</span> <span><strong class="text-slate-900">Can operation continue, or is there replacement space?</strong> If neither, refurbishment needs interim space, and that can be a module.</span></li>
+                <li class="flex gap-3"><span class={`${arrow} shrink-0`}>4.</span> <span><strong class="text-slate-900">How long is the space needed?</strong> A time-limited need points to a module with a time-limited permit; a permanent need to buying, a new build or refurbishment.</span></li>
+                <li class="flex gap-3"><span class={`${arrow} shrink-0`}>5.</span> <span><strong class="text-slate-900">Is there an installation area with access and connections?</strong> Without one, the module is ruled out.</span></li>
+              </ol>
+
+              <h2 id="misconceptions" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Three common misconceptions</h2>
+              <h3 class="text-xl font-heading font-bold text-slate-900 mt-8 mb-4">“A container doesn't need a permit.”</h3>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                For a lab module this is practically never true. The list of exempt, temporarily placed structures in § 61(1) no. 13 MBO names site facilities, scaffolding, toilet trailers, temporary structures for national defence, civil protection or accident relief, structures on approved trade-fair grounds for a maximum of three months, and market stalls. A laboratory is not among them.
+              </p>
+              <h3 class="text-xl font-heading font-bold text-slate-900 mt-8 mb-4">“The module is a temporary structure (Fliegender Bau).”</h3>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Under § 76(1) MBO, a Fliegender Bau is a structure suitable and intended to be repeatedly set up and dismantled at different locations, such as tents or fairground rides. A lab module that stands in one place for years does not fall under this wording. The building authority decides in each case.
+              </p>
+              <h3 class="text-xl font-heading font-bold text-slate-900 mt-8 mb-4">“TRGS 526 doesn't apply to our old laboratory.”</h3>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                The scope of TRGS 526 (no. 1) covers laboratories in which work is carried out with hazardous substances and does not distinguish by year of construction. The rule contains no transitional provision for existing buildings. The same technical requirements therefore apply to refurbishment, new build and module, from ventilation to the emergency shower.
+              </p>
+
+              <div id="checklist" class="bg-slate-50 border border-gray-100 rounded-2xl p-6 md:p-8 my-8 not-prose">
+                <h2 class="text-xl font-heading font-bold text-slate-900 mb-4">Checklist: preparing a laboratory expansion</h2>
+                <ul class="space-y-3 text-gray-700">
+                  <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span>Record space needs, activities and containment level (hazardous substances, S1/S2, GMP)</span></li>
+                  <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span>Clarify the planned period of use: temporary or permanent</span></li>
+                  <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span>Check the existing building: storey height, shafts, ventilation capacity, structure, contaminants</span></li>
+                  <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span>Identify a possible installation area with access and connection points</span></li>
+                  <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span>Involve the building authority early: procedure, special building, time limit</span></li>
+                  <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span>Plan operation during works and update the risk assessment</span></li>
+                  <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span>Include ventilation operating costs for every option</span></li>
+                </ul>
+              </div>
+
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Planexus designs and builds lab containers and modular laboratories, manufactured at the Haigerloch plant, for rent or purchase. How we work is described on the <a href="/en/services/modular-construction" class={linkClass}>modular construction</a> page. The checklist above shows what you can prepare for an enquiry.
+              </p>
+
+              <div class="flex flex-col sm:flex-row gap-5 items-start bg-white border border-gray-200 rounded-2xl p-6 my-10 not-prose">
+                <div class="shrink-0 w-14 h-14 rounded-full bg-slate-900 text-primary flex items-center justify-center font-heading font-bold text-lg" aria-hidden="true">TB</div>
+                <div>
+                  <p class="font-bold text-slate-900">About the author</p>
+                  <p class="text-gray-600 text-sm leading-relaxed mt-1">
+                    <a href="/en/team/thomas-boss" class={linkClass}>Thomas Boss</a> is a shareholder and Technical Director of Planexus GmbH (office in Albstadt, manufacturing in Haigerloch). He is responsible for the design and building services of the lab containers.
+                  </p>
+                </div>
+              </div>
+
+              <p class="text-xs text-gray-600 leading-relaxed">
+                Sources: Musterbauordnung (MBO), version of November 2002, last amended by resolution of the Bauministerkonferenz of 26/27 September 2024 (DIBt text), § 2(1) and (4), § 59, § 61(1) nos. 1a and 13, § 61(2), § 72(3), § 72a, § 76; BayBO Art. 57(1) no. 1a; TRGS 526 “Laboratorien”, February 2008 edition (GMBl no. 15 of 2 April 2008, p. 294), nos. 1 and 6.2.5; DGUV Fachbereich AKTUELL FBRCI-022 “Energie-Einsparung in Laboratorien”, as of 5 December 2022; Cordes/Holzkamm, “Forschungszentren und Laborgebäude”, HIS: Forum Hochschule 9|2007, pp. 19, 24, 72–73, 112; German Bundestag, Wissenschaftliche Dienste, Sachstand WD 8 – 3000 – 024/23 “Serielles und modulares Bauen im Gebäudesektor” (2023), pp. 5–9; ingenieur.de, “Modulhäuser im Check”, 12 March 2026; DIN 1946-7:2022-08 (title and scope according to DIN Media). Accessed 10 December 2026. Quotations translated from German.
+              </p>
+
+            </div>
+          </div>
+
+          <aside class="lg:col-span-4">
+            <div class="sticky top-28 space-y-8">
+              <div class="bg-slate-50 p-6 rounded-2xl border border-gray-100">
+                <p class="font-bold text-slate-900 mb-4">Laboratory expansion at a glance</p>
+                <ul class="space-y-3 text-sm text-gray-700">
+                  <li class="flex gap-2"><span class={arrow}>→</span> Check the existing building first, then choose the route</li>
+                  <li class="flex gap-2"><span class={arrow}>→</span> Lab with fume cupboards: 3.80–4.00 m storey height (HIS)</li>
+                  <li class="flex gap-2"><span class={arrow}>→</span> Ventilation: 25 m³/h per m² (TRGS 526)</li>
+                  <li class="flex gap-2"><span class={arrow}>→</span> Change of use usually needs a permit</li>
+                  <li class="flex gap-2"><span class={arrow}>→</span> Module: building permit, also time-limited</li>
+                  <li class="flex gap-2"><span class={arrow}>→</span> Not a Fliegender Bau</li>
+                </ul>
+              </div>
+
+              <div class="bg-white border border-gray-100 p-6 rounded-2xl">
+                <p class="font-bold text-slate-900 mb-4">Further reading</p>
+                <ul class="space-y-3">
+                  {furtherLinks.map((l) => (
+                    <li><a href={l.href} class="flex items-center gap-2 text-gray-700 hover:text-primary transition-colors text-sm"><Fragment set:html={chevron} />{l.label}</a></li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="bg-slate-900 text-white p-6 rounded-2xl">
+                <p class="font-bold mb-3">Need more lab space?</p>
+                <p class="text-gray-400 text-sm mb-4">We check installation area, connections and the permit route for a modular expansion with you.</p>
+                <a href="/en/contact" class="block w-full bg-primary text-slate-900 font-bold py-3 rounded-lg text-center hover:bg-primary/90 transition-colors">Request a consultation</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </article>
+
+    <LeadMagnetLastenheft locale="en" />
+
+    <section class="py-16 border-t border-gray-100">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-2xl font-heading font-bold text-slate-900 mb-8">Frequently asked questions about laboratory expansion</h2>
+          <div class="space-y-4">
+            {faqs.map((f, i) => (
+              <details class="bg-slate-50 rounded-xl border border-gray-100 overflow-hidden group" open={i === 0}>
+                <summary class="flex items-center justify-between gap-4 p-6 cursor-pointer font-bold text-slate-900 hover:text-primary transition-colors">{f.q}
+                  <svg class="w-5 h-5 shrink-0 text-primary transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <div class="px-6 pb-6 text-gray-600 leading-relaxed">{f.a}</div>
+              </details>
+            ))}
+          </div>
+          <div class="mt-10 text-center">
+            <a href="/en/contact" class="inline-flex items-center gap-2 bg-primary text-slate-900 font-bold px-8 py-4 rounded-lg hover:bg-primary/90 transition-colors">Request a consultation on your lab expansion
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <RelatedArticles slug="labor-erweitern" locale="en" />
+
+    <div class="container mx-auto px-4 py-8">
+      <a href="/en/magazine" class="inline-flex items-center gap-2 text-gray-600 hover:text-primary transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Back to the magazine
+      </a>
+    </div>
+  </div>
+</Layout>

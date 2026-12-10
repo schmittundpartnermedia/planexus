@@ -1,0 +1,447 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+import LeadMagnetLastenheft from '../../components/LeadMagnetLastenheft.astro';
+import Picture from '../../components/Picture.astro';
+
+const pageUrl = "https://planexus.de/magazin/labor-erweitern";
+const headline = "Labor erweitern: Umbau, Neubau oder Modul?";
+const description = "Labor erweitern: Umbau im Bestand, Neubau oder Labormodul? Vergleich nach Bestand, Genehmigung, laufendem Betrieb und Rückbau, mit Fundstellen.";
+const heroImage = "/attached_assets/Laborcontainer_010_1769690502589.jpg";
+
+const faqs = [
+  {
+    q: "Brauche ich für eine modulare Laborerweiterung eine Baugenehmigung?",
+    a: "In aller Regel ja. Ein Labormodul ist eine bauliche Anlage, auch wenn es nur durch sein eigenes Gewicht auf dem Boden steht (§ 2 Abs. 1 MBO). Verfahrensfrei sind nach der Musterbauordnung nur eingeschossige Gebäude bis 10 m² Brutto-Grundfläche außerhalb des Außenbereichs, in Bayern bis 75 m³ Brutto-Rauminhalt. Die Genehmigung kann befristet erteilt werden (§ 72 Abs. 3 MBO). Maßgeblich ist die Landesbauordnung am Standort."
+  },
+  {
+    q: "Ist der Umbau von Büro- zu Laborfläche genehmigungspflichtig?",
+    a: "Meist ja. Errichtung, Änderung und Nutzungsänderung brauchen grundsätzlich eine Baugenehmigung (§ 59 Abs. 1 MBO). Verfahrensfrei ist eine Nutzungsänderung nur, wenn für die neue Nutzung keine anderen öffentlich-rechtlichen Anforderungen gelten als für die alte (§ 61 Abs. 2 MBO). Ein Labor mit Gefahrstoffen bringt in der Regel andere Anforderungen an Lüftung und Brandschutz mit als ein Büro."
+  },
+  {
+    q: "Kann das Labor während der Erweiterung weiterarbeiten?",
+    a: "Das hängt davon ab, ob sich die Baustelle vom genutzten Bereich trennen lässt und ob die Bereiche technisch eigenständig versorgt werden können. Die HIS-Studie zum Laborbau nennt genau das als Entscheidungskriterium. Ändert sich etwas im laufenden Betrieb, ist die Gefährdungsbeurteilung anzupassen (DGUV FBRCI-022). Ein Modul neben dem Gebäude entsteht weitgehend außerhalb des genutzten Labors."
+  },
+  {
+    q: "Wann lohnt sich ein Umbau im Bestand nicht mehr?",
+    a: "Wenn die Gebäudestruktur nicht zum Labor passt: zu geringe Geschosshöhe, keine Reserven in Schächten und Lüftung, Tragwerk ohne Spielraum. Die HIS-Studie hält fest, dass die nötigen Eingriffe so gravierend sein können, dass die Sanierungskosten die Neubaukosten erreichen. Gebäude der späten 60er und 70er Jahre haben dagegen häufig Raster und Schächte, die sich gut umbauen lassen."
+  },
+  {
+    q: "Welche Raumhöhe braucht ein Labor mit Abzügen?",
+    a: "Gesetzlich gilt die ASR A1.2 mit einer lichten Höhe von 2,50 bis 3,00 Metern je nach Raumgröße. Für Labore mit Abzügen setzt die HIS-Studie zum Laborbau eine lichte Raumhöhe von mindestens 3,00 Metern an. Mit Installationszone und Deckenaufbau ergibt das eine Geschosshöhe von 3,80 bis 4,00 Metern."
+  },
+  {
+    q: "Kann ein Labormodul an die Lüftung des Bestands angeschlossen werden?",
+    a: "Nur, wenn die Bestandsanlage Reserven hat. Labore brauchen ausreichende, jederzeit wirksame technische Lüftung; der Bemessungswert der TRGS 526 liegt bei 25 m³ pro Stunde und Quadratmeter Nutzfläche (Nr. 6.2.5). Reicht die Reserve nicht, bekommt das Modul eine eigene raumlufttechnische Anlage. Geplant wird sie nach DIN 1946-7."
+  },
+  {
+    q: "Gilt die TRGS 526 auch für bestehende Labore?",
+    a: "Der Anwendungsbereich in Nr. 1 der TRGS 526 unterscheidet nicht zwischen neuen, umgebauten und bestehenden Laboren. Er erfasst Laboratorien, in denen mit Gefahrstoffen gearbeitet wird. Eine eigene Übergangsregel für den Bestand enthält die Regel nicht."
+  },
+  {
+    q: "Was passiert mit dem Modul, wenn es nicht mehr gebraucht wird?",
+    a: "Je nach Konzept lassen sich Module zurückbauen und wiederverwenden, so der Sachstand der Wissenschaftlichen Dienste des Bundestags zum modularen Bauen. Am neuen Standort braucht das Modul eine neue Baugenehmigung. Bei befristeter Genehmigung gehört die Frage einer Verlängerung früh in die Planung, denn Übergangslösungen stehen oft länger als geplant."
+  }
+];
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "inLanguage": "de-DE",
+  "headline": headline,
+  "description": description,
+  "author": { "@type": "Person", "name": "Thomas Boss", "url": "https://planexus.de/team/thomas-boss", "jobTitle": "Gesellschafter & Technischer Leiter", "worksFor": { "@type": "Organization", "name": "Planexus GmbH", "url": "https://planexus.de/" } },
+  "datePublished": "2026-12-10",
+  "dateModified": "2026-12-10",
+  "image": `https://planexus.de${heroImage}`,
+  "publisher": { "@type": "Organization", "name": "Planexus GmbH", "logo": { "@type": "ImageObject", "url": "https://planexus.de/images/planexus-logo.png" } },
+  "mainEntityOfPage": { "@type": "WebPage", "@id": pageUrl },
+  "about": [
+    { "@type": "Thing", "name": "Laborerweiterung" },
+    { "@type": "Thing", "name": "Modulbau" },
+    { "@type": "Thing", "name": "Musterbauordnung" },
+    { "@type": "Thing", "name": "TRGS 526 Laboratorien" }
+  ],
+  "citation": [
+    "https://www.dibt.de/fileadmin/dibt-website/Dokumente/Rechtsgrundlagen/MBO.pdf",
+    "https://www.gesetze-bayern.de/Content/Document/BayBO-57",
+    "https://vorschriften.bgn-branchenwissen.de/daten/tr/trgs526/1.htm",
+    "https://vorschriften.bgn-branchenwissen.de/daten/tr/trgs526/6.htm",
+    "https://publikationen.dguv.de/widgets/pdf/download/article/4669",
+    "https://www.hof.uni-halle.de/documents/t1585.pdf",
+    "https://www.bundestag.de/resource/blob/952002/24faff248c601efd3f2f0d26a4d4ff70/WD-8-024-23-pdf-data.pdf",
+    "https://www.dinmedia.de/de/norm/din-1946-7/355461283"
+  ]
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Start", "item": "https://planexus.de/" },
+    { "@type": "ListItem", "position": 2, "name": "Magazin", "item": "https://planexus.de/magazin" },
+    { "@type": "ListItem", "position": 3, "name": "Labor erweitern", "item": pageUrl }
+  ]
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "inLanguage": "de-DE",
+  "mainEntity": faqs.map((f) => ({
+    "@type": "Question",
+    "name": f.q,
+    "acceptedAnswer": { "@type": "Answer", "text": f.a }
+  }))
+};
+
+const linkClass = "text-[#5c7300] font-medium underline underline-offset-2 hover:no-underline";
+const td = "p-3 border border-gray-200 align-top";
+const th = "p-3 text-left align-top";
+const arrow = "text-[#5c7300] font-bold";
+const chevron = `<svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#bbd700" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>`;
+const furtherLinks = [
+  { href: "/magazin/laborcontainer-genehmigung-baurecht-vorschriften", label: "Genehmigung und Baurecht" },
+  { href: "/magazin/uebergangslabor-sanierung-mietcontainer", label: "Übergangslabor während der Sanierung" },
+  { href: "/magazin/anforderungen-laborraeume", label: "Anforderungen an Laborräume" },
+  { href: "/magazin/laborcontainer-klimatisierung-lueftung-normen", label: "Klimatisierung und Lüftung" },
+  { href: "/magazin/laborcontainer-mieten-oder-kaufen", label: "Mieten oder kaufen?" },
+  { href: "/leistungen/modulbau", label: "Modulbau bei Planexus" },
+  { href: "/laborcontainer", label: "Laborcontainer im Überblick" },
+];
+---
+
+<Layout
+  type="article"
+  title="Labor erweitern: Umbau, Neubau oder Modul im Vergleich"
+  description={description}
+  canonical="/magazin/labor-erweitern"
+  ogImage={heroImage}
+>
+  <div class="pt-20 min-h-screen bg-white">
+    <script type="application/ld+json" set:html={JSON.stringify(articleSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+    <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+
+    <section class="relative py-20 bg-slate-900 text-white overflow-hidden">
+      <div class="absolute inset-0 bg-[url('/attached_assets/Laborcontainer_010_1769690502589.webp')] bg-cover bg-center opacity-30"></div>
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-900 via-slate-900/90 to-slate-900/70"></div>
+      <div class="container mx-auto px-4 relative z-10">
+        <div class="max-w-4xl mx-auto">
+          <div class="flex flex-wrap items-center gap-4 mb-6">
+            <span class="bg-primary/20 text-primary px-4 py-1.5 rounded-full text-sm font-medium flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              Ratgeber
+            </span>
+            <span class="text-gray-400 text-sm flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              12 Min. Lesezeit
+            </span>
+          </div>
+          <h1 class="text-3xl md:text-5xl font-heading font-bold mb-6 leading-tight">
+            Labor erweitern: Umbau, Neubau oder Modul?
+          </h1>
+          <p class="text-xl text-gray-300 mb-8 leading-relaxed">
+            Drei Wege zu mehr Laborfläche, verglichen nach denselben Kriterien: Eignung des Bestands, Genehmigung, Betrieb während der Bauzeit, Anschluss an die Technik und was am Ende mit der Fläche passiert
+          </p>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-sm text-gray-400">
+            <span class="flex items-center gap-2">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="4" rx="2" ry="2"/><line x1="16" x2="16" y1="2" y2="6"/><line x1="8" x2="8" y1="2" y2="6"/><line x1="3" x2="21" y1="10" y2="10"/></svg>
+              <time datetime="2026-12-10">Aktualisiert am 10. Dezember 2026</time>
+            </span>
+            <a href="/team/thomas-boss" class="flex items-center gap-2 hover:text-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+              Thomas Boss, Technischer Leiter Planexus
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <nav aria-label="Brotkrümelnavigation" class="bg-slate-50 border-b border-gray-100 py-4">
+      <div class="container mx-auto px-4">
+        <div class="flex items-center gap-2 text-sm text-gray-500">
+          <a href="/" class="hover:text-primary">Start</a>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          <a href="/magazin" class="hover:text-primary">Magazin</a>
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+          <span class="text-[#5c7300] font-medium">Labor erweitern</span>
+        </div>
+      </div>
+    </nav>
+
+    <article class="py-16">
+      <div class="container mx-auto px-4">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div class="lg:col-span-8 min-w-0">
+            <div class="prose prose-lg max-w-none">
+
+              <p class="text-xl text-gray-700 leading-relaxed mb-6">
+                Neue Projekte, neue Geräte, mehr Personal: Irgendwann reichen die Laborflächen nicht mehr. Dann stehen drei Wege zur Wahl. Man baut vorhandene Flächen im Bestand um, man baut neu, oder man stellt ein Labormodul neben das Gebäude. Welcher Weg passt, entscheidet sich selten am Preis allein. Meist entscheidet der Bestand.
+              </p>
+
+              <div class="bg-slate-50 border-l-4 border-primary rounded-r-2xl p-6 my-8 not-prose">
+                <p class="text-sm uppercase tracking-wider text-[#5c7300] font-bold mb-2">Kurz gesagt</p>
+                <p class="text-gray-800 leading-relaxed">
+                  Wer sein <strong class="text-slate-900">Labor erweitern</strong> will, prüft zuerst den Bestand: Geschosshöhe, Schachtreserven und Lüftungsleistung. Für Labore mit Abzügen setzt die HIS-Studie zum Laborbau 3,80 bis 4,00 m Geschosshöhe an. Fehlen diese Reserven, kann der <strong class="text-slate-900">Umbau</strong> so teuer werden wie ein <strong class="text-slate-900">Neubau</strong>. Ein <strong class="text-slate-900">Labormodul</strong> entsteht weitgehend außerhalb des laufenden Betriebs. Es braucht in aller Regel eine Baugenehmigung, die auch befristet erteilt werden kann (§ 2 Abs. 1, § 72 Abs. 3 MBO). Wird mit Gefahrstoffen gearbeitet, gilt für alle drei Wege die TRGS 526.
+                </p>
+              </div>
+
+              <div class="bg-white border border-gray-200 rounded-2xl p-6 my-8 not-prose">
+                <p class="font-bold text-slate-900 mb-3">Inhalt</p>
+                <ol class="space-y-2 text-sm text-gray-700 list-decimal list-inside">
+                  <li><a href="#drei-wege" class={linkClass}>Drei Wege zu mehr Laborfläche</a></li>
+                  <li><a href="#vergleich" class={linkClass}>Der Vergleich auf einen Blick</a></li>
+                  <li><a href="#bestand" class={linkClass}>Eignet sich der Bestand für ein Labor?</a></li>
+                  <li><a href="#genehmigung" class={linkClass}>Welche Genehmigung braucht welcher Weg?</a></li>
+                  <li><a href="#laufender-betrieb" class={linkClass}>Weiterarbeiten während der Erweiterung</a></li>
+                  <li><a href="#anschluss" class={linkClass}>Modul und Bestand verbinden</a></li>
+                  <li><a href="#zeit" class={linkClass}>Wo die Bauweise Zeit spart und wo nicht</a></li>
+                  <li><a href="#befristet" class={linkClass}>Befristet oder dauerhaft?</a></li>
+                  <li><a href="#entscheidung" class={linkClass}>Entscheidung in fünf Fragen</a></li>
+                  <li><a href="#irrtuemer" class={linkClass}>Drei verbreitete Irrtümer</a></li>
+                </ol>
+              </div>
+
+              <h2 id="drei-wege" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Drei Wege zu mehr Laborfläche</h2>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                <strong class="text-slate-900">Umbau im Bestand</strong> heißt: Vorhandene Flächen werden zum Labor, etwa Büros, Lager oder ein veraltetes Labor. Das Gebäude bleibt, Technik und Ausbau werden erneuert oder ergänzt.
+              </p>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                <strong class="text-slate-900">Neubau</strong> heißt: Ein neues Laborgebäude oder ein Anbau in konventioneller Bauweise, geplant und auf der Baustelle errichtet.
+              </p>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                <strong class="text-slate-900">Modul</strong> heißt: Vorgefertigte Raummodule werden im Werk gebaut, zum Standort transportiert und dort neben-, über- oder hintereinander aufgestellt und verbunden. So beschreiben es die Wissenschaftlichen Dienste des Bundestags in ihrem Sachstand zum modularen Bauen (WD 8 – 3000 – 024/23). Ein <a href="/laborcontainer" class={linkClass}>Laborcontainer</a> ist die kompakte Form davon: ein Modul, das als fertiges Labor mit Abzügen, Medien und Lüftung ankommt. Es kann frei stehen, an das Gebäude andocken oder als Verbund mehrerer Module ein eigenes Laborgebäude bilden.
+              </p>
+
+              <h2 id="vergleich" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Der Vergleich auf einen Blick</h2>
+              <div class="overflow-x-auto my-8 not-prose">
+                <table class="w-full min-w-[640px] text-sm border-collapse">
+                  <caption class="text-left text-sm text-gray-500 pb-2">Umbau, Neubau und Modul nach denselben Kriterien</caption>
+                  <thead><tr class="bg-slate-900 text-white"><th scope="col" class={th}>Kriterium</th><th scope="col" class={th}>Umbau im Bestand</th><th scope="col" class={th}>Neubau</th><th scope="col" class={th}>Modul / Laborcontainer</th></tr></thead>
+                  <tbody class="text-gray-700">
+                    <tr><th scope="row" class={`${td} text-left font-semibold text-slate-900`}>Voraussetzung</th><td class={td}>Geschosshöhe, Schächte und Lüftung mit Reserve</td><td class={td}>Baufläche am richtigen Ort</td><td class={td}>Aufstellfläche, Zufahrt für Transport und Kran, Anschlüsse</td></tr>
+                    <tr class="bg-slate-50"><th scope="row" class={`${td} text-left font-semibold text-slate-900`}>Genehmigung</th><td class={td}>Änderung oder Nutzungsänderung, meist genehmigungspflichtig (§ 59, § 61 Abs. 2 MBO)</td><td class={td}>Baugenehmigung, bei Hochschule oder Gefahrstoffen oft Sonderbau</td><td class={td}>Baugenehmigung, auch befristet möglich (§ 72 Abs. 3 MBO)</td></tr>
+                    <tr><th scope="row" class={`${td} text-left font-semibold text-slate-900`}>Betrieb während der Bauzeit</th><td class={td}>Nur mit abgetrennter Baustelle und eigenständiger Versorgung, sonst Ausweichfläche nötig</td><td class={td}>Bestand läuft weiter, Baustelle liegt außerhalb</td><td class={td}>Bestand läuft weiter, Arbeit vor Ort beschränkt sich auf Gründung, Aufstellung und Anschluss</td></tr>
+                    <tr class="bg-slate-50"><th scope="row" class={`${td} text-left font-semibold text-slate-900`}>Bauzeit vor Ort</th><td class={td}>Abhängig von Eingriffen und Schadstoffbefund</td><td class={td}>Am längsten, Rohbau und Ausbau auf der Baustelle</td><td class={td}>Am kürzesten, weil im Werk vorgefertigt wird</td></tr>
+                    <tr><th scope="row" class={`${td} text-left font-semibold text-slate-900`}>Spätere Änderung</th><td class={td}>Eingeschränkt durch das Gebäude</td><td class={td}>Frei planbar, wenn Reserven vorgesehen sind</td><td class={td}>Weitere Module anfügen; Änderungen an fertigen Modulen sind aufwendiger</td></tr>
+                    <tr class="bg-slate-50"><th scope="row" class={`${td} text-left font-semibold text-slate-900`}>Am Ende der Nutzung</th><td class={td}>Fläche bleibt im Gebäude</td><td class={td}>Gebäude bleibt</td><td class={td}>Je nach Konzept Rückbau und Wiederverwendung; am neuen Ort neue Genehmigung</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Die Tabelle zeigt Tendenzen, keine festen Werte. Ob ein Umbau gelingt, hängt am einzelnen Gebäude. Deshalb steht die Prüfung des Bestands am Anfang.
+              </p>
+
+              <h2 id="bestand" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Eignet sich der Bestand für ein Labor?</h2>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Die gründlichste öffentlich zugängliche Planungsgrundlage für deutsche Laborgebäude ist eine Studie der HIS Hochschul-Informations-System GmbH (heute HIS-HE), gefördert vom Bundesforschungsministerium: „Forschungszentren und Laborgebäude“, Forum Hochschule 9|2007. Sie ist von 2007, ihre baulichen Grundsätze gelten weiter. Drei Punkte daraus entscheiden über den Umbau.
+              </p>
+              <h3 class="text-xl font-heading font-bold text-slate-900 mt-8 mb-4">1. Geschosshöhe</h3>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                „Labore mit Abzügen benötigen eine lichte Raumhöhe von mindestens 3,00 m“, heißt es in der Studie. Mit Installationszone und Deckenaufbau ergibt sich eine Mindestgeschosshöhe zwischen 3,80 und 4,00 Metern. Ob ein vorhandenes Geschoss das erreicht, zeigen die Bestandspläne. Die gesetzliche Mindesthöhe nach ASR A1.2 ist niedriger; sie steht im Beitrag <a href="/magazin/anforderungen-laborraeume" class={linkClass}>Anforderungen an Laborräume</a>. Über den Abzügen wird es aber eng, weil Abluftkanäle, Kabeltrassen und Leuchten denselben Platz brauchen.
+              </p>
+              <h3 class="text-xl font-heading font-bold text-slate-900 mt-8 mb-4">2. Schächte und Lüftung</h3>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Labore brauchen ausreichende, jederzeit wirksame technische Lüftung. Bemessungswert der TRGS 526 ist ein Luftwechsel von 25 m³ pro Stunde je Quadratmeter Nutzfläche (Nr. 6.2.5). Wer Büro- oder Lagerfläche in Labor umwandelt, braucht Platz für die Zu- und Abluftleitungen und eine Anlage, die diese Mengen liefert. Die HIS-Studie empfiehlt, Lüftungsschächte und Anlagentechnik von vornherein „auf Zuwachs“ zu dimensionieren. Fehlt dieser Zuwachs im Bestand, kann sich eine Nachrüstung der Lüftungstechnik „als unwirtschaftlich bzw. als nicht möglich erweisen“.
+              </p>
+              <h3 class="text-xl font-heading font-bold text-slate-900 mt-8 mb-4">3. Struktur und Baujahr</h3>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Nach der HIS-Studie können die nötigen Eingriffe in eine ungeeignete Gebäudestruktur „so gravierend sein, dass die Sanierungskosten die Höhe der Neubaukosten erreichen“. Gebäude der späten 60er und 70er Jahre haben dagegen häufig großzügige Raster und Schächte und damit gute Voraussetzungen. Bei älteren Bauten gehört eine Untersuchung auf Schadstoffe wie Asbest in die Bestandsaufnahme, bevor Bauteile geöffnet werden.
+              </p>
+
+              <h2 id="genehmigung" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Welche Genehmigung braucht welcher Weg?</h2>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Die folgenden Paragrafen stammen aus der Musterbauordnung (MBO, Fassung mit Änderung vom 26./27.09.2024). Bindend ist die Landesbauordnung am Standort; die Länder übernehmen die MBO weitgehend, weichen aber in Schwellenwerten ab.
+              </p>
+              <ul class="space-y-3 text-gray-700 mb-6 not-prose">
+                <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span><strong class="text-slate-900">Umbau und Umnutzung:</strong> „Die Errichtung, Änderung und Nutzungsänderung von Anlagen bedürfen der Baugenehmigung“ (§ 59 Abs. 1). Verfahrensfrei ist eine Nutzungsänderung nur, wenn für die neue Nutzung keine anderen öffentlich-rechtlichen Anforderungen in Betracht kommen als für die alte (§ 61 Abs. 2). Ein Labor mit Gefahrstoffen stellt an Lüftung und Brandschutz in der Regel andere Anforderungen als ein Büro. Die Umwandlung ist deshalb meist genehmigungspflichtig.</span></li>
+                <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span><strong class="text-slate-900">Neubau:</strong> reguläre Baugenehmigung. Hochschulen und bauliche Anlagen mit Umgang oder Lagerung von Stoffen mit Explosions- oder erhöhter Brandgefahr zählen zu den Sonderbauten (§ 2 Abs. 4 Nr. 13 und 19). Die Einstufung im Einzelfall trifft die Bauaufsicht.</span></li>
+                <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span><strong class="text-slate-900">Modul:</strong> Ein aufgestelltes Modul ist eine bauliche Anlage, auch wenn es nur „durch eigene Schwere auf dem Boden ruht“ (§ 2 Abs. 1). Verfahrensfrei sind nach MBO nur eingeschossige Gebäude bis 10 m² Brutto-Grundfläche außerhalb des Außenbereichs (§ 61 Abs. 1 Nr. 1a), in Bayern bis 75 m³ Brutto-Rauminhalt (Art. 57 BayBO). Ein Labormodul liegt darüber. Die Baugenehmigung kann befristet erteilt werden (§ 72 Abs. 3).</span></li>
+                <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span><strong class="text-slate-900">Typengenehmigung:</strong> Für Anlagen, die in derselben Ausführung oder nach einem bestimmten System an mehreren Stellen errichtet werden, gibt es die Typengenehmigung (§ 72a). Sie „entbindet nicht von der Verpflichtung, ein bauaufsichtliches Verfahren durchzuführen“, die darin entschiedenen Fragen prüft die Behörde aber nicht noch einmal.</span></li>
+              </ul>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Neben dem Baurecht laufen die Fachverfahren des Betreibers, etwa Anzeigen nach Biostoff- oder Gentechnikrecht. Den Ablauf, typische Unterlagen und die Fristen beschreibt der Beitrag <a href="/magazin/laborcontainer-genehmigung-baurecht-vorschriften" class={linkClass}>Genehmigung und Baurecht für Laborcontainer</a>. Für Labore mit biologischen Arbeitsstoffen fasst der Beitrag <a href="/magazin/s1-s2-labor-anforderungen" class={linkClass}>S2-Labor Anforderungen</a> die Pflichten zusammen.
+              </p>
+
+              <figure class="my-10 not-prose">
+                <Picture
+                  src={heroImage}
+                  alt="Eingeschossiges Containergebäude mit hellgrauer Fassade, weißen Fenstern und Lüftungsrohren auf dem Dach, im Vordergrund Wiese, dahinter eine Halle"
+                  width={1980}
+                  height={1485}
+                  loading="lazy"
+                  class="w-full h-auto rounded-2xl shadow-lg"
+                />
+                <figcaption class="text-sm text-gray-500 mt-3 text-center italic">
+                  Ein Containergebäude aus mehreren Modulen; die Lüftungsleitungen laufen über das Dach.
+                </figcaption>
+              </figure>
+
+              <h2 id="laufender-betrieb" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Weiterarbeiten während der Erweiterung</h2>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Für viele Labore ist das die eigentliche Frage. Die HIS-Studie formuliert sie als Prüfpunkt: Stehen Ersatzflächen für eine komplette oder teilweise Auslagerung zur Verfügung, oder ist eine Sanierung bei laufendem Betrieb durchführbar, mit autarker technischer Versorgung einzelner Bereiche und einer Abtrennung der Baustelle vom genutzten Bereich?
+              </p>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Beim Umbau im Bestand ist das selten einfach. Lüftung, Abwasser und Medien laufen oft über gemeinsame Stränge, und ein Eingriff an einer Stelle betrifft mehrere Etagen. Für jede Änderung im laufenden Betrieb gilt: Die Gefährdungsbeurteilung ist anzupassen und die Wirksamkeit der Schutzmaßnahmen zu kontrollieren (DGUV Fachbereich AKTUELL FBRCI-022).
+              </p>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Ein Modul entsteht dagegen größtenteils im Werk. Am Standort fallen Gründung, Aufstellung und Anschluss an. Daraus ergeben sich zwei Einsätze. Das Modul kann die dauerhafte Erweiterung sein. Es kann auch die Ausweichfläche sein, die den Umbau im Bestand erst möglich macht. Wie ein solches Übergangslabor geplant wird, steht im Beitrag <a href="/magazin/uebergangslabor-sanierung-mietcontainer" class={linkClass}>Übergangslabor während der Sanierung</a>.
+              </p>
+
+              <h2 id="anschluss" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Modul und Bestand verbinden</h2>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Ein Modul kann frei stehen oder über einen Übergang an das Gebäude angeschlossen werden. Vier Punkte sind dabei früh zu klären.
+              </p>
+              <ul class="space-y-3 text-gray-700 mb-6 not-prose">
+                <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span><strong class="text-slate-900">Lüftung:</strong> Hat die Bestandsanlage Reserve für weitere 25 m³ pro Stunde und Quadratmeter? Reicht sie nicht, bekommt das Modul eine eigene raumlufttechnische Anlage. Geplant werden Laborlüftungsanlagen nach DIN 1946-7 (Ausgabe 2022-08). Welche Werte dabei zusammenkommen, steht im Beitrag <a href="/magazin/laborcontainer-klimatisierung-lueftung-normen" class={linkClass}>Klimatisierung und Lüftung</a>.</span></li>
+                <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span><strong class="text-slate-900">Energie:</strong> „Der Hauptenergiebedarf in Laboratorien liegt überwiegend in der Bereitstellung technischer Zu- und Abluft“ (DGUV FBRCI-022). Jeder zusätzliche Quadratmeter Labor erhöht diesen Bedarf. Das gehört in die Betriebskostenrechnung jedes der drei Wege. Ansätze dafür zeigt der Beitrag <a href="/magazin/nachhaltigkeit-laborbau-energieeffizienz" class={linkClass}>Nachhaltigkeit im Laborbau</a>.</span></li>
+                <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span><strong class="text-slate-900">Medien und Abwasser:</strong> Strom, Wasser, Laborabwasser, Daten und gegebenenfalls Gase müssen bis zum Aufstellort reichen. Leitungswege und Anschlusspunkte bestimmen oft, wo das Modul stehen kann.</span></li>
+                <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span><strong class="text-slate-900">Gründung und Brandschutz:</strong> Die Aufstellfläche muss die Lasten tragen; die Gründung wird für den Standort geplant (Beitrag <a href="/magazin/laborcontainer-aufstellung-bodenplatte-statik" class={linkClass}>Aufstellung und Statik</a>). Am Übergang zum Bestand sind Abstände oder Brandwände Teil des Genehmigungsverfahrens (Beitrag <a href="/magazin/laborcontainer-brandschutz-feuerwiderstand" class={linkClass}>Brandschutz im Laborcontainer</a>).</span></li>
+              </ul>
+
+              <h2 id="zeit" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Wo die Bauweise Zeit spart und wo nicht</h2>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Hersteller werben mit Prozentzahlen, um die modularer Bau schneller sei. Eine unabhängige Messung dazu für Laborgebäude haben wir nicht gefunden. Belegbar ist der Mechanismus. Weil die Bauteile vorgefertigt werden, können die Bauzeiten erheblich verkürzt werden, so der Sachstand des Bundestags. Das Fachportal ingenieur.de hält 2026 in einem Beitrag über Modulhäuser fest, sie verkürzten „vor allem die Bauzeit auf der Baustelle, nicht automatisch die gesamte Projektdauer“.
+              </p>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Für die Planung heißt das: Bedarfsklärung, Planung und Genehmigung brauchen bei allen drei Wegen ihre Zeit. Beim Modul laufen Fertigung im Werk und Vorbereitung des Standorts parallel. Der Sachstand nennt auch die Kehrseite: Änderungen an vorgefertigten Bauteilen können aufwendiger sein, und der Transport bringt logistische Anforderungen mit sich. Wer die Anforderungen an das Labor vor Fertigungsbeginn vollständig festlegt, vermeidet beides. Dabei hilft ein <a href="/magazin/laborcontainer-ausschreibung-lastenheft" class={linkClass}>Lastenheft</a>. Wie ein Projekt von der Idee bis zur Übergabe abläuft, zeigt der Beitrag <a href="/magazin/laborcontainer-projektablauf-von-idee-bis-uebergabe" class={linkClass}>Projektablauf</a>.
+              </p>
+
+              <h2 id="befristet" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Befristet oder dauerhaft?</h2>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Je nach Konzept können Module zurückgebaut und wiederverwendet werden (Sachstand des Bundestags). Das macht sie für befristeten Bedarf interessant: Drittmittelprojekte, Studien, die Überbrückung bis zum Neubau. An einem neuen Standort braucht das Modul allerdings eine neue Baugenehmigung.
+              </p>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Übergangslösungen werden oft zur Dauerlösung. Die HIS-Studie nennt ein Beispiel von der TU Ilmenau: Dort wurde 1991 ein Reinraumcontainer als Übergang aufgestellt. „Dieses Provisorium hatte allerdings mehr als 10 Jahre Bestand.“ Planen Sie die Laufzeit deshalb ehrlich. Bei befristeter Genehmigung gehört die Frage einer Verlängerung früh in die Planung. Ob Miete, Mietkauf oder Kauf besser passt, hängt an der Nutzungsdauer; die Abwägung steht im Ratgeber <a href="/magazin/laborcontainer-mieten-oder-kaufen" class={linkClass}>Laborcontainer mieten oder kaufen</a> und auf den Seiten <a href="/laborcontainer-mieten" class={linkClass}>Laborcontainer mieten</a> und <a href="/laborcontainer-kaufen" class={linkClass}>Laborcontainer kaufen</a>.
+              </p>
+
+              <h2 id="entscheidung" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Entscheidung in fünf Fragen</h2>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Die ersten drei Fragen folgen der Checkliste „Sanierung vs. Neubau“ der HIS-Studie, die beiden letzten ergänzen den modularen Weg.
+              </p>
+              <ol class="space-y-4 text-gray-700 mb-6 not-prose">
+                <li class="flex gap-3"><span class={`${arrow} shrink-0`}>1.</span> <span><strong class="text-slate-900">Ist der heutige Standort der richtige, und gibt es dort Fläche für einen Neubau?</strong> Ist der Standort richtig, fehlt aber Baufläche, bleiben Umbau oder Modul.</span></li>
+                <li class="flex gap-3"><span class={`${arrow} shrink-0`}>2.</span> <span><strong class="text-slate-900">Passt die Gebäudestruktur?</strong> Geschosshöhe ab 3,80 m, Schachtreserven, Lüftung mit Luft nach oben. Wenn nicht, wird der Umbau teuer.</span></li>
+                <li class="flex gap-3"><span class={`${arrow} shrink-0`}>3.</span> <span><strong class="text-slate-900">Kann der Betrieb weiterlaufen oder gibt es Ersatzflächen?</strong> Wenn keines von beiden, braucht der Umbau eine Ausweichfläche, und die kann ein Modul sein.</span></li>
+                <li class="flex gap-3"><span class={`${arrow} shrink-0`}>4.</span> <span><strong class="text-slate-900">Wie lange wird die Fläche gebraucht?</strong> Befristeter Bedarf spricht für ein Modul mit befristeter Genehmigung, dauerhafter Bedarf für Kauf, Neubau oder Umbau.</span></li>
+                <li class="flex gap-3"><span class={`${arrow} shrink-0`}>5.</span> <span><strong class="text-slate-900">Gibt es eine Aufstellfläche mit Zufahrt und Anschlüssen?</strong> Ohne sie scheidet das Modul aus.</span></li>
+              </ol>
+
+              <h2 id="irrtuemer" class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Drei verbreitete Irrtümer</h2>
+              <h3 class="text-xl font-heading font-bold text-slate-900 mt-8 mb-4">„Ein Container ist doch genehmigungsfrei.“</h3>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Für ein Labormodul stimmt das praktisch nie. Die Liste der verfahrensfreien, vorübergehend aufgestellten Anlagen in § 61 Abs. 1 Nr. 13 MBO nennt Baustelleneinrichtungen, Gerüste, Toilettenwagen, Behelfsbauten für Landesverteidigung, Katastrophenschutz oder Unfallhilfe, Anlagen auf Messegeländen für höchstens drei Monate und Marktstände. Ein Labor gehört nicht dazu.
+              </p>
+              <h3 class="text-xl font-heading font-bold text-slate-900 mt-8 mb-4">„Das Modul ist ein Fliegender Bau.“</h3>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Fliegende Bauten sind bauliche Anlagen, „die geeignet und bestimmt sind, an verschiedenen Orten wiederholt aufgestellt und zerlegt zu werden“ (§ 76 Abs. 1 MBO), etwa Zelte oder Fahrgeschäfte. Ein Labormodul, das für Jahre an einem Ort steht, fällt nach diesem Wortlaut nicht darunter. Die Einordnung im Einzelfall trifft die Bauaufsicht.
+              </p>
+              <h3 class="text-xl font-heading font-bold text-slate-900 mt-8 mb-4">„Für unser altes Labor gilt die TRGS 526 nicht.“</h3>
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Der Anwendungsbereich der TRGS 526 (Nr. 1) erfasst Laboratorien, in denen mit Gefahrstoffen gearbeitet wird, und unterscheidet nicht nach Baujahr. Eine Übergangsregel für den Bestand enthält die Regel nicht. Für Umbau, Neubau und Modul gelten also dieselben fachlichen Anforderungen, von der Lüftung bis zur Notdusche.
+              </p>
+
+              <div id="checkliste" class="bg-slate-50 border border-gray-100 rounded-2xl p-6 md:p-8 my-8 not-prose">
+                <h2 class="text-xl font-heading font-bold text-slate-900 mb-4">Checkliste: Laborerweiterung vorbereiten</h2>
+                <ul class="space-y-3 text-gray-700">
+                  <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span>Flächenbedarf, Tätigkeiten und Schutzstufe festhalten (Gefahrstoffe, S1/S2, GMP)</span></li>
+                  <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span>Geplante Nutzungsdauer klären: befristet oder dauerhaft</span></li>
+                  <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span>Bestand prüfen: Geschosshöhe, Schächte, Lüftungsreserve, Tragwerk, Schadstoffe</span></li>
+                  <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span>Mögliche Aufstellfläche mit Zufahrt und Anschlusspunkten erfassen</span></li>
+                  <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span>Bauaufsicht früh einbinden: Verfahren, Sonderbau, Befristung</span></li>
+                  <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span>Betrieb während der Bauzeit planen, Gefährdungsbeurteilung anpassen</span></li>
+                  <li class="flex gap-3"><span class={arrow} aria-hidden="true">→</span> <span>Betriebskosten der Lüftung für jede Variante mitrechnen</span></li>
+                </ul>
+              </div>
+
+              <p class="text-gray-600 leading-relaxed mb-6">
+                Planexus plant und baut Laborcontainer und modulare Labore, gefertigt im Werk Haigerloch, zur Miete oder zum Kauf. Wie wir dabei arbeiten, steht auf der Seite <a href="/leistungen/modulbau" class={linkClass}>Modulbau</a>. Was Sie für die Anfrage vorbereiten können, zeigt die Checkliste oben.
+              </p>
+
+              <div class="flex flex-col sm:flex-row gap-5 items-start bg-white border border-gray-200 rounded-2xl p-6 my-10 not-prose">
+                <div class="shrink-0 w-14 h-14 rounded-full bg-slate-900 text-primary flex items-center justify-center font-heading font-bold text-lg" aria-hidden="true">TB</div>
+                <div>
+                  <p class="font-bold text-slate-900">Über den Autor</p>
+                  <p class="text-gray-600 text-sm leading-relaxed mt-1">
+                    <a href="/team/thomas-boss" class={linkClass}>Thomas Boss</a> ist Gesellschafter und Technischer Leiter der Planexus GmbH (Büro Albstadt, Fertigung Haigerloch). Er verantwortet Planung und Anlagentechnik der Laborcontainer.
+                  </p>
+                </div>
+              </div>
+
+              <p class="text-xs text-gray-600 leading-relaxed">
+                Quellen: Musterbauordnung (MBO), Fassung November 2002, zuletzt geändert durch Beschluss der Bauministerkonferenz vom 26./27.09.2024 (Text des DIBt), § 2 Abs. 1 und 4, § 59, § 61 Abs. 1 Nr. 1a und 13, § 61 Abs. 2, § 72 Abs. 3, § 72a, § 76; BayBO Art. 57 Abs. 1 Nr. 1a; TRGS 526 „Laboratorien“, Ausgabe Februar 2008 (GMBl Nr. 15 vom 2.4.2008, S. 294), Nr. 1 und 6.2.5; DGUV Fachbereich AKTUELL FBRCI-022 „Energie-Einsparung in Laboratorien“, Stand 05.12.2022; Cordes/Holzkamm, „Forschungszentren und Laborgebäude“, HIS: Forum Hochschule 9|2007, S. 19, 24, 72–73, 112; Deutscher Bundestag, Wissenschaftliche Dienste, Sachstand WD 8 – 3000 – 024/23 „Serielles und modulares Bauen im Gebäudesektor“ (2023), S. 5–9; ingenieur.de, „Modulhäuser im Check“, 12.03.2026; DIN 1946-7:2022-08 (Titel und Anwendungsbereich nach DIN Media). Abgerufen am 10.12.2026.
+              </p>
+
+            </div>
+          </div>
+
+          <aside class="lg:col-span-4">
+            <div class="sticky top-28 space-y-8">
+              <div class="bg-slate-50 p-6 rounded-2xl border border-gray-100">
+                <p class="font-bold text-slate-900 mb-4">Laborerweiterung auf einen Blick</p>
+                <ul class="space-y-3 text-sm text-gray-700">
+                  <li class="flex gap-2"><span class={arrow}>→</span> Erst den Bestand prüfen, dann den Weg wählen</li>
+                  <li class="flex gap-2"><span class={arrow}>→</span> Labor mit Abzügen: 3,80–4,00 m Geschosshöhe (HIS)</li>
+                  <li class="flex gap-2"><span class={arrow}>→</span> Lüftung: 25 m³/h je m² (TRGS 526)</li>
+                  <li class="flex gap-2"><span class={arrow}>→</span> Umnutzung meist genehmigungspflichtig</li>
+                  <li class="flex gap-2"><span class={arrow}>→</span> Modul: Baugenehmigung, auch befristet</li>
+                  <li class="flex gap-2"><span class={arrow}>→</span> Kein Fliegender Bau</li>
+                </ul>
+              </div>
+
+              <div class="bg-white border border-gray-100 p-6 rounded-2xl">
+                <p class="font-bold text-slate-900 mb-4">Weiterführende Inhalte</p>
+                <ul class="space-y-3">
+                  {furtherLinks.map((l) => (
+                    <li><a href={l.href} class="flex items-center gap-2 text-gray-700 hover:text-primary transition-colors text-sm"><Fragment set:html={chevron} />{l.label}</a></li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="bg-slate-900 text-white p-6 rounded-2xl">
+                <p class="font-bold mb-3">Mehr Laborfläche gesucht?</p>
+                <p class="text-gray-400 text-sm mb-4">Wir prüfen mit Ihnen Aufstellfläche, Anschlüsse und Genehmigungsweg für eine modulare Erweiterung.</p>
+                <a href="/kontakt" class="block w-full bg-primary text-slate-900 font-bold py-3 rounded-lg text-center hover:bg-primary/90 transition-colors">Erstgespräch anfragen</a>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </article>
+
+    <LeadMagnetLastenheft />
+
+    <section class="py-16 border-t border-gray-100">
+      <div class="container mx-auto px-4">
+        <div class="max-w-4xl mx-auto">
+          <h2 class="text-2xl font-heading font-bold text-slate-900 mb-8">Häufige Fragen zur Laborerweiterung</h2>
+          <div class="space-y-4">
+            {faqs.map((f, i) => (
+              <details class="bg-slate-50 rounded-xl border border-gray-100 overflow-hidden group" open={i === 0}>
+                <summary class="flex items-center justify-between gap-4 p-6 cursor-pointer font-bold text-slate-900 hover:text-primary transition-colors">{f.q}
+                  <svg class="w-5 h-5 shrink-0 text-primary transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+                </summary>
+                <div class="px-6 pb-6 text-gray-600 leading-relaxed">{f.a}</div>
+              </details>
+            ))}
+          </div>
+          <div class="mt-10 text-center">
+            <a href="/kontakt" class="inline-flex items-center gap-2 bg-primary text-slate-900 font-bold px-8 py-4 rounded-lg hover:bg-primary/90 transition-colors">Erstgespräch zur Laborerweiterung anfragen
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <RelatedArticles slug="labor-erweitern" />
+
+    <div class="container mx-auto px-4 py-8">
+      <a href="/magazin" class="inline-flex items-center gap-2 text-gray-600 hover:text-primary transition-colors">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+        Zurück zum Magazin
+      </a>
+    </div>
+  </div>
+</Layout>

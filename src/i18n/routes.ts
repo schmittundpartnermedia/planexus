@@ -58,6 +58,7 @@ export const DE_TO_EN: Record<string, string> = {
   '/magazin/wenn-das-neue-labor-zu-spaet-kommt-5-planungsfehler':
     '/en/magazine/when-the-new-lab-arrives-too-late-5-planning-mistakes',
   '/magazin/laborabzug-pruefen': '/en/magazine/fume-cupboard-testing',
+  '/magazin/labor-erweitern': '/en/magazine/expanding-laboratory-space',
   '/magazin/laborcontainer-laborabzug-din-en-14175':
     '/en/magazine/lab-container-fume-hood-din-en-14175',
   '/magazin/laborcontainer-brandschutz-feuerwiderstand':

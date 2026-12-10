@@ -20,6 +20,13 @@ export interface MagazinLocaleFields {
 }
 
 export const magazinEn: Record<string, MagazinLocaleFields> = {
+  "labor-erweitern": {
+    slug: "expanding-laboratory-space",
+    title: "Expanding laboratory space: refurbishment, new build or module?",
+    excerpt: "Three routes to more lab space compared on the same criteria: suitability of the existing building, building permit, operation during works, connection to services and what happens at the end.",
+    date: "10 December 2026",
+    category: "Guide",
+  },
   "laborabzug-pruefen": {
     slug: "fume-cupboard-testing",
     title: "Fume cupboard testing: obligations, intervals and procedure",
@@ -222,6 +229,16 @@ export function localizePost(post: MagazinPost, locale: Locale = 'de') {
 }
 
 export const magazinPosts: MagazinPost[] = [
+  {
+    id: -21,
+    slug: "labor-erweitern",
+    title: "Labor erweitern: Umbau, Neubau oder Modul?",
+    excerpt: "Drei Wege zu mehr Laborfläche im Vergleich: Eignung des Bestands, Baugenehmigung nach MBO, Betrieb während der Bauzeit, Anschluss an die Technik und Rückbau.",
+    date: "10. Dezember 2026",
+    author: "Thomas Boss",
+    category: "Ratgeber",
+    image: "/attached_assets/Laborcontainer_010_1769690502589.jpg",
+  },
   {
     id: -20,
     slug: "laborabzug-pruefen",
@@ -486,6 +503,11 @@ export const magazinPosts: MagazinPost[] = [
 
 /** Thematische Verwandtschaft – 3 Slugs pro Artikel */
 const relatedSlugsMap: Record<string, string[]> = {
+  "labor-erweitern": [
+    "uebergangslabor-sanierung-mietcontainer",
+    "laborcontainer-genehmigung-baurecht-vorschriften",
+    "laborcontainer-mieten-oder-kaufen",
+  ],
   "anforderungen-laborraeume": [
     "s1-s2-labor-anforderungen",
     "laborcontainer-laborabzug-din-en-14175",
@@ -537,9 +559,9 @@ const relatedSlugsMap: Record<string, string[]> = {
     "laborcontainer-projektablauf-von-idee-bis-uebergabe",
   ],
   "uebergangslabor-sanierung-mietcontainer": [
+    "labor-erweitern",
     "laborcontainer-mieten-oder-kaufen",
     "laborcontainer-genehmigung-baurecht-vorschriften",
-    "laborcontainer-projektablauf-von-idee-bis-uebergabe",
   ],
   "laborcontainer-aufstellung-bodenplatte-statik": [
     "laborcontainer-genehmigung-baurecht-vorschriften",
