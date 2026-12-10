@@ -19,3 +19,10 @@ Rot gegen live/main a8f808b: `docs/pruefung-hero-hoehe/rot.txt` (8 rot). Grün g
 Hinweis: Auf echten Bildschirmen mit mehr als 1.400 CSS-Pixel Fensterhöhe (z. B. 4K-Monitor ohne Skalierung) füllt der
 Hero nicht mehr das ganze Fenster; darunter beginnt direkt der nächste Abschnitt. Derselbe Wert gilt bei Stüble.
 Offen bis nach dem Livegang: neuer Live-Test in der Search Console (Startseite und LABtoGO).
+
+## Live-Prüfung (10.12.2026, nach Deploy durch Joachim)
+- Server auf a5de51f gebaut, PM2 `planexus` neu gestartet (online).
+- Live-HTML enthält `min-h-[min(100vh,1400px)]` (Start) und `min-h-[min(90vh,1260px)]` (LABtoGO).
+- Test gegen https://planexus.de: 24/24 grün (`docs/pruefung-hero-hoehe/live.txt`).
+- Offen: Search-Console-Live-Test (Startseite, LABtoGO) durch Joachim; danach zeigt der Screenshot H1 und Knöpfe statt Schwarz.
+- Skill-Protokoll: systematic-debugging, test-driven-development, verification-before-completion.
