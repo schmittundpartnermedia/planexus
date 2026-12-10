@@ -92,3 +92,10 @@
 - Entscheidung: Bei kostenpflichtigen Normen (DIN, VDI, SIA, ÖNORM) nur Titel, Ausgabe, Anwendungsbereich; keine Zahlen ohne öffentlichen Beleg.
 - Nebenbefund (nicht in diesem Auftrag): dieselben Fehler auf Branchen Bildung/Forschung, Stuttgart, Laborabzug-Artikel, Ausstattungs-Checkliste, Leistungen Logistik, Startseite (DE/EN) – als eigener Auftrag vorgeschlagen.
 - Skill-Protokoll: copy-editing (Text an Belegen neu gefasst, KI-Muster vermieden), schema (FAQPage-Namen wortgleich, dateModified), verification-before-completion (frischer Build, astro check, Prüfskript rot→grün, Stichprobe dist/client). Weggelassen: writing-plans (Stufe technik, Abnahmeliste statt Plan), Zweitprüfer (nur bei gross).
+
+## 10.12.2026 – Lüftungs-Normaussagen auf weiteren Seiten berichtigt (DE/EN)
+
+- 30 Seitendateien: falsche Zuschreibungen an DIN 1946-7 (8-fach, 25 m³/h), „Verordnungsgeber fordert −50 Pa“, nicht existierende „DGUV Information 213-053“, ÖNORM H 6020 als Lüftungsnorm, DIN 1946-7:2009, zurückgezogene VDI 2167, Luftwechselzahlen für ISO 14644-4, 0,5 m/s für DIN EN 14175, BSL-2-HEPA-Pflicht. Befunde C1–C13 mit Quelle in `docs/PRUEFUNG-lueftung-seiten.md`, Prüfskript `scripts/check-lueftung-seiten.mjs` 61/61 (vorher 22/61), prüft alle gebauten Seiten.
+- Entscheidung: Planexus-Ausführungswerte („typisch −25/−50 Pa“, „Planexus-Standard 8-fach“, Reinraum-Luftwechsel je Klasse, H₂ „≥10-fach“) bleiben als Produktangaben stehen; sie sind keine Normaussagen. Offen: von Planexus bestätigen lassen.
+- Offen außerhalb Lüftung: Bildung „RiSU §3.5“, „EKAS-Richtlinie 6512“, „BGBl. II 368/1998“; Öl & Gas und H₂-Artikel „BetrSichV § 6 / TRBS 2152“ als ATEX-Umsetzung.
+- Skill-Protokoll: copy-editing (Ersatzsätze nur aus Belegen, keine neuen Zahlen), schema (FAQ-Namen unverändert und sichtbar, dateModified), built-in-browser (DGUV-Datenbank), verification-before-completion (Gegenprobe rot, frischer Build, check, Skript grün, Stichprobe dist/client). Weggelassen: writing-plans und Zweitprüfer (Stufe technik).

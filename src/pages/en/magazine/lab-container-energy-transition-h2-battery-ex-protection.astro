@@ -8,7 +8,7 @@ const articleSchema = {
   "description": "Practical guide to hydrogen and battery laboratories in containers: ATEX zones, H₂ gas detection, ventilation, fire protection for thermal-runaway testing and IPCEI/BMBF funding – for research institutes, automotive suppliers and start-ups.",
   "author": { "@type": "Person", "name": "Sven Biewald", "url": "https://planexus.de/en/team/sven-biewald", "jobTitle": "Managing Director", "worksFor": { "@type": "Organization", "name": "Planexus GmbH" } },
   "datePublished": "2026-04-20",
-  "dateModified": "2026-04-20",
+  "dateModified": "2026-12-10",
   "image": "https://planexus.de/images/magazin/h2-batterie-laborcontainer.jpg",
   "publisher": { "@type": "Organization", "name": "Planexus GmbH", "logo": { "@type": "ImageObject", "url": "https://planexus.de/images/planexus-logo.png" } },
   "mainEntityOfPage": { "@type": "WebPage", "@id": "https://planexus.de/en/magazine/lab-container-energy-transition-h2-battery-ex-protection" }
@@ -28,9 +28,9 @@ const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "mainEntity": [
-    { "@type": "Question", "name": "Which ATEX zone applies in a hydrogen laboratory container?", "acceptedAnswer": { "@type": "Answer", "text": "In normal operation with tight H₂ plant, Zone 2 typically applies – an explosive atmosphere occurs only rarely and briefly. Directly at vent lines or inside test chambers, Zone 1 can arise locally. Zoning is set out in the explosion protection document under BetrSichV §6, taking account of TRBS 2152 and DGUV Information 213-053." } },
+    { "@type": "Question", "name": "Which ATEX zone applies in a hydrogen laboratory container?", "acceptedAnswer": { "@type": "Answer", "text": "In normal operation with tight H₂ plant, Zone 2 typically applies – an explosive atmosphere occurs only rarely and briefly. Directly at vent lines or inside test chambers, Zone 1 can arise locally. Zoning is set out in the explosion protection document under GefStoffV section 6(9), taking account of TRGS 720 et seq." } },
     { "@type": "Question", "name": "How does H₂ gas detection work in the container?", "acceptedAnswer": { "@type": "Answer", "text": "Hard-wired sensors (catalytic pellistor, MEMS or semiconductor) continuously monitor the LEL (lower explosive limit 4 vol% in air). Pre-alarm at 20–25 % LEL, main alarm at 50 % LEL with automatic shutdown of the experimental plant and increased ventilation. Devices certified to EN 60079-29-1, mounted near the ceiling – hydrogen rises rapidly at 0.0899 kg/m³." } },
-    { "@type": "Question", "name": "How many air changes does an H₂ laboratory need?", "acceptedAnswer": { "@type": "Answer", "text": "DGUV Information 213-053 specifies for hydrogen laboratories an air-change rate of at least 8 h⁻¹ in standard ventilation. For trials with an elevated release risk or in an alarm case, this is raised to 15–25 h⁻¹. Extract must be taken at the highest point of the ceiling because H₂ is around 14× lighter than air." } },
+    { "@type": "Question", "name": "How many air changes does an H₂ laboratory need?", "acceptedAnswer": { "@type": "Answer", "text": "The airflow for hydrogen laboratories is set in the risk assessment and the explosion protection document: it must prevent a hazardous explosive atmosphere forming from a foreseeable leak. Extract is taken at the highest point of the ceiling because H₂ is around 14× lighter than air." } },
     { "@type": "Question", "name": "Which standard applies to battery misuse tests?", "acceptedAnswer": { "@type": "Answer", "text": "For industrial lithium cells IEC 62619 and IEC 62620, for stationary storage UL 9540A (thermal-runaway characterisation), for traction batteries ECE R100 and UN 38.3 (transport testing). For crash, nail and overcharge tests all standards require an enclosed test volume with defined ventilation and fire fighting – a container with a pressure-relief area meets this without an onerous special permit in the main building." } },
     { "@type": "Question", "name": "What funding is available for H₂ and battery laboratories in Germany?", "acceptedAnswer": { "@type": "Answer", "text": "At EU level IPCEI Hy2Tech, Hy2Use, Hy2Infra and Hy2Move (state-aid approval by the European Commission). Nationally BMBF flagship projects H2Giga, H2Mare and TransHyDE, the BMWK programme ‘Research and development in electromobility’, KfW 295 Climate Protection Offensive for SMEs, ZIM for SMEs and EXIST research transfer for university start-ups. Funding rates range from 25 % (large companies) to 80 % (SMEs in basic research)." } },
     { "@type": "Question", "name": "Why a container rather than the main building for explosion-protected trials?", "acceptedAnswer": { "@type": "Answer", "text": "Safety distance: a free-standing container more easily meets the TRBS 2152 minimum distances to neighbouring buildings and traffic routes. Pressure relief: wall or roof areas can be executed as bursting panels. Permitting: the Ex zone remains spatially limited; the rest of the site is unaffected. Modular expansion: when the research grows, the next container goes beside it." } },
@@ -174,10 +174,10 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                 The switching thresholds are standard: <strong>pre-alarm at 20 % LEL</strong> (equivalent to 0.8 vol% H₂ in air, visual + audible, increased ventilation), <strong>main alarm at 50 % LEL</strong> (2 vol% H₂, automatic shutdown of the experimental plant, emergency ventilation, no access). Devices are used certified to <strong>EN 60079-29-1</strong>. Sensors are mounted near the ceiling, at least one per 25 m² of floor area, plus a sensor directly above each test stand. Connection to the building management system (or a dedicated Modbus interface) makes the container a monitored safety area – even when nobody is on site.
               </p>
 
-              <h2 class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Ventilation in the H₂ container: when eight air changes are not enough</h2>
+              <h2 class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">Ventilation in the H₂ container: sized for the leak</h2>
 
               <p class="text-gray-600 leading-relaxed mb-6">
-                <strong>DGUV Information 213-053 “Safe working in hydrogen laboratories”</strong> sets the guideline value: at least <strong>eight air changes per hour</strong> in standard ventilation. For trials with an elevated release risk this is raised to 15 to 25 h⁻¹. In a main-alarm case, emergency ventilation starts and flushes the entire module within a few minutes.
+                The airflow for hydrogen laboratories is set in the <strong>risk assessment</strong> and the <strong>explosion protection document</strong>: it must prevent a hazardous explosive atmosphere forming from a foreseeable leak. For trials with an elevated release risk, ventilation is ramped up. In a main-alarm case, emergency ventilation starts and flushes the entire module within a few minutes.
               </p>
 
               <p class="text-gray-600 leading-relaxed mb-6">
@@ -304,7 +304,7 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
               <h2 class="text-2xl font-heading font-bold text-slate-900 mt-12 mb-6">What an H₂ or battery container from Planexus brings</h2>
 
               <ul class="space-y-3 mb-6 text-gray-600">
-                <li>✔ Explosion protection document to BetrSichV §6 with zone plan, sensor layout, shutdown concept</li>
+                <li>✔ Explosion protection document under GefStoffV section 6(9) with zone plan, sensor layout, shutdown concept</li>
                 <li>✔ ATEX-certified equipment from the switchgear cabinet to the emergency lighting</li>
                 <li>✔ H₂ detection to EN 60079-29-1 with pre-alarm/main alarm and control</li>
                 <li>✔ Ventilation 8–25 h⁻¹, redundant, with heat recovery via separate circuits</li>
@@ -341,7 +341,7 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
                 <ul class="space-y-3 text-sm text-gray-700">
                   <li class="flex gap-2"><span class="text-[#5c7300] font-bold">→</span> ATEX 2014/34/EU + BetrSichV §6 + TRBS 2152</li>
                   <li class="flex gap-2"><span class="text-[#5c7300] font-bold">→</span> H₂ detection EN 60079-29-1, thresholds 20 % / 50 % LEL</li>
-                  <li class="flex gap-2"><span class="text-[#5c7300] font-bold">→</span> Ventilation min. 8 h⁻¹ (DGUV 213-053)</li>
+                  <li class="flex gap-2"><span class="text-[#5c7300] font-bold">→</span> Ventilation per risk assessment and explosion protection document</li>
                   <li class="flex gap-2"><span class="text-[#5c7300] font-bold">→</span> Battery misuse: IEC 62619, UL 9540A, ECE R100</li>
                   <li class="flex gap-2"><span class="text-[#5c7300] font-bold">→</span> IPCEI, BMBF, BMWK, KfW 295, ZIM, EXIST</li>
                   <li class="flex gap-2"><span class="text-[#5c7300] font-bold">→</span> 8–14 weeks turnkey from the Haigerloch works</li>
@@ -379,7 +379,7 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
               <summary class="flex items-center justify-between p-6 cursor-pointer font-bold text-slate-900 hover:text-primary transition-colors">Which ATEX zone applies in a hydrogen laboratory container?
                 <svg class="w-5 h-5 shrink-0 text-primary transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
               </summary>
-              <div class="px-6 pb-6 text-gray-600 leading-relaxed">In normal operation with tight H₂ plant typically <strong>Zone 2</strong>. Directly at vent lines or in test chambers, Zone 1 locally. Zoning is set out in the explosion protection document under BetrSichV §6, taking account of TRBS 2152 and DGUV Information 213-053.</div>
+              <div class="px-6 pb-6 text-gray-600 leading-relaxed">In normal operation with tight H₂ plant typically <strong>Zone 2</strong>. Directly at vent lines or in test chambers, Zone 1 locally. Zoning is set out in the explosion protection document under GefStoffV section 6(9), taking account of TRGS 720 et seq.</div>
             </details>
             <details class="bg-slate-50 rounded-xl border border-gray-100 overflow-hidden group">
               <summary class="flex items-center justify-between p-6 cursor-pointer font-bold text-slate-900 hover:text-primary transition-colors">How does H₂ gas detection work in the container?
@@ -391,7 +391,7 @@ import RelatedArticles from '../../../components/RelatedArticles.astro';
               <summary class="flex items-center justify-between p-6 cursor-pointer font-bold text-slate-900 hover:text-primary transition-colors">How many air changes does an H₂ laboratory need?
                 <svg class="w-5 h-5 shrink-0 text-primary transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
               </summary>
-              <div class="px-6 pb-6 text-gray-600 leading-relaxed">DGUV Information 213-053 specifies at least <strong>8 h⁻¹</strong> in standard ventilation. At elevated risk or in an alarm case 15–25 h⁻¹. Extract at the highest point – H₂ is 14× lighter than air.</div>
+              <div class="px-6 pb-6 text-gray-600 leading-relaxed">The risk assessment and explosion protection document set the airflow; it must prevent a hazardous explosive atmosphere from a foreseeable leak. Extract at the highest point – H₂ is 14× lighter than air.</div>
             </details>
             <details class="bg-slate-50 rounded-xl border border-gray-100 overflow-hidden group">
               <summary class="flex items-center justify-between p-6 cursor-pointer font-bold text-slate-900 hover:text-primary transition-colors">Which standard applies to battery misuse tests?
