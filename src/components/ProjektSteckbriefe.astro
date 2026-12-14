@@ -1,0 +1,173 @@
+---
+/**
+ * Projekt-Steckbriefe nach den Vorlagen von Planexus (PDF-Steckbriefe, Dezember 2026).
+ * Kunden- und Standortnamen sind auf Wunsch von Planexus entfernt; genannt werden nur Branche und Region.
+ */
+import Picture from './Picture.astro';
+
+interface Props {
+  locale?: 'de' | 'en';
+}
+
+const { locale = 'de' } = Astro.props;
+
+interface Steckbrief {
+  bild: string;
+  alt: string;
+  titelA: string;
+  titelB: string;
+  untertitel: string;
+  standort: string;
+  container: string;
+  laborart: string;
+  besonderheiten: string;
+}
+
+const de: Steckbrief[] = [
+  {
+    bild: '/images/projekte/sonderbau-hochschule.jpg',
+    alt: 'Hellgraue Containeranlage mit Fenstern, Glastüren und silbernen Lüftungskanälen auf dem Dach',
+    titelA: 'Über', titelB: 'größe',
+    untertitel: 'Sonderbau für eine Hochschule',
+    standort: 'Hochschule in Bayern',
+    container: '8 in Sondergröße',
+    laborart: 'S1-Labor',
+    besonderheiten: 'Für den geforderten Grundriss kamen Sondercontainer mit 3 × 7,5 m zum Einsatz. Der separat gekapselte Technikraum ist nur von außen erreichbar. Ein barrierefreier Zugang und eine behindertengerechte Sanitäreinrichtung machen die Anlage für alle nutzbar.',
+  },
+  {
+    bild: '/images/projekte/containerbau-hinter-fassade.jpg',
+    alt: 'Zweigeschossiger Containerbau mit Holzfassade und außenliegender Stahltreppe',
+    titelA: 'Un', titelB: 'sichtbar',
+    untertitel: 'Ein Containerbau hinter der Fassade',
+    standort: 'Hafengelände in Niederbayern',
+    container: '22 auf 2 Etagen',
+    laborart: 'Chemielabor',
+    besonderheiten: 'Damit sich der Bau in die Bestandsgebäude einfügt, liegt die gesamte Technik hinter der Fassadenverkleidung. So ließ sich das gewünschte Erscheinungsbild durchgehend umsetzen.',
+  },
+  {
+    bild: '/images/projekte/lueftungsanlage-xxl.jpg',
+    alt: 'Innenraum eines großen Wärmetauschers mit Stahlgerüst und gelb beleuchteten Lamellen',
+    titelA: 'Be', titelB: 'eindruckend',
+    untertitel: 'Lüftungsanlage in XXL',
+    standort: 'Biotech-Unternehmen in Baden-Württemberg',
+    container: '70 auf 2 Etagen',
+    laborart: 'S1-Labor',
+    besonderheiten: 'Das Labor für die Impfstoffherstellung entstand in außergewöhnlich kurzer Zeit. Das Bild zeigt das Innere des Wärmetauschers der Lüftungsanlage mit 5 m Innenhöhe. Die Anlage wälzt 38.000 m³ Luft pro Stunde um.',
+  },
+  {
+    bild: '/images/projekte/sondercontainer-ohne-boden.jpg',
+    alt: 'Eingeschossige Containeranlage mit Lüftungsrohren, Klimageräten und zwei Rampen',
+    titelA: 'Boden', titelB: 'los',
+    untertitel: 'Sondercontainer ohne Boden',
+    standort: 'Industrieunternehmen in Thüringen',
+    container: '8',
+    laborart: 'Batterieforschung',
+    besonderheiten: 'Ein Container der Anlage wurde für eine CNC-Fräsmaschine nahezu ohne Boden gebaut. Für mehr Sicherheit ist zusätzlich eine Explosionsdruckentlastung in die Decke integriert.',
+  },
+  {
+    bild: '/images/projekte/forschungslabor-fassade.jpg',
+    alt: 'Containeranlage hinter einer Fassade aus dunklen senkrechten Lamellen, darüber Lüftungskanäle',
+    titelA: 'Der ', titelB: 'Palast',
+    untertitel: 'Forschung auf höchstem Niveau',
+    standort: 'Forschungszentrum in Baden-Württemberg',
+    container: '35',
+    laborart: 'Chemielabor',
+    besonderheiten: 'Die Fassade umschließt die gesamte Containeranlage samt Technik. So fügt sich der Bau optisch in die bestehende Bebauung ein.',
+  },
+];
+
+const en: Steckbrief[] = [
+  { ...de[0], alt: 'Light grey container building with windows, glass doors and silver ventilation ducts on the roof',
+    titelA: 'Over', titelB: 'size', untertitel: 'Special build for a university',
+    standort: 'University in Bavaria', container: '8, non-standard size', laborart: 'BSL-1 laboratory',
+    besonderheiten: 'Non-standard containers measuring 3 × 7.5 m were used to achieve the required floor plan. The separately enclosed plant room is accessible from outside only. Step-free access and accessible sanitary facilities make the building usable for everyone.' },
+  { ...de[1], alt: 'Two-storey container building with timber cladding and an external steel staircase',
+    titelA: 'In', titelB: 'visible', untertitel: 'A container building behind the façade',
+    standort: 'Port site in Lower Bavaria', container: '22 on 2 storeys', laborart: 'Chemistry laboratory',
+    besonderheiten: 'So that the building blends in with the existing structures, all building services sit behind the façade cladding. This kept the intended appearance consistent throughout.' },
+  { ...de[2], alt: 'Inside a large heat exchanger with a steel frame and yellow-lit fins',
+    titelA: 'Im', titelB: 'pressive', untertitel: 'Ventilation plant, XXL',
+    standort: 'Biotech company in Baden-Württemberg', container: '70 on 2 storeys', laborart: 'BSL-1 laboratory',
+    besonderheiten: 'The laboratory for vaccine production was completed in an unusually short time. The picture shows the inside of the ventilation plant’s heat exchanger, 5 m high inside. The plant moves 38,000 m³ of air per hour.' },
+  { ...de[3], alt: 'Single-storey container building with ventilation pipes, air-conditioning units and two ramps',
+    titelA: 'Floor', titelB: 'less', untertitel: 'Special container without a floor',
+    standort: 'Industrial company in Thuringia', container: '8', laborart: 'Battery research',
+    besonderheiten: 'One container was built almost without a floor to take a CNC milling machine. For added safety, explosion pressure relief is integrated into the ceiling.' },
+  { ...de[4], alt: 'Container building behind a façade of dark vertical louvres, with ventilation ducts above',
+    titelA: 'The ', titelB: 'Palace', untertitel: 'Research at the highest level',
+    standort: 'Research centre in Baden-Württemberg', container: '35', laborart: 'Chemistry laboratory',
+    besonderheiten: 'The façade encloses the entire container building including its services, so the building blends visually into its surroundings.' },
+];
+
+const items = locale === 'en' ? en : de;
+const L = locale === 'en'
+  ? { heading: 'Selected projects', intro: 'Five laboratory buildings from our production, each with the key facts. At our clients’ request we do not name them.', standort: 'Location', container: 'Containers', laborart: 'Laboratory type', besonderheiten: 'Special features' }
+  : { heading: 'Ausgewählte Projekte', intro: 'Fünf Laboranlagen aus unserer Fertigung, jeweils mit den wichtigsten Eckdaten. Auf Wunsch unserer Kunden nennen wir keine Namen.', standort: 'Standort', container: 'Anzahl Container', laborart: 'Laborart', besonderheiten: 'Besonderheiten' };
+---
+
+<section class="py-20 bg-white" aria-labelledby="steckbriefe-titel">
+  <div class="container mx-auto px-4">
+    <div class="max-w-6xl mx-auto">
+      <h2 id="steckbriefe-titel" class="text-3xl md:text-4xl font-heading font-bold text-slate-900 tracking-tight mb-4">{L.heading}</h2>
+      <p class="text-lg text-gray-600 leading-relaxed max-w-2xl mb-12">{L.intro}</p>
+
+      <div class="grid gap-8 md:grid-cols-2">
+        {items.map((p, i) => (
+          <article class:list={['steckbrief relative overflow-hidden rounded-2xl bg-slate-900 text-white', i === items.length - 1 && items.length % 2 === 1 ? 'md:col-span-2' : '']}>
+            <div class="relative">
+              <Picture src={p.bild} alt={p.alt} width={1200} height={692} class={`w-full aspect-[1200/692] object-cover${i === items.length - 1 && items.length % 2 === 1 ? ' md:aspect-auto md:h-[420px]' : ''}`} sizes="(min-width: 768px) 50vw, 100vw" />
+              <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-slate-900 to-transparent" aria-hidden="true"></div>
+            </div>
+
+            <div class="relative px-6 pb-28 md:px-8 md:pb-32 -mt-14">
+              <h3 class="font-heading font-bold tracking-tight leading-none text-5xl md:text-6xl">
+                <span class="text-white">{p.titelA}</span><span class="text-[#bbd700]">{p.titelB}</span>
+              </h3>
+              <p class="mt-2 text-lg md:text-xl text-gray-200">{p.untertitel}</p>
+              <div class="mt-5 mb-6 h-[3px] w-24 bg-[#bbd700]" aria-hidden="true"></div>
+
+              <dl class="relative z-10 grid grid-cols-1 sm:grid-cols-[auto_1fr] gap-x-4 gap-y-1 sm:gap-y-3 text-sm md:text-base max-w-3xl">
+                <dt class="flex items-start gap-3 text-gray-400">
+                  <svg class="w-5 h-5 shrink-0 text-[#bbd700]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg>
+                  {L.standort}
+                </dt>
+                <dd class="pl-8 mb-3 sm:mb-0 sm:pl-4 sm:border-l sm:border-white/20 text-gray-100">{p.standort}</dd>
+
+                <dt class="flex items-start gap-3 text-gray-400">
+                  <svg class="w-5 h-5 shrink-0 text-[#bbd700]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                  {L.container}
+                </dt>
+                <dd class="pl-8 mb-3 sm:mb-0 sm:pl-4 sm:border-l sm:border-white/20 text-gray-100">{p.container}</dd>
+
+                <dt class="flex items-start gap-3 text-gray-400">
+                  <svg class="w-5 h-5 shrink-0 text-[#bbd700]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M9 2h6v2h-1v5.2l5.6 9.4A2.2 2.2 0 0 1 17.7 22H6.3a2.2 2.2 0 0 1-1.9-3.4L10 9.2V4H9V2Zm-.9 12-2.2 3.7c-.2.3 0 .8.4.8h11.4c.4 0 .6-.5.4-.8L15.9 14H8.1Z"/></svg>
+                  {L.laborart}
+                </dt>
+                <dd class="pl-8 mb-3 sm:mb-0 sm:pl-4 sm:border-l sm:border-white/20 text-gray-100">{p.laborart}</dd>
+
+                <dt class="flex items-start gap-3 text-gray-400">
+                  <svg class="w-5 h-5 shrink-0 text-[#bbd700]" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.7 6.3a5 5 0 0 1-6.6 6.2l-7.8 7.8a2.1 2.1 0 1 1-3-3l7.8-7.8a5 5 0 0 1 6.2-6.6l-3 3 .7 2.5 2.5.7 3.2-2.8Z"/></svg>
+                  {L.besonderheiten}
+                </dt>
+                <dd class="pl-8 mb-3 sm:mb-0 sm:pl-4 sm:border-l sm:border-white/20 text-gray-300 leading-relaxed">{p.besonderheiten}</dd>
+              </dl>
+            </div>
+
+            <svg class="pointer-events-none absolute -bottom-12 -right-10 w-36 h-36 md:w-44 md:h-44" viewBox="0 0 200 200" aria-hidden="true">
+              <defs>
+                <linearGradient id={`x-verlauf-${locale}-${i}`} x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#bbd700" stop-opacity="0.15" />
+                  <stop offset="0.6" stop-color="#bbd700" stop-opacity="0.9" />
+                </linearGradient>
+              </defs>
+              <rect x="88" y="-20" width="34" height="250" rx="17" transform="rotate(-40 100 100)" fill={`url(#x-verlauf-${locale}-${i})`} />
+              <rect x="88" y="-20" width="34" height="250" rx="17" transform="rotate(40 100 100)" fill="#bbd700" />
+              <circle cx="40" cy="38" r="9" fill="#bbd700" />
+              <circle cx="96" cy="70" r="6" fill="#bbd700" />
+            </svg>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
