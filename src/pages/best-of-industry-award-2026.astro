@@ -3,10 +3,10 @@ import Layout from '../layouts/Layout.astro';
 import Breadcrumbs from '../components/Breadcrumbs.astro';
 import Picture from '../components/Picture.astro';
 
-const votingUrl = 'https://www.bestofindustry.de/boi2026';
-const imageSrc = '/images/planexus-labtogo-best-of-industry-award-2026.png';
-const imageAlt =
-  'Planexus GmbH ist mit LABtoGO für den Best of Industry Award 2026 nominiert – Aufruf zur Abstimmung';
+const imageSrc = '/images/labtogo-industrie.png';
+const imageAlt = 'LABtoGO von Planexus – mobiler Laborcontainer mit vollverglaster Front im industriellen Einsatz';
+const description =
+  'LABtoGO war 2026 für den Best of Industry Award nominiert, Kategorie Labor- & Analysentechnik. Entschieden haben die Anwender im Online-Voting.';
 
 const breadcrumbSchema = {
   '@context': 'https://schema.org',
@@ -26,8 +26,7 @@ const webPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebPage',
   name: 'LABtoGO beim Best of Industry Award 2026 | Planexus',
-  description:
-    'LABtoGO ist beim Best of Industry Award 2026 in der Kategorie Labor- & Analysentechnik nominiert. Über das Voting entscheiden die Anwender.',
+  description,
   url: 'https://planexus.de/best-of-industry-award-2026',
   isPartOf: { '@type': 'WebSite', name: 'Planexus', url: 'https://planexus.de/' },
   primaryImageOfPage: {
@@ -35,11 +34,18 @@ const webPageSchema = {
     url: `https://planexus.de${imageSrc}`,
   },
 };
+
+const ausstattung = [
+  'Raumlufttechnische Anlage (RLT) mit integrierter Wärmerückgewinnung',
+  'Regelbare Druckzonen',
+  'Durchgehend betriebene 24-Stunden-Abluft',
+  'Gebäudeleittechnik zur zentralen Steuerung und Überwachung der technischen Anlagen',
+];
 ---
 
 <Layout
   title="LABtoGO beim Best of Industry Award 2026 | Planexus"
-  description="LABtoGO ist beim Best of Industry Award 2026 in der Kategorie Labor- & Analysentechnik nominiert. Über das Voting entscheiden die Anwender."
+  description={description}
   canonical="/best-of-industry-award-2026"
   ogImage={imageSrc}
 >
@@ -56,10 +62,10 @@ const webPageSchema = {
       <div class="container mx-auto px-4 relative z-10">
         <div class="max-w-4xl mx-auto">
           <h1 class="text-4xl md:text-5xl font-heading font-bold mb-4">
-            Nominiert für den Best of Industry Award 2026
+            LABtoGO beim Best of Industry Award 2026
           </h1>
           <p class="text-xl text-gray-300 leading-relaxed">
-            Kategorie Labor- &amp; Analysentechnik
+            Nominiert in der Kategorie Labor- &amp; Analysentechnik
           </p>
         </div>
       </div>
@@ -71,145 +77,69 @@ const webPageSchema = {
       <div class="container mx-auto px-4">
         <div class="max-w-4xl mx-auto">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-10 items-center mb-16">
-            <a
-              href={votingUrl}
-              target="_blank"
-              rel="noopener"
-              class="block w-full max-w-md mx-auto md:mx-0"
-              aria-label="Jetzt für Planexus LABtoGO beim Best of Industry Award 2026 abstimmen"
-            >
-              <Picture
-                src={imageSrc}
-                alt={imageAlt}
-                width={1200}
-                height={1200}
-                loading="eager"
-                fetchpriority="high"
-                class="w-full h-auto object-contain rounded-2xl border border-gray-100 shadow-lg"
-              />
-            </a>
-            <div class="flex flex-col items-start justify-center">
-              <a
-                href={votingUrl}
-                target="_blank"
-                rel="noopener"
-                class="inline-flex items-center gap-2 bg-[#bbd700] text-slate-900 font-bold px-8 py-3.5 rounded-lg hover:bg-[#a8c200] transition-colors text-sm group"
-              >
-                Jetzt abstimmen
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  stroke-width="2"
-                  stroke-linecap="round"
-                  stroke-linejoin="round"
-                  ><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline
-                    points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg
-                >
-              </a>
+            <Picture
+              src={imageSrc}
+              alt={imageAlt}
+              width={1536}
+              height={1024}
+              loading="eager"
+              fetchpriority="high"
+              class="w-full h-auto object-cover rounded-2xl border border-gray-100 shadow-lg"
+            />
+            <div>
+              <p class="text-gray-600 leading-relaxed mb-4">
+                LABtoGO gehörte 2026 zu den nominierten Innovationen des Best of Industry Award, den der MM MaschinenMarkt der Vogel Communications Group seit 2016 vergibt.
+              </p>
+              <p class="text-gray-600 leading-relaxed">
+                Insgesamt standen mehr als 130 Innovationen in 16 Kategorien zur Wahl. In der Kategorie Labor- &amp; Analysentechnik trat LABtoGO neben namhaften Unternehmen wie Anton Paar, igus, Retsch, Sartorius und Systec an.
+              </p>
             </div>
           </div>
 
-          <h2 class="text-2xl font-heading font-bold text-slate-900 mb-4 mt-4">
-            Worum es geht
-          </h2>
-          <p class="text-gray-600 leading-relaxed mb-4">
-            Der Best of Industry Award wird seit 2016 vom MM MaschinenMarkt der Vogel Communications Group vergeben. Ausgezeichnet werden die herausragendsten neuen Lösungen und Produkte der Industrie — 2026 in 16 Kategorien, aus über 130 eingereichten Innovationen.
-          </p>
-          <p class="text-gray-600 leading-relaxed mb-4">
-            Die Besonderheit: Es gibt keine Jury, die im Hinterzimmer entscheidet. Das Voting liegt zu 100 % bei den Anwendern. Wer gewinnt, bestimmen die Menschen, die täglich in der Industrie arbeiten.
-          </p>
           <p class="text-gray-600 leading-relaxed mb-12">
-            LABtoGO steht in der Kategorie Labor- &amp; Analysentechnik zur Wahl. Mitbewerber sind unter anderem Anton Paar, igus, Retsch, Sartorius und Systec. Gesellschaft, in der wir gerne stehen.
+            Über die Auszeichnung entschieden keine Juroren, sondern die Anwender selbst. Das Ergebnis wurde in einem offenen Online-Voting ermittelt.
           </p>
 
-          <h2 class="text-2xl font-heading font-bold text-slate-900 mb-4 mt-12">
-            Warum LABtoGO nominiert ist
+          <h2 class="text-2xl font-heading font-bold text-slate-900 mb-4">
+            Warum LABtoGO nominiert wurde
           </h2>
           <p class="text-gray-600 leading-relaxed mb-4">
-            Laborfläche entsteht klassisch in Jahren: Planung, Genehmigung, Rohbau, Ausbau, Inbetriebnahme. Wenn ein Projekt schneller Laborkapazität braucht, hilft dieser Weg nicht.
-          </p>
-          <p class="text-gray-600 leading-relaxed mb-4">
-            LABtoGO 2.0 ist ein vollwertiges, mobiles Laborcontainermodul — kein Provisorium, kein Baustellencontainer mit Waschbecken. Die Technik ist vollständig integriert:
+            LABtoGO verbindet moderne Laborinfrastruktur mit einer durchdachten technischen Ausstattung:
           </p>
           <ul class="space-y-3 mb-6">
-            <li class="flex items-start gap-3 text-gray-700">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-primary shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
-              <span>RLT-Anlage mit Wärmerückgewinnung</span>
-            </li>
-            <li class="flex items-start gap-3 text-gray-700">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-primary shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
-              <span>Regelbare Druckzonen</span>
-            </li>
-            <li class="flex items-start gap-3 text-gray-700">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-primary shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
-              <span>24-Stunden-Abluft</span>
-            </li>
-            <li class="flex items-start gap-3 text-gray-700">
-              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-primary shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
-              <span>Vollintegrierte Gebäudeleittechnik</span>
-            </li>
+            {ausstattung.map((punkt) => (
+              <li class="flex items-start gap-3 text-gray-700">
+                <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5 text-primary shrink-0 mt-1" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+                <span>{punkt}</span>
+              </li>
+            ))}
           </ul>
           <p class="text-gray-600 leading-relaxed mb-4">
-            Durch 100 % Vorfertigung im Werk ist das Modul nach der Anlieferung in wenigen Stunden einsatzbereit. Es ist modular erweiterbar und lässt sich an veränderte Anforderungen anpassen, ohne dass gebaut werden muss.
+            Ein weiterer Vorteil ist die schnelle Einsatzbereitschaft: Bereits wenige Stunden nach der Anlieferung kann LABtoGO in Betrieb genommen werden.
           </p>
-          <p class="text-gray-600 leading-relaxed mb-6">
-            Das ist der Punkt, den die Nominierung anerkennt: Laborbetrieb auf Top-Niveau, ohne die Zeitachse eines Neubaus.
+          <p class="text-gray-600 leading-relaxed mb-12">
+            Damit bietet LABtoGO eine flexible und leistungsfähige Lösung für Laboranforderungen, bei denen eine zuverlässige technische Infrastruktur und kurze Bereitstellungszeiten entscheidend sind.
           </p>
-          <a href="/laborcontainer/labtogo" class="inline-flex items-center gap-2 text-[#5c7300] font-bold mb-12 hover:gap-3 transition-all border-b-2 border-primary/20 hover:border-primary pb-1">
-            Mehr über LABtoGO
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
-          </a>
-
-          <h2 class="text-2xl font-heading font-bold text-slate-900 mb-4 mt-12">
-            So stimmen Sie ab
-          </h2>
-          <ol class="space-y-3 mb-6 list-decimal list-inside text-gray-700">
-            <li>Voting-Seite öffnen</li>
-            <li>Kategorie „Labor- &amp; Analysentechnik" auswählen</li>
-            <li>LABtoGO von Planexus anklicken</li>
-            <li>Absenden</li>
-          </ol>
-          <p class="text-gray-600 leading-relaxed mb-6">
-            Dauert weniger als zwei Minuten. Die Abstimmung läuft bis zum 30. November 2026.
-          </p>
-          <a
-            href={votingUrl}
-            target="_blank"
-            rel="noopener"
-            class="inline-flex items-center gap-2 bg-[#bbd700] text-slate-900 font-bold px-8 py-3.5 rounded-lg hover:bg-[#a8c200] transition-colors text-sm group mb-12"
-          >
-            Jetzt für LABtoGO abstimmen
-            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
-          </a>
-
-          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-8 mb-12">
-            <h2 class="text-xl font-heading font-bold text-slate-900 mb-4">Der weitere Ablauf</h2>
-            <ul class="space-y-3 text-gray-700">
-              <li class="flex items-start gap-3">
-                <span class="font-bold text-[#5c7300] shrink-0 w-44">bis 30.11.2026</span>
-                <span>Online-Voting</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="font-bold text-[#5c7300] shrink-0 w-44">Anfang Dezember 2026</span>
-                <span>Bekanntgabe der Top 3 je Kategorie</span>
-              </li>
-              <li class="flex items-start gap-3">
-                <span class="font-bold text-[#5c7300] shrink-0 w-44">Ende Januar 2027</span>
-                <span>Preisverleihung in Würzburg</span>
-              </li>
-            </ul>
-          </div>
 
           <div class="bg-primary/10 border border-primary/30 rounded-2xl p-8">
             <h2 class="text-2xl font-heading font-bold text-slate-900 mb-3">
-              Danke
+              Danke für Ihre Unterstützung
             </h2>
-            <p class="text-slate-700 leading-relaxed">
-              Eine Nominierung ist schön. Eine Nominierung, die von den Menschen getragen wird, die mit Laboren arbeiten, ist etwas anderes. Wenn Sie uns Ihre Stimme geben, freuen wir uns — und sagen an dieser Stelle vorab danke.
+            <p class="text-slate-700 leading-relaxed mb-4">
+              Wir bedanken uns bei allen, die LABtoGO im November ihre Stimme gegeben und die Nominierung unterstützt haben.
             </p>
+            <p class="text-slate-700 leading-relaxed mb-6">
+              Sie möchten erfahren, welche Möglichkeiten LABtoGO für Ihr Labor bietet? Entdecken Sie das modulare Konzept und seine technischen Vorteile oder sprechen Sie direkt mit uns über Ihre Anforderungen.
+            </p>
+            <div class="flex flex-wrap gap-4">
+              <a href="/laborcontainer/labtogo" class="inline-flex items-center gap-2 border-2 border-slate-300 text-slate-900 font-bold px-6 py-3.5 rounded-lg hover:border-[#bbd700] transition-colors">
+                Mehr über LABtoGO
+              </a>
+              <a href="/kontakt" class="inline-flex items-center gap-2 bg-primary text-slate-900 font-bold px-8 py-3.5 rounded-lg hover:bg-primary/90 transition-colors shadow-md shadow-primary/20">
+                Anfrage stellen
+                <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </a>
+            </div>
           </div>
         </div>
       </div>

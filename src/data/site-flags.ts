@@ -2,8 +2,7 @@
  * Zentrale Schalter für zeitlich befristete Startseiten-Hinweise.
  * Abschalten: Flag auf false setzen — Code und Unterseite bleiben erhalten.
  *
- * Wiedervorlage 1. Dezember 2026:
- * - showBestOfIndustryBanner → false
- * - Unterseite /best-of-industry-award-2026 auf Ergebnis umschreiben
+ * Best of Industry Award 2026: Voting beendet (30.11.2026). Hinweis abgeschaltet am 14.12.2026,
+ * Unterseite /best-of-industry-award-2026 nennt nur die Nominierung, ohne Ergebnis (Freigabe Kunde).
  */
-export const showBestOfIndustryBanner = true;
+export const showBestOfIndustryBanner = false;
