@@ -101,8 +101,8 @@ const en: Steckbrief[] = [
 
 const items = locale === 'en' ? en : de;
 const L = locale === 'en'
-  ? { heading: 'Selected projects', intro: 'Five laboratory buildings from our production, each with the key facts. At our clients’ request we do not name them.', standort: 'Location', container: 'Containers', laborart: 'Laboratory type', besonderheiten: 'Special features' }
-  : { heading: 'Ausgewählte Projekte', intro: 'Fünf Laboranlagen aus unserer Fertigung, jeweils mit den wichtigsten Eckdaten. Auf Wunsch unserer Kunden nennen wir keine Namen.', standort: 'Standort', container: 'Anzahl Container', laborart: 'Laborart', besonderheiten: 'Besonderheiten' };
+  ? { heading: 'Selected projects', intro: 'Five laboratory buildings from our production, each with the key facts. We do not name our clients.', standort: 'Location', container: 'Containers', laborart: 'Laboratory type', besonderheiten: 'Special features' }
+  : { heading: 'Ausgewählte Projekte', intro: 'Fünf Laboranlagen aus unserer Fertigung, jeweils mit den wichtigsten Eckdaten. Kundennamen nennen wir nicht.', standort: 'Standort', container: 'Anzahl Container', laborart: 'Laborart', besonderheiten: 'Besonderheiten' };
 ---
 
 <section class="py-20 bg-white" aria-labelledby="steckbriefe-titel">
@@ -115,12 +115,12 @@ const L = locale === 'en'
         {items.map((p, i) => (
           <article class:list={['steckbrief relative overflow-hidden rounded-2xl bg-slate-900 text-white', i === items.length - 1 && items.length % 2 === 1 ? 'md:col-span-2' : '']}>
             <div class="relative">
-              <Picture src={p.bild} alt={p.alt} width={1200} height={692} class={`w-full aspect-[1200/692] object-cover${i === items.length - 1 && items.length % 2 === 1 ? ' md:aspect-auto md:h-[420px]' : ''}`} sizes="(min-width: 768px) 50vw, 100vw" />
+              <Picture src={p.bild} alt={p.alt} width={1200} height={692} class={`w-full aspect-[1200/692] object-cover${i === items.length - 1 && items.length % 2 === 1 ? ' md:aspect-auto md:h-[420px]' : ''}`} />
               <div class="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-slate-900 to-transparent" aria-hidden="true"></div>
             </div>
 
-            <div class="relative px-6 pb-28 md:px-8 md:pb-32 -mt-14">
-              <h3 class="font-heading font-bold tracking-tight leading-none text-5xl md:text-6xl">
+            <div class="@container relative px-6 pb-28 md:px-8 md:pb-32 -mt-14">
+              <h3 class="font-heading font-bold tracking-tight leading-none text-[clamp(2rem,11.5cqi,3.75rem)]">
                 <span class="text-white">{p.titelA}</span><span class="text-[#bbd700]">{p.titelB}</span>
               </h3>
               <p class="mt-2 text-lg md:text-xl text-gray-200">{p.untertitel}</p>
