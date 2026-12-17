@@ -1,0 +1,168 @@
+---
+import Layout from '../../../layouts/Layout.astro';
+import Picture from '../../../components/Picture.astro';
+import RelatedArticles from '../../../components/RelatedArticles.astro';
+
+const url = 'https://planexus.de/en/magazine/lab-container-production-haigerloch';
+const faq = [
+  {
+    q: 'Where does Planexus build its lab containers?',
+    a: 'In Haigerloch, Baden-Württemberg, Germany. The new assembly hall is in the Stunzach valley between Haigerloch and Gruol, on the former site of the company Rilling & Pohl.',
+  },
+  {
+    q: 'What happens in the new hall?',
+    a: 'The lab containers are assembled, completed and tested there before delivery. The hall has almost 850 square metres of usable floor space.',
+  },
+  {
+    q: 'Does anything change on the outside of the building?',
+    a: 'No. The height, width and length of the former warehouse stay the same. Inside, partition walls create offices, meeting rooms, a canteen, changing rooms and toilets.',
+  },
+  {
+    q: 'Which applications does Planexus build lab containers for?',
+    a: 'For pharma and biotech, the chemical industry, materials testing, food manufacturers, research and development, and environmental and water analysis.',
+  },
+  {
+    q: 'Can I enquire about a project now?',
+    a: 'Yes. Use the contact form or call us on +49 7474 4273000. We will agree the application, equipment and schedule with you.',
+  },
+];
+---
+
+<Layout
+  type="article"
+  title="New lab container production site in Haigerloch"
+  description="Planexus is converting a warehouse in the Stunzach valley near Haigerloch into an assembly hall of almost 850 m² to build and test lab containers."
+  canonical="/en/magazine/lab-container-production-haigerloch"
+  ogImage="/images/lab-to-go-planexus.jpg"
+>
+  <div class="pt-20 min-h-screen bg-white">
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Lab container production in Haigerloch: new assembly hall in the Stunzach valley",
+      "description": "Planexus is converting a former warehouse in the Stunzach valley near Haigerloch into an assembly hall with almost 850 m² of usable space, where lab containers are completed and tested.",
+      "author": { "@type": "Person", "name": "Sven Biewald", "url": "https://planexus.de/en/team/sven-biewald", "jobTitle": "Managing Director", "worksFor": { "@type": "Organization", "name": "Planexus GmbH" } },
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "en-GB",
+      "mainEntityOfPage": url,
+      "image": "https://planexus.de/images/lab-to-go-planexus.jpg",
+      "contentLocation": { "@type": "Place", "name": "Haigerloch", "address": { "@type": "PostalAddress", "addressLocality": "Haigerloch", "addressRegion": "Baden-Württemberg", "addressCountry": "DE" } },
+      "publisher": { "@type": "Organization", "name": "Planexus GmbH", "logo": { "@type": "ImageObject", "url": "https://planexus.de/images/planexus-logo.png" } }
+    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://planexus.de/en" },
+        { "@type": "ListItem", "position": 2, "name": "Magazine", "item": "https://planexus.de/en/magazine" },
+        { "@type": "ListItem", "position": 3, "name": "Production in Haigerloch", "item": url }
+      ]
+    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faq.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
+    })} />
+
+    <article class="max-w-4xl mx-auto px-4 py-16">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-sm text-slate-500 mb-8">
+        <a href="/en" class="hover:text-[#5c7300] transition-colors">Home</a>
+        <span aria-hidden="true">›</span>
+        <a href="/en/magazine" class="hover:text-[#5c7300] transition-colors">Magazine</a>
+        <span aria-hidden="true">›</span>
+        <span class="text-slate-900">Production in Haigerloch</span>
+      </nav>
+
+      <header class="mb-12">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="bg-[#bbd700]/10 text-[#5c7300] text-xs font-bold px-3 py-1 rounded-full">Company news</span>
+          <time datetime="2026-12-17" class="text-slate-500 text-sm">17 December 2026</time>
+        </div>
+        <h1 class="text-3xl md:text-5xl font-bold text-slate-900 mb-6 leading-tight">
+          Lab container production in Haigerloch: new assembly hall in the Stunzach valley
+        </h1>
+        <p class="text-xl text-slate-600 leading-relaxed">
+          On the former Rilling &amp; Pohl site, a warehouse is becoming an assembly hall. This is where we will build and test our lab containers before they go to customers.
+        </p>
+      </header>
+
+      <figure class="mb-12">
+        <div class="rounded-2xl overflow-hidden bg-slate-50">
+          <Picture
+            src="/images/lab-to-go-planexus.jpg"
+            alt="LABtoGO lab container in anthracite with a glass front, glass door and the lettering www.planexus.de"
+            class="w-full h-auto"
+            loading="eager"
+            fetchpriority="high"
+            width={1200}
+            height={674}
+          />
+        </div>
+        <figcaption class="text-sm text-slate-500 mt-3 text-center">The <a href="/en/lab-containers/labtogo" class="text-[#5c7300] hover:underline">LABtoGO</a>, our prefabricated lab container</figcaption>
+      </figure>
+
+      <div class="max-w-none">
+        <p class="text-lg text-slate-700 leading-relaxed mb-6">
+          The local press has reported on our plans (report by Thomas Kost). Here is a summary of what is being built in Haigerloch and what it means for your laboratory project.
+        </p>
+
+        <h2 class="text-2xl font-bold text-slate-900 mt-12 mb-4">What the hall is for</h2>
+        <p class="text-slate-700 leading-relaxed mb-6">
+          The site lies in the Stunzach valley on the road between Haigerloch and Gruol. It was formerly home to the company Rilling &amp; Pohl. We are converting a hall that was previously used as a warehouse into an assembly hall with almost 850 square metres of usable floor space. Our <a href="/en/lab-containers" class="text-[#5c7300] font-semibold hover:underline">lab containers</a> will be completed and tested in this hall.
+        </p>
+        <p class="text-slate-700 leading-relaxed mb-6">
+          Your container is therefore built, fitted out and tested under one roof. What remains on your site is setting it up, connecting it and commissioning. Our pages on <a href="/en/services/modular-construction" class="text-[#5c7300] font-semibold hover:underline">modular construction</a>, <a href="/en/services/equipment" class="text-[#5c7300] font-semibold hover:underline">laboratory equipment</a> and <a href="/en/services/logistics" class="text-[#5c7300] font-semibold hover:underline">logistics</a> explain how we work. The whole process from first enquiry to handover is described in <a href="/en/magazine/lab-container-project-process" class="text-[#5c7300] font-semibold hover:underline">the lab container project process</a>.
+        </p>
+
+        <h2 class="text-2xl font-bold text-slate-900 mt-12 mb-4">What changes in the building</h2>
+        <p class="text-slate-700 leading-relaxed mb-6">
+          From the outside, the hall stays as it is: its height, width and length do not change. Inside, we are adding partition walls to create offices, meeting rooms, a canteen, changing rooms and toilets.
+        </p>
+
+        <h2 class="text-2xl font-bold text-slate-900 mt-12 mb-4">Who the containers are built for</h2>
+        <p class="text-slate-700 leading-relaxed mb-6">
+          The containers are fully equipped workplaces and laboratories in their own right. They go to customers in <a href="/en/industries/pharma-biotech" class="text-[#5c7300] font-semibold hover:underline">pharma and biotech</a>, the chemical industry and <a href="/en/industries/industry-materials-testing" class="text-[#5c7300] font-semibold hover:underline">materials testing</a>, to food manufacturers and to <a href="/en/industries/research-universities" class="text-[#5c7300] font-semibold hover:underline">research and development</a>. Environmental and water analysis is another application, for example extra measuring capacity for <a href="/en/magazine/pfas-analysis-lab-capacity-lab-container" class="text-[#5c7300] font-semibold hover:underline">PFAS analysis</a>.
+        </p>
+
+        <h2 class="text-2xl font-bold text-slate-900 mt-12 mb-4">No objection from the local council</h2>
+        <p class="text-slate-700 leading-relaxed mb-6">
+          The local council for Haigerloch's town centre discussed our planning application at its November meeting. Members asked about possible noise and additional traffic. The town's building authority expects hardly any negative effects at the remote site outside the built-up area, and no particular noise or environmental impact. The council saw no reason to reject the application.
+        </p>
+
+        <h2 class="text-2xl font-bold text-slate-900 mt-12 mb-4">What this means for your project</h2>
+        <p class="text-slate-700 leading-relaxed mb-6">
+          Our office and production are in Haigerloch. From here we deliver to Germany, Austria and Switzerland (<a href="/en/locations" class="text-[#5c7300] font-semibold hover:underline">delivery areas and cities</a>). Whether you want to <a href="/en/rent-lab-containers" class="text-[#5c7300] font-semibold hover:underline">rent</a> or <a href="/en/buy-lab-containers" class="text-[#5c7300] font-semibold hover:underline">buy</a> a lab container, during <a href="/en/services/planning" class="text-[#5c7300] font-semibold hover:underline">planning</a> we agree the application, equipment and schedule with you. You can read more about the team and Wesemann Holding on our <a href="/en/about" class="text-[#5c7300] font-semibold hover:underline">About us</a> page.
+        </p>
+      </div>
+
+      <div class="mt-16 pt-12 border-t border-slate-100">
+        <h2 class="text-2xl font-bold text-slate-900 mb-8">Frequently asked questions about production in Haigerloch</h2>
+        <div class="space-y-4">
+          {faq.map((f) => (
+            <details class="bg-slate-50 rounded-xl border border-gray-100 overflow-hidden group">
+              <summary class="flex items-center justify-between gap-4 p-6 cursor-pointer font-bold text-slate-900 hover:text-[#5c7300] transition-colors">
+                {f.q}
+                <svg class="w-5 h-5 shrink-0 text-[#5c7300] transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-6 pb-6 text-gray-600 leading-relaxed">{f.a}</div>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8">
+        <p class="text-xl font-bold text-slate-900 mb-2">Enquire about a lab container from Haigerloch</p>
+        <p class="text-slate-600 mb-6">Tell us what you need. We will come back to you with a proposal for equipment and schedule.</p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="/en/contact" class="inline-flex items-center justify-center bg-[#bbd700] hover:bg-[#a8c200] text-slate-900 font-bold px-8 py-4 rounded-lg text-sm transition-colors">Enquire about a project</a>
+          <a href="/en/lab-containers/labtogo" class="inline-flex items-center justify-center border-2 border-slate-200 text-slate-700 font-bold px-8 py-4 rounded-lg text-sm hover:border-[#bbd700] transition-colors">View the LABtoGO</a>
+        </div>
+      </div>
+
+      <p class="text-sm text-slate-500 mt-8">Author: <a href="/en/team/sven-biewald" class="hover:underline">Sven Biewald</a>, published on 17 December 2026</p>
+    </article>
+
+    <RelatedArticles slug="laborcontainer-fertigung-haigerloch" locale="en" />
+  </div>
+</Layout>

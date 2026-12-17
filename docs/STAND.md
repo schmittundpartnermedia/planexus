@@ -108,3 +108,11 @@
 - Prüfung: `docs/PRUEFUNG-standort-haigerloch.md`, Prüfskript `scripts/check-standort.mjs`.
 - Außerhalb des Codes (Joachim/Planexus): Google-Unternehmensprofil, LinkedIn, Facebook und Branchenverzeichnisse auf Hospach 1 und 07474 4273000 umstellen, sonst widersprechen sie der Seite.
 - Skill-Protokoll: schema (address, geo, location einheitlich, nur Sichtbares), verification-before-completion (Rot-Grün mit Prüfskript, frischer Build, Belege in dist).
+
+## 17.12.2026 – Magazin-Meldung „Laborcontainer-Fertigung in Haigerloch“ + LinkedIn
+
+- DE `/magazin/laborcontainer-fertigung-haigerloch`, EN `/en/magazine/lab-container-production-haigerloch`, aus dem Zeitungsbericht (Thomas Kost, Seite Haigerloch). Prüfung: `docs/PRUEFUNG-magazin-fertigung-haigerloch.md`.
+- Pressebereich bewusst noch nicht (ein Bericht reicht nicht für eine eigene Seite); Meldung läuft im Magazin, Kategorie „Unternehmen“.
+- Entscheidungen (sicherere Auslegung): Zeitungsfoto und Zeitungstext nicht übernommen (Urheberrecht), stattdessen eigenes LABtoGO-Foto; „Hauptsitz Albstadt“ aus der Zeitung nicht übernommen (Website: Haigerloch einziger Standort); Betriebszeiten, Mitarbeiterzahl und Geländegeschichte weggelassen.
+- Fehlt: Name/Datum der Zeitung, eigenes Foto der Halle.
+- Skill-Protokoll: social, copywriting, copy-editing (Meldung und Post, KI-Muster entfernt), writing-plans (Abnahmeliste als Plan), schema (NewsArticle, BreadcrumbList, FAQPage), seo-audit (Title, Description, H1, Links), high-end-website (nur Belegtes, Handy ohne Überlauf), web-design-guidelines (Alt, Maße, Brotkrümel mit aria-label), full-output-enforcement, verification-before-completion (Prüfskript rot→grün, Build, Browser).

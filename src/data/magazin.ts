@@ -20,6 +20,13 @@ export interface MagazinLocaleFields {
 }
 
 export const magazinEn: Record<string, MagazinLocaleFields> = {
+  "laborcontainer-fertigung-haigerloch": {
+    slug: "lab-container-production-haigerloch",
+    title: "Lab container production in Haigerloch: new assembly hall",
+    excerpt: "A former warehouse in the Stunzach valley becomes an assembly hall with almost 850 m² of usable space, where Planexus completes and tests its lab containers.",
+    date: "17 December 2026",
+    category: "Company news",
+  },
   "labor-erweitern": {
     slug: "expanding-laboratory-space",
     title: "Expanding laboratory space: refurbishment, new build or module?",
@@ -229,6 +236,16 @@ export function localizePost(post: MagazinPost, locale: Locale = 'de') {
 }
 
 export const magazinPosts: MagazinPost[] = [
+  {
+    id: -22,
+    slug: "laborcontainer-fertigung-haigerloch",
+    title: "Laborcontainer-Fertigung in Haigerloch: neue Montagehalle",
+    excerpt: "Eine bisherige Lagerhalle im Stunzachtal wird zur Montagehalle mit knapp 850 m² Nutzfläche. Dort fertigt und prüft Planexus seine Laborcontainer.",
+    date: "17. Dezember 2026",
+    author: "Sven Biewald",
+    category: "Unternehmen",
+    image: "/images/lab-to-go-planexus.jpg",
+  },
   {
     id: -21,
     slug: "labor-erweitern",
@@ -503,6 +520,11 @@ export const magazinPosts: MagazinPost[] = [
 
 /** Thematische Verwandtschaft – 3 Slugs pro Artikel */
 const relatedSlugsMap: Record<string, string[]> = {
+  "laborcontainer-fertigung-haigerloch": [
+    "made-in-germany-qualitaet-tempo-laborbau",
+    "laborcontainer-projektablauf-von-idee-bis-uebergabe",
+    "analytica-2026-rueckblick-labtogo-premiere",
+  ],
   "labor-erweitern": [
     "uebergangslabor-sanierung-mietcontainer",
     "laborcontainer-genehmigung-baurecht-vorschriften",

@@ -1,0 +1,168 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import Picture from '../../components/Picture.astro';
+import RelatedArticles from '../../components/RelatedArticles.astro';
+
+const url = 'https://planexus.de/magazin/laborcontainer-fertigung-haigerloch';
+const faq = [
+  {
+    q: 'Wo fertigt Planexus seine Laborcontainer?',
+    a: 'In Haigerloch in Baden-Württemberg. Die neue Montagehalle liegt im Stunzachtal zwischen Haigerloch und Gruol, auf dem früheren Gelände der Firma Rilling & Pohl.',
+  },
+  {
+    q: 'Was passiert in der neuen Halle?',
+    a: 'Die Laborcontainer werden dort montiert, fertiggestellt und vor der Auslieferung geprüft. Die Halle hat knapp 850 Quadratmeter Nutzfläche.',
+  },
+  {
+    q: 'Ändert sich am Gebäude etwas?',
+    a: 'Von außen nicht: Höhe, Breite und Länge der bisherigen Lagerhalle bleiben gleich. Innen entstehen mit Zwischenwänden Büros, Besprechungsräume, eine Kantine, Umkleiden und WCs.',
+  },
+  {
+    q: 'Für welche Einsätze baut Planexus Laborcontainer?',
+    a: 'Für Pharma und Biotech, die Chemieindustrie, die Materialprüfung, Lebensmittelhersteller, Forschung und Entwicklung sowie für die Umwelt- und Wasseranalytik.',
+  },
+  {
+    q: 'Kann ich schon jetzt ein Projekt anfragen?',
+    a: 'Ja. Schreiben Sie uns über das Kontaktformular oder rufen Sie an unter +49 7474 4273000. Wir klären mit Ihnen Einsatz, Ausstattung und Zeitplan.',
+  },
+];
+---
+
+<Layout
+  type="article"
+  title="Neue Laborcontainer-Fertigung in Haigerloch"
+  description="Planexus baut im Stunzachtal bei Haigerloch eine Lagerhalle zur Montagehalle mit knapp 850 m² um. Dort werden Laborcontainer gefertigt und geprüft."
+  canonical="/magazin/laborcontainer-fertigung-haigerloch"
+  ogImage="/images/lab-to-go-planexus.jpg"
+>
+  <div class="pt-20 min-h-screen bg-white">
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "NewsArticle",
+      "headline": "Laborcontainer-Fertigung in Haigerloch: neue Montagehalle im Stunzachtal",
+      "description": "Planexus baut im Stunzachtal bei Haigerloch eine bisherige Lagerhalle zur Montagehalle mit knapp 850 m² Nutzfläche um. Dort werden Laborcontainer fertiggestellt und geprüft.",
+      "author": { "@type": "Person", "name": "Sven Biewald", "url": "https://planexus.de/team/sven-biewald", "jobTitle": "Geschäftsführer", "worksFor": { "@type": "Organization", "name": "Planexus GmbH" } },
+      "datePublished": "2026-12-17",
+      "dateModified": "2026-12-17",
+      "inLanguage": "de-DE",
+      "mainEntityOfPage": url,
+      "image": "https://planexus.de/images/lab-to-go-planexus.jpg",
+      "contentLocation": { "@type": "Place", "name": "Haigerloch", "address": { "@type": "PostalAddress", "addressLocality": "Haigerloch", "addressRegion": "Baden-Württemberg", "addressCountry": "DE" } },
+      "publisher": { "@type": "Organization", "name": "Planexus GmbH", "logo": { "@type": "ImageObject", "url": "https://planexus.de/images/planexus-logo.png" } }
+    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Start", "item": "https://planexus.de/" },
+        { "@type": "ListItem", "position": 2, "name": "Magazin", "item": "https://planexus.de/magazin" },
+        { "@type": "ListItem", "position": 3, "name": "Fertigung in Haigerloch", "item": url }
+      ]
+    })} />
+    <script type="application/ld+json" set:html={JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": faq.map((f) => ({ "@type": "Question", "name": f.q, "acceptedAnswer": { "@type": "Answer", "text": f.a } }))
+    })} />
+
+    <article class="max-w-4xl mx-auto px-4 py-16">
+      <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-2 text-sm text-slate-500 mb-8">
+        <a href="/" class="hover:text-[#5c7300] transition-colors">Start</a>
+        <span aria-hidden="true">›</span>
+        <a href="/magazin" class="hover:text-[#5c7300] transition-colors">Magazin</a>
+        <span aria-hidden="true">›</span>
+        <span class="text-slate-900">Fertigung in Haigerloch</span>
+      </nav>
+
+      <header class="mb-12">
+        <div class="flex items-center gap-4 mb-6">
+          <span class="bg-[#bbd700]/10 text-[#5c7300] text-xs font-bold px-3 py-1 rounded-full">Unternehmen</span>
+          <time datetime="2026-12-17" class="text-slate-500 text-sm">17. Dezember 2026</time>
+        </div>
+        <h1 class="text-3xl md:text-5xl font-bold text-slate-900 mb-6 leading-tight">
+          Laborcontainer-Fertigung in Haigerloch: neue Montagehalle im Stunzachtal
+        </h1>
+        <p class="text-xl text-slate-600 leading-relaxed">
+          Auf dem früheren Gelände der Firma Rilling &amp; Pohl wird eine Lagerhalle zur Montagehalle. Dort bauen und prüfen wir künftig unsere Laborcontainer, bevor sie zu den Kunden gehen.
+        </p>
+      </header>
+
+      <figure class="mb-12">
+        <div class="rounded-2xl overflow-hidden bg-slate-50">
+          <Picture
+            src="/images/lab-to-go-planexus.jpg"
+            alt="Laborcontainer LABtoGO in Anthrazit mit Glasfront, Glastür und der Aufschrift www.planexus.de"
+            class="w-full h-auto"
+            loading="eager"
+            fetchpriority="high"
+            width={1200}
+            height={674}
+          />
+        </div>
+        <figcaption class="text-sm text-slate-500 mt-3 text-center">Der <a href="/laborcontainer/labtogo" class="text-[#5c7300] hover:underline">LABtoGO</a>, unser vorgefertigter Laborcontainer</figcaption>
+      </figure>
+
+      <div class="max-w-none">
+        <p class="text-lg text-slate-700 leading-relaxed mb-6">
+          Die Lokalpresse hat über unser Vorhaben berichtet (Bericht von Thomas Kost). Hier fassen wir zusammen, was in Haigerloch entsteht und was es für Ihr Laborprojekt bedeutet.
+        </p>
+
+        <h2 class="text-2xl font-bold text-slate-900 mt-12 mb-4">Was in der Halle entsteht</h2>
+        <p class="text-slate-700 leading-relaxed mb-6">
+          Das Gelände liegt im Stunzachtal an der Verbindungsstraße zwischen Haigerloch und Gruol. Früher hatte dort die Firma Rilling &amp; Pohl ihren Sitz. Eine Halle, die bisher als Lager diente, bauen wir zur Montagehalle mit knapp 850 Quadratmetern Nutzfläche um. In dieser Halle werden unsere <a href="/laborcontainer" class="text-[#5c7300] font-semibold hover:underline">Laborcontainer</a> fertiggestellt und geprüft.
+        </p>
+        <p class="text-slate-700 leading-relaxed mb-6">
+          Ihr Container wird damit unter einem Dach gebaut, ausgestattet und geprüft. Auf Ihrer Baustelle bleiben Aufstellen, Anschließen und Inbetriebnahme. Wie wir dabei vorgehen, beschreiben unsere Seiten zum <a href="/leistungen/modulbau" class="text-[#5c7300] font-semibold hover:underline">Modulbau</a>, zur <a href="/leistungen/ausstattung" class="text-[#5c7300] font-semibold hover:underline">Laborausstattung</a> und zur <a href="/leistungen/logistik" class="text-[#5c7300] font-semibold hover:underline">Logistik</a>. Den ganzen Ablauf von der ersten Anfrage bis zur Übergabe finden Sie im Beitrag <a href="/magazin/laborcontainer-projektablauf-von-idee-bis-uebergabe" class="text-[#5c7300] font-semibold hover:underline">Projektablauf von der Idee bis zur Übergabe</a>.
+        </p>
+
+        <h2 class="text-2xl font-bold text-slate-900 mt-12 mb-4">Was sich am Gebäude ändert</h2>
+        <p class="text-slate-700 leading-relaxed mb-6">
+          Von außen bleibt die Halle, wie sie ist: Höhe, Breite und Länge ändern sich nicht. Innen ziehen wir Zwischenwände ein. So entstehen Büros, Besprechungsräume, eine Kantine, Umkleiden und WCs.
+        </p>
+
+        <h2 class="text-2xl font-bold text-slate-900 mt-12 mb-4">Für wen die Container gebaut werden</h2>
+        <p class="text-slate-700 leading-relaxed mb-6">
+          Die Container sind vollwertige Arbeitsplätze und eigene Labore. Sie gehen an Kunden aus der <a href="/branchen/pharma-biotech" class="text-[#5c7300] font-semibold hover:underline">Pharma- und Biotech-Branche</a>, aus der Chemieindustrie und der <a href="/branchen/industrie-werkstoffpruefung" class="text-[#5c7300] font-semibold hover:underline">Materialprüfung</a>, an Lebensmittelhersteller sowie an <a href="/branchen/forschung-hochschule" class="text-[#5c7300] font-semibold hover:underline">Forschung und Entwicklung</a>. Ein weiterer Einsatz ist die Umwelt- und Wasseranalytik, etwa zusätzliche Messkapazität für die <a href="/magazin/pfas-analytik-labor-laborcontainer" class="text-[#5c7300] font-semibold hover:underline">PFAS-Analytik</a>.
+        </p>
+
+        <h2 class="text-2xl font-bold text-slate-900 mt-12 mb-4">Kein Einwand vom Ortschaftsrat</h2>
+        <p class="text-slate-700 leading-relaxed mb-6">
+          Der Ortschaftsrat der Kernstadt Haigerloch hat sich in seiner November-Sitzung mit unserem Bauantrag befasst. Gefragt wurde nach möglichem Lärm und zusätzlichem Verkehr. Das Bauamt der Stadt erwartet am abgelegenen Standort im Außenbereich kaum negative Auswirkungen und keine besonderen Lärm- oder Umweltwirkungen. Der Rat sah keinen Anlass, das Baugesuch abzulehnen.
+        </p>
+
+        <h2 class="text-2xl font-bold text-slate-900 mt-12 mb-4">Was das für Ihr Projekt bedeutet</h2>
+        <p class="text-slate-700 leading-relaxed mb-6">
+          Unser Büro und die Fertigung liegen in Haigerloch. Von hier liefern wir nach Deutschland, Österreich und in die Schweiz (<a href="/standorte" class="text-[#5c7300] font-semibold hover:underline">Liefergebiete und Städte</a>). Ob Sie einen Laborcontainer <a href="/laborcontainer-mieten" class="text-[#5c7300] font-semibold hover:underline">mieten</a> oder <a href="/laborcontainer-kaufen" class="text-[#5c7300] font-semibold hover:underline">kaufen</a> möchten: In der <a href="/leistungen/planung" class="text-[#5c7300] font-semibold hover:underline">Planung</a> klären wir mit Ihnen Einsatz, Ausstattung und Zeitplan. Mehr über das Team und die Wesemann Holding steht auf der Seite <a href="/ueber-uns" class="text-[#5c7300] font-semibold hover:underline">Über uns</a>.
+        </p>
+      </div>
+
+      <div class="mt-16 pt-12 border-t border-slate-100">
+        <h2 class="text-2xl font-bold text-slate-900 mb-8">Häufige Fragen zur Fertigung in Haigerloch</h2>
+        <div class="space-y-4">
+          {faq.map((f) => (
+            <details class="bg-slate-50 rounded-xl border border-gray-100 overflow-hidden group">
+              <summary class="flex items-center justify-between gap-4 p-6 cursor-pointer font-bold text-slate-900 hover:text-[#5c7300] transition-colors">
+                {f.q}
+                <svg class="w-5 h-5 shrink-0 text-[#5c7300] transition-transform group-open:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+              </summary>
+              <div class="px-6 pb-6 text-gray-600 leading-relaxed">{f.a}</div>
+            </details>
+          ))}
+        </div>
+      </div>
+
+      <div class="mt-12 rounded-2xl border border-slate-200 bg-slate-50 p-6 md:p-8">
+        <p class="text-xl font-bold text-slate-900 mb-2">Laborcontainer aus Haigerloch anfragen</p>
+        <p class="text-slate-600 mb-6">Schildern Sie uns Ihren Bedarf. Wir melden uns mit einem Vorschlag für Ausstattung und Zeitplan.</p>
+        <div class="flex flex-col sm:flex-row gap-4">
+          <a href="/kontakt" class="inline-flex items-center justify-center bg-[#bbd700] hover:bg-[#a8c200] text-slate-900 font-bold px-8 py-4 rounded-lg text-sm transition-colors">Projekt anfragen</a>
+          <a href="/laborcontainer/labtogo" class="inline-flex items-center justify-center border-2 border-slate-200 text-slate-700 font-bold px-8 py-4 rounded-lg text-sm hover:border-[#bbd700] transition-colors">LABtoGO ansehen</a>
+        </div>
+      </div>
+
+      <p class="text-sm text-slate-500 mt-8">Autor: <a href="/team/sven-biewald" class="hover:underline">Sven Biewald</a>, veröffentlicht am 17. Dezember 2026</p>
+    </article>
+
+    <RelatedArticles slug="laborcontainer-fertigung-haigerloch" />
+  </div>
+</Layout>
