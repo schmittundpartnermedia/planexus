@@ -26,3 +26,8 @@ Gegenprobe: Vor dem Bau lief das Skript rot (Seiten, Sitemap, Über-uns-Link feh
 | 22 | Live | wartet auf Joachims Ja |
 
 Offen bei Joachim: Name und Datum der Zeitung (online nicht auffindbar), eigenes Foto der Halle.
+
+## Nachtrag 17.12.2026 – Zeitungsfoto (Joachims Entscheidung) und Prüferbefunde
+- Joachim wollte ausdrücklich das Zeitungsfoto (Hinweis auf § 72/§ 19a UrhG vorher gegeben). Eingebaut als `public/images/magazin/montagehalle-haigerloch-stunzachtal.jpg` (+ WebP, 330 × 208, Ausschnitt aus dem Zeitungsbild) mit Fotonachweis „Foto: Thomas Kost“ / „Photo: Thomas Kost“.
+- Zweitprüfer-Befunde umgesetzt: Zeitform „künftig“ in Teaser DE/EN, FAQ und Nutzen-Satz; Telefon als `tel:`-Link im Anfrage-Kasten.
+- Gegenprobe: neues Prüfskript gegen den alten Build 4× rot (Foto, Telefon DE/EN); nach Umbau alle grün. Build Exit 0, check 0 Fehler, 375 px ohne Überlauf, Konsole leer.

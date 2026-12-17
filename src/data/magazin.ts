@@ -23,7 +23,7 @@ export const magazinEn: Record<string, MagazinLocaleFields> = {
   "laborcontainer-fertigung-haigerloch": {
     slug: "lab-container-production-haigerloch",
     title: "Lab container production in Haigerloch: new assembly hall",
-    excerpt: "A former warehouse in the Stunzach valley becomes an assembly hall with almost 850 m² of usable space, where Planexus completes and tests its lab containers.",
+    excerpt: "A former warehouse in the Stunzach valley becomes an assembly hall with almost 850 m² of usable space, where Planexus will complete and test its lab containers.",
     date: "17 December 2026",
     category: "Company news",
   },
@@ -240,11 +240,11 @@ export const magazinPosts: MagazinPost[] = [
     id: -22,
     slug: "laborcontainer-fertigung-haigerloch",
     title: "Laborcontainer-Fertigung in Haigerloch: neue Montagehalle",
-    excerpt: "Eine bisherige Lagerhalle im Stunzachtal wird zur Montagehalle mit knapp 850 m² Nutzfläche. Dort fertigt und prüft Planexus seine Laborcontainer.",
+    excerpt: "Eine bisherige Lagerhalle im Stunzachtal wird zur Montagehalle mit knapp 850 m² Nutzfläche. Dort wird Planexus künftig seine Laborcontainer fertigstellen und prüfen.",
     date: "17. Dezember 2026",
     author: "Sven Biewald",
     category: "Unternehmen",
-    image: "/images/lab-to-go-planexus.jpg",
+    image: "/images/magazin/montagehalle-haigerloch-stunzachtal.jpg",
   },
   {
     id: -21,
