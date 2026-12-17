@@ -244,7 +244,7 @@ export const magazinPosts: MagazinPost[] = [
     date: "17. Dezember 2026",
     author: "Sven Biewald",
     category: "Unternehmen",
-    image: "/images/magazin/montagehalle-haigerloch-stunzachtal.jpg",
+    image: "/images/magazin/og-fertigung-haigerloch.jpg",
   },
   {
     id: -21,

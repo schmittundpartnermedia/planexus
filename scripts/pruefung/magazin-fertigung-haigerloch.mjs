@@ -52,7 +52,7 @@ for (const s of seiten) {
   const text = ohneTags(html);
   melde(!/€|\bEUR\b|\bEuro\b/.test(text), `${s.lang}: keine Preise/€`);
   melde(!/Albstadt/.test(text), `${s.lang}: kein „Albstadt“`);
-  melde(/montagehalle-haigerloch-stunzachtal/.test(artikelHtml) && /(Foto|Photo): Thomas Kost/.test(text), `${s.lang}: Zeitungsfoto mit Fotonachweis Thomas Kost`);
+  melde(/og-fertigung-haigerloch(-en)?\.(jpg|webp)/.test(artikelHtml) && /(Foto|Photo): Thomas Kost/.test(text), `${s.lang}: Zeitungsfoto mit Fotonachweis Thomas Kost`);
   const og = (html.match(/<meta property="og:image" content="([^"]*)"/) || [])[1] || '';
   melde(/\/images\/magazin\/og-fertigung-haigerloch(-en)?\.jpg$/.test(og) && existsSync(DIST + og.replace('https://planexus.de', '')), `${s.lang}: Teilen-Bild = Zeitungsfoto-Grafik (${og})`);
   melde(/href="tel:\+4974744273000"/.test(artikelHtml), `${s.lang}: Telefon anklickbar`);

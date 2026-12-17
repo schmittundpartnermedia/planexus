@@ -36,3 +36,4 @@ Offen bei Joachim: Name und Datum der Zeitung (online nicht auffindbar), eigenes
 - Ursache: `ogImage` und Schema-`image` zeigten noch auf `/images/lab-to-go-planexus.jpg`.
 - Lösung: eigenes Teilen-Bild 1200 × 630 (Layout meldet diese Maße) mit Zeitungsfoto und Fotonachweis, DE `og-fertigung-haigerloch.jpg`, EN `og-fertigung-haigerloch-en.jpg`.
 - Prüfskript um „Teilen-Bild“ erweitert (live vorher rot: og:image = LABtoGO), Build Exit 0, alle Prüfungen grün.
+- Joachim: dieselbe Grafik auch als Bild im Beitrag. Umgesetzt (DE/EN, Magazin-Übersicht), WebP erzeugt, reines Fotostück entfernt (nicht mehr benutzt). Build Exit 0, check 0 Fehler, Prüfskript grün, 375 px ohne Überlauf, Konsole leer.
