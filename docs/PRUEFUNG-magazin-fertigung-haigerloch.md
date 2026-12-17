@@ -31,3 +31,8 @@ Offen bei Joachim: Name und Datum der Zeitung (online nicht auffindbar), eigenes
 - Joachim wollte ausdrücklich das Zeitungsfoto (Hinweis auf § 72/§ 19a UrhG vorher gegeben). Eingebaut als `public/images/magazin/montagehalle-haigerloch-stunzachtal.jpg` (+ WebP, 330 × 208, Ausschnitt aus dem Zeitungsbild) mit Fotonachweis „Foto: Thomas Kost“ / „Photo: Thomas Kost“.
 - Zweitprüfer-Befunde umgesetzt: Zeitform „künftig“ in Teaser DE/EN, FAQ und Nutzen-Satz; Telefon als `tel:`-Link im Anfrage-Kasten.
 - Gegenprobe: neues Prüfskript gegen den alten Build 4× rot (Foto, Telefon DE/EN); nach Umbau alle grün. Build Exit 0, check 0 Fehler, 375 px ohne Überlauf, Konsole leer.
+
+## Nachtrag 17.12.2026 – Teilen-Bild (Joachim: „beim Teilen ist immer noch das alte Bild drin“)
+- Ursache: `ogImage` und Schema-`image` zeigten noch auf `/images/lab-to-go-planexus.jpg`.
+- Lösung: eigenes Teilen-Bild 1200 × 630 (Layout meldet diese Maße) mit Zeitungsfoto und Fotonachweis, DE `og-fertigung-haigerloch.jpg`, EN `og-fertigung-haigerloch-en.jpg`.
+- Prüfskript um „Teilen-Bild“ erweitert (live vorher rot: og:image = LABtoGO), Build Exit 0, alle Prüfungen grün.
